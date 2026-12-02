@@ -107,6 +107,7 @@ def publish(**kwargs):
         html_steps=len(data["steps"]),
         html_self_contained=True,
         html_layout=book["viewer_layout"],
+        html_start=payload["start"],
         html_instruction_page_steps=[
             s["steps"] for s in slides if s["kind"] == "instructions"
         ],

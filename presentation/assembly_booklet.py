@@ -104,7 +104,7 @@ def publish(**kwargs):
         signature_pages=book["signature_pages"],
         summary_step=book["summary_step"],
     )
-    book["viewer_start"] = next(f"page-{i:02d}" for i, p in enumerate(plan, 1) if p["kind"] == "instructions")
+    book["viewer_start"] = "page-01"
     groups = inventory_groups(data=data)
     data["summary_inventory"] = groups
     data["book_pages"] = plan

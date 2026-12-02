@@ -15,7 +15,7 @@ The 6 mm frame and disc have a 75 mm usable centre. The disc carries M6 holes on
 
 ## Parts
 
-[Editable P1S project](../../output/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides_main/working.3mf) · [Plate details](../../output/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides_main/plates.yaml) · [Complete print layout](3dpr.stl) · [Replacement upper and lower housing pair](guide_pair.stl) · [One-guide fit sample](guide_fit_sample.stl) · [Hardware and quantities](assembly/parts.csv) · [OOMP record](working.yaml)
+[Complete print layout](3dpr.stl) · [Replacement housing pair](guide_pair.stl) · [One-guide fit sample](guide_fit_sample.stl) · [Parts and hardware CSV](assembly/parts.csv)
 
 The frame pocket opens into the disc aperture along two straight sides and has a rounded outer end. The fixed M6 axle locates the edge bearing. Both housings clear its outer race up to the washer seats. Print one replacement housing pair per guide.
 
@@ -35,9 +35,21 @@ The frame pocket opens into the disc aperture along two straight sides and has a
 
 ![Exploded production assembly](exploded.png)
 
+### Print plates
+
+Bambu Lab P1S · 0.4 mm nozzle · PLA
+
+**[working.3mf](working.3mf)**
+
+| Plate | Design | Pieces | Print notes |
+| --- | --- | --- | --- |
+| 1 | 9 x 9 turret | 10 | Black disc, teal frame and eight teal housings. |
+
+[Plate details (YAML)](plates.yaml)
+
 ## Assembly
 
-[Offline illustrated viewer](assembly/assembly_instructions.html) · [Printable booklet](assembly/assembly_instructions.pdf) · [Clearance model](guide_clearance.scad)
+[Open assembly viewer](https://oomlout.github.io/oomlout_oobb_part_turret_version_5/parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/assembly/assembly_instructions.html) · [Printable booklet](assembly/assembly_instructions.pdf) · [Clearance model](guide_clearance.scad)
 
 The first four illustrations show one guide. Repeat for all four stations. Two recessed M3 countersunk screws join the housings to the frame. The M6 edge axle passes through both housings and the bearing.
 

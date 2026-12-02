@@ -1,5 +1,5 @@
 # Choose a 6 mm turret
 
-- [7 × 7, Ø3 OOBB centre](../parts/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides/)
-- [9 × 9, Ø5 OOBB centre](../parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/)
-- [11 × 11, Ø7 OOBB centre](../parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/)
+- [7 × 7 turret, Ø45 mm usable centre](7_width/7_height/6_depth/3_turret_diameter/606_bearing/4_number_of_guides/)
+- [9 × 9 turret, Ø75 mm usable centre](9_width/9_height/6_depth/5_turret_diameter/606_bearing/4_number_of_guides/)
+- [11 × 11 turret, Ø105 mm usable centre](11_width/11_height/6_depth/7_turret_diameter/606_bearing/4_number_of_guides/)

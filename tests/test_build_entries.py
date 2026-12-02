@@ -25,6 +25,7 @@ def run_entry(filename, **kwargs):
     def record(name):
         return SimpleNamespace(main=lambda **options: calls.append((name, options)))
     modules = {name: record(name) for name in BACKENDS}
+    modules["turret_assembly"] = record("turret_assembly")
     modules["working"] = load("working.py")
     with patch.dict(sys.modules, modules):
         load(filename).main(**kwargs)
@@ -38,7 +39,8 @@ class BuildEntryTests(unittest.TestCase):
         self.assertTrue(calls[1][1]["wait_for_completion"])
         self.assertEqual(calls[2][1]["typ"], "all")
         self.assertEqual(dict(calls)["working_solidcraft"], {"solidcraft_context": {"recipe_source": "working_scad", "export_extras": True, "export_stl": True, "verify_solidcraft": False}})
-        self.assertEqual(calls[-1], ("working_3mf", {"filter": ""}))
+        self.assertEqual(calls[-1], ("working_3mf", {
+            "filter": "", "slice_profiles": False, "publish_readme": True}))
 
     def test_make_all_uses_scad_recipe_source_when_selected(self):
         calls = run_entry("action_make_all.py", run_solidcraft="working_scad")
@@ -48,6 +50,12 @@ class BuildEntryTests(unittest.TestCase):
             "recipe_source": "working_scad", "export_extras": True,
             "export_stl": True, "verify_solidcraft": False}})
         self.assertTrue(all("recipe_source" not in options for _, options in calls[:-1]))
+
+    def test_release_validates_print_projects_before_publishing_assembly(self):
+        calls = run_entry("working.py", slice_profiles=True, filter="9_width")
+        self.assertEqual(calls[-2], ("working_3mf", {
+            "filter": "9_width", "slice_profiles": True, "publish_readme": False}))
+        self.assertEqual(calls[-1][0], "turret_assembly")
 
     def test_solidcraft_only_honors_scad_source_and_explicit_disable(self):
         calls = run_entry("action_make_solidcraft.py", run_solidcraft="working_scad")

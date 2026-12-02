@@ -36,33 +36,8 @@ files:
     - name: Lower housing (4 of 4)
       filament: 2
     printed_pieces: 10
-    notes: Print one complete layout. The black disc nests in the teal frame. Each
-      guide uses one upper and one lower teal housing.
-makerworld:
-  category: null
-  license: null
-  design_type: Original
-  design_credits: null
-  original_model_url: null
-  assembly: null
-  hardware: null
-  category_browser_url: https://makerworld.com/en/3d-models
-  category_list_url: https://github.com/iamdjem/modelprep/blob/main/deploy/src/data/makerworld-categories.json
-  field_inputs:
-    category: single_category_choice
-    license: license_permission_choices
-    design_type: upload_type_choice
-    design_credits: description_text
-    original_model_url: source_link_for_remix
-    printer: 3mf_profile
-    nozzle_diameter_mm: 3mf_profile
-    material: 3mf_profile
-    print_settings: 3mf_profile
-    profile_name: text
-    profile_description: text
-    assembly: description_text
-    hardware: description_text
-  model_name: 9 x 9 turret
+    notes: Black disc, teal frame and eight teal housings.
+print_setup:
   printer: Bambu Lab P1S
   nozzle_diameter_mm: 0.4
   filaments:
@@ -74,9 +49,6 @@ makerworld:
     material: PLA
     preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
     colour: '#00B1B7'
-  material: PLA
-  filament_preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
-  filament_colour: '#000000, #00B1B7'
   print_settings:
     process: oobb_base_layer_p1s
     build_plate: Textured PEI Plate
@@ -86,15 +58,8 @@ makerworld:
     infill_pattern: tri-hexagon
     supports_enabled: true
     support_type: tree(auto)
-  print_profiles:
-  - file: working.3mf
-    name: 9 x 9 turret · 1
-    description: Catalogue plate 1. PLA, 0.2 mm layers, 2 walls and 30% tri-hexagon
-      infill.
 format: oobb-print-projects-v1
 scope: part
-description: Print one complete layout. The black disc nests in the teal frame. Each
-  guide uses one upper and one lower teal housing.
 template: source_file/print_profiles/default.3mf
 template_sha256: 2dbe41cec9ed16e34dbe2c74a136f2b2d7bc7ec4a4ba0353d2cfd04c581c8d9e
 slice_validation:
@@ -108,5 +73,5 @@ slice_validation:
     filament_slots:
     - 1
     - 2
-    gcode_bytes: 13214854
+    gcode_bytes: 13215725
     warnings: ''

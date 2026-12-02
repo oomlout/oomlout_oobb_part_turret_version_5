@@ -3,9 +3,11 @@ from collections import Counter
 import csv
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 
 import numpy as np
@@ -20,7 +22,16 @@ from working_oomp_populate import catalogue_records
 
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "components/print_profiles"))
+from print_project_readmes import render_part_print_summary
+
+
 PROJECT_URL = "https://github.com/oomlout/oomlout_oobb_part_turret_version_5"
+VIEWER_ROOT = "https://oomlout.github.io/oomlout_oobb_part_turret_version_5/parts"
+
+
+def viewer_url(folder):
+    return f"{VIEWER_ROOT}/{folder.name}/assembly/assembly_instructions.html"
 
 
 def define_inventory(**kwargs):
@@ -302,7 +313,6 @@ def publish(**kwargs):
             "summary_view": "book_cover",
             "signature_pages": 4,
             "summary_step": True,
-            "viewer_start": "page-03",
             "viewer_layout": "a4-landscape-four-step",
         },
         "parts": parts,
@@ -335,6 +345,9 @@ def publish_assets(**kwargs):
             sheet = Image.new("RGB",image.size,"#f7f6f1")
             sheet.paste(image,mask=image.getchannel("A"))
             sheet.save(folder/(target+".png"))
+            if target == "studio":
+                sheet.thumbnail((480, 480), Image.Resampling.LANCZOS)
+                sheet.save(folder / "studio_thumbnail.png")
     write_part_readme(folder=folder,title=data["configuration_title"],record=record,steps=data["steps"],parts=parts)
 
 
@@ -355,6 +368,7 @@ def write_part_readme(**kwargs):
     folder = kwargs["folder"]
     record = kwargs["record"]
     g = record["oobb_details"]
+    print_summary = render_part_print_summary(folder, folder, ROOT)
     instructions = "\n\n".join(
         f"**{s['number']}. {s['title']}**\n\n{s['action']}\n\n"
         f"[![{s['title']}](assembly/cards/{s['key']}.png)](assembly/render/raw/{s['key']}.png)"
@@ -384,7 +398,7 @@ The 6 mm frame and disc have a {g['turret_diameter']*15} mm usable centre. The d
 
 ## Parts
 
-[Editable P1S project](../../output/{folder.name}_main/working.3mf) · [Plate details](../../output/{folder.name}_main/plates.yaml) · [Complete print layout](3dpr.stl) · [Replacement upper and lower housing pair](guide_pair.stl) · [One-guide fit sample](guide_fit_sample.stl) · [Hardware and quantities](assembly/parts.csv) · [OOMP record](working.yaml)
+[Complete print layout](3dpr.stl) · [Replacement housing pair](guide_pair.stl) · [One-guide fit sample](guide_fit_sample.stl) · [Parts and hardware CSV](assembly/parts.csv)
 
 The frame pocket opens into the disc aperture along two straight sides and has a rounded outer end. The fixed M6 axle locates the edge bearing. Both housings clear its outer race up to the washer seats. Print one replacement housing pair per guide.
 
@@ -394,15 +408,29 @@ The frame pocket opens into the disc aperture along two straight sides and has a
 
 ![Exploded production assembly](exploded.png)
 
+{print_summary}
+
 ## Assembly
 
-[Offline illustrated viewer](assembly/assembly_instructions.html) · [Printable booklet](assembly/assembly_instructions.pdf) · [Clearance model](guide_clearance.scad)
+[Open assembly viewer]({viewer_url(folder)}) · [Printable booklet](assembly/assembly_instructions.pdf) · [Clearance model](guide_clearance.scad)
 
 The first four illustrations show one guide. Repeat for all four stations. Two recessed M3 countersunk screws join the housings to the frame. The M6 edge axle passes through both housings and the bearing.
 
 {instructions}
 """
     write_readme(path=folder/"README.md",text=text)
+
+
+def refresh_print_readmes(**kwargs):
+    for record_path in catalogue_records(filter=kwargs.get("filter", "")):
+        folder = record_path.parent
+        manifest = folder / "assembly/assembly_manifest.json"
+        if manifest.is_file():
+            data = json.loads(manifest.read_bytes())
+            record = yaml.safe_load(record_path.read_bytes())
+            write_part_readme(folder=folder, title=data["configuration_title"], record=record,
+                              steps=data["steps"], parts=data["parts"])
+    write_catalogue()
 
 
 def main(**kwargs):
@@ -418,26 +446,62 @@ def main(**kwargs):
     write_catalogue()
 
 
-def write_catalogue():
-    records = sorted(catalogue_records(),key=lambda p:int(p.parent.name.split("_")[3]))
-    rows = []
-    sizes = []
-    for path in records:
-        part = yaml.safe_load(path.read_text(encoding="utf-8"))["oobb_details"]
-        link = "parts/"+path.parent.name
-        sizes.append(f'- [{part["width"]} × {part["height"]}, Ø{part["turret_diameter"]} OOBB centre](../{link}/)')
-        rows.append(f'| [{part["width"]} × {part["height"]}]({link}/) | Ø{part["turret_diameter"]*15} mm | [3MF](output/{path.parent.name}_main/working.3mf) · [STL]({link}/3dpr.stl) | [Viewer]({link}/assembly/assembly_instructions.html) · [PDF]({link}/assembly/assembly_instructions.pdf) |')
-    example = records[len(records)//2].parent.relative_to(ROOT).as_posix()
+def publish_navigation(records):
     navigation = ROOT/"navigation_oobb"
     navigation.mkdir(exist_ok=True)
+    sizes = []
+    taxonomy = ("width", "height", "depth", "turret_diameter", "bearing", "number_of_guides")
+    for folder, part in records:
+        leaf = navigation.joinpath(*(f"{part[key]}_{key}" for key in taxonomy))
+        title = f'{part["width"]} × {part["height"]} turret, Ø{part["turret_diameter"] * 15} mm usable centre'
+        leaf.mkdir(parents=True, exist_ok=True)
+        source = folder / "3dpr.stl"
+        target = leaf / source.name
+        shutil.copyfile(source, target)
+        if source.read_bytes() != target.read_bytes():
+            raise ValueError(f"Navigation mesh differs from the production STL for {folder.name}")
+        link = Path(os.path.relpath(folder, leaf)).as_posix()
+        (leaf / "oomp_id.txt").write_text(f"{folder.name}\n", encoding="utf-8")
+        (leaf / "README.md").write_text(
+            f"# {title}\n\n[Part and assembly guide]({link}/) · [Print layout STL](3dpr.stl)\n\n"
+            f"OOMP ID `{folder.name}`\n", encoding="utf-8")
+        sizes.append(f"- [{title}]({leaf.relative_to(navigation).as_posix()}/)")
     (navigation/"README.md").write_text("# Choose a 6 mm turret\n\n"+"\n".join(sizes)+"\n",encoding="utf-8")
+
+
+def write_catalogue():
+    records = [(path.parent, yaml.safe_load(path.read_bytes())["oobb_details"]) for path in catalogue_records()]
+    if not records:
+        return
+    records.sort(key=lambda record: (record[1]["width"], record[1]["height"]))
+    publish_navigation(records)
+    if not all((folder / "assembly/assembly_instructions.pdf").is_file() for folder, _ in records):
+        return
+    rows = []
+    for folder, part in records:
+        size = f'{part["width"]} × {part["height"]}'
+        link = folder.relative_to(ROOT).as_posix()
+        thumbnail = "studio_thumbnail.png" if (folder / "studio_thumbnail.png").is_file() else "studio.png"
+        rows.append(
+            f'| [![{size} turret]({link}/{thumbnail})]({link}/) | [{size} turret]({link}/) · '
+            f'Ø{part["turret_diameter"] * 15} mm usable centre | '
+            f'[Open viewer]({viewer_url(folder)}) | [PDF]({link}/assembly/assembly_instructions.pdf) |'
+        )
+    example = records[len(records)//2][0].relative_to(ROOT).as_posix()
+    print_links = ""
+    if (ROOT / "output/main/README.md").is_file():
+        print_links = """## 3D Print
+
+Choose a plate from the [print summary](output/main/README.md) or browse the [combined Bambu Studio files](output/main/). Each design's editable 3MF and plate notes are under **Parts** in its README.
+
+"""
     text = f"""# OOBB turrets
 
-AI-generated CAD illustrations and instructions. Errors possible.
+These 3D-printable rotary mounts use square frames on [Oomlout’s 15 mm OOBB grid](https://github.com/oomlout/oomlout_oobb_version_5). Each 6 mm disc turns on four 606-bearing guides and carries M6 holes on the grid and M3 holes on the half-grid.
 
-## Summary
+This is an entirely AI-generated coding project. The source code is largely unreadable by humans, but usable generated files are included. It is published so others can use their own AI tools to understand, modify and regenerate the design.
 
-Three square frames on the 15 mm OOBB grid carry a rotating 6 mm disc with M6 mounting holes and an M3 half-grid. Four pairs of housings guide the disc on 606 bearings. The editable CAD and generated files are included for printing and modification.
+AI-generated CAD illustrations and instructions. Errors possible. Physical fit has yet to be tested.
 
 [![Assembled 9 × 9 turret]({example}/studio.png)]({example}/)
 
@@ -445,19 +509,15 @@ Three square frames on the 15 mm OOBB grid carry a rotating 6 mm disc with M6 mo
 
 The exposed plate and housing edges have a 1.5 mm radius. Flat housing lands carry the clamping load. Each face roller runs on an M6 × 20 external-hex bolt. Each guide uses one fixed M6 × 40 edge axle and two recessed M3 × 25 countersunk joining screws. Set `bearing_running_clearance_mm` in `get_606_guide` in `working_oomp_populate.py` to adjust both the total face-roller clearance and the radial gap at each edge roller. Washers are M6 × Ø14 × 1.5 mm at the bearing-to-print interfaces.
 
-## Parts
+[Browse by size](navigation_oobb/) · [Build and publishing instructions](presentation/README.md)
 
-[All turret sizes in Bambu Studio](output/main/working.3mf) · [Plate details](output/main/plates.yaml) · [Browse by plate size](navigation_oobb/) · [Build and publishing instructions](presentation/README.md)
+{print_links}## Assembly
 
-| Frame | Usable centre | Full print | Assembly |
-|---|---|---|---|
+Choose a frame size for its assembly guide, hardware list and fit sample.
+
+| Turret | Design | Assembly viewer | Booklet |
+| --- | --- | --- | --- |
 {chr(10).join(rows)}
-
-## Assembly
-
-Start with the [one-guide fit sample]({example}/guide_fit_sample.stl) to check nut capture, washer seats and the fixed roller clearances. The illustrated books show the full hardware inventory and sequence. Physical fit has yet to be tested.
-
-Run `python working.py` to populate the records and rebuild the drawings, print models, renders and assembly books. Run `python working.py --assembly-only` to republish from the current CAD. Run `python -m unittest discover -s tests` for the fit and mesh checks.
 """
     write_readme(path=ROOT/"README.md",text=text)
 

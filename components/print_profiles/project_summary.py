@@ -111,40 +111,36 @@ def production_layout(pieces, bed, excluded, height):
     return lows + shift
 
 
-def makerworld_listing(root, template, title, volumes):
-    source = root / "working_makerworld.yaml"
-    listing = dict(category=None, license=None, design_type="Original", design_credits=None,
-                   original_model_url=None, assembly=None, hardware=None)
-    if source.is_file():
-        listing.update(yaml.safe_load(source.read_text(encoding="utf-8")) or {})
-    listing["category_browser_url"] = "https://makerworld.com/en/3d-models"
-    listing["category_list_url"] = "https://github.com/iamdjem/modelprep/blob/main/deploy/src/data/makerworld-categories.json"
-    listing["field_inputs"] = dict(
-        category="single_category_choice", license="license_permission_choices",
-        design_type="upload_type_choice", design_credits="description_text",
-        original_model_url="source_link_for_remix",
-        printer="3mf_profile", nozzle_diameter_mm="3mf_profile", material="3mf_profile",
-        print_settings="3mf_profile", profile_name="text", profile_description="text",
-        assembly="description_text", hardware="description_text",
-    )
-    listing["model_name"] = title
+def print_setup(template, volumes):
     with ZipFile(template) as archive:
         settings = json.loads(archive.read("Metadata/project_settings.config"))
-    listing["printer"] = settings["printer_model"]
-    listing["nozzle_diameter_mm"] = float(settings["nozzle_diameter"][0])
     slots = sorted({piece["filament"] for volume in volumes for row in volume["plates"]
                     for piece in row["objects"]})
-    listing["filaments"] = [dict(slot=i, material=settings["filament_type"][i-1],
-                                 preset=settings["filament_settings_id"][i-1],
-                                 colour=settings["filament_colour"][i-1]) for i in slots]
-    for key, field_name in [("material", "material"), ("filament_preset", "preset"), ("filament_colour", "colour")]:
-        listing[key] = ", ".join(dict.fromkeys(f[field_name] for f in listing["filaments"]))
-    listing["print_settings"] = dict(
+    filaments = [dict(slot=i, material=settings["filament_type"][i-1],
+                      preset=settings["filament_settings_id"][i-1],
+                      colour=settings["filament_colour"][i-1]) for i in slots]
+    print_settings = dict(
         process=settings["print_settings_id"], build_plate=settings["curr_bed_type"],
         layer_height_mm=float(settings["layer_height"]), wall_loops=int(settings["wall_loops"]),
         infill_density=settings["sparse_infill_density"], infill_pattern=settings["sparse_infill_pattern"],
-        supports_enabled=str(settings["enable_support"]) == "1", support_type=settings.get("support_type"),
+        supports_enabled=str(settings["enable_support"]) == "1",
     )
+    if print_settings["supports_enabled"] and settings.get("support_type"):
+        print_settings["support_type"] = settings["support_type"]
+    return dict(printer=settings["printer_model"], nozzle_diameter_mm=float(settings["nozzle_diameter"][0]),
+                filaments=filaments, print_settings=print_settings)
+
+
+def makerworld_listing(root, setup, title, volumes):
+    source = root / "working_makerworld.yaml"
+    listing = dict(design_type="Original")
+    if source.is_file():
+        fields = yaml.safe_load(source.read_text(encoding="utf-8")) or {}
+        listing.update({key: value for key, value in fields.items() if value is not None and value != ""})
+    listing["model_name"] = title
+    listing.update(setup)
+    listing["material"] = ", ".join(dict.fromkeys(f["material"] for f in setup["filaments"]))
+    settings = setup["print_settings"]
     listing["print_profiles"] = []
     for volume in volumes:
         rows = volume["plates"]
@@ -153,9 +149,9 @@ def makerworld_listing(root, template, title, volumes):
         listing["print_profiles"].append(dict(
             file=volume["file"], name=f"{title} · {span}",
             description=f"Catalogue plate{'s' if len(rows) > 1 else ''} {span}. "
-                        f"{listing['material']}, {settings['layer_height']} mm layers, "
-                        f"{settings['wall_loops']} walls and {settings['sparse_infill_density']} "
-                        f"{settings['sparse_infill_pattern']} infill.",
+                        f"{listing['material']}, {settings['layer_height_mm']:g} mm layers, "
+                        f"{settings['wall_loops']} walls and {settings['infill_density']} "
+                        f"{settings['infill_pattern']} infill.",
         ))
     return listing
 
@@ -259,10 +255,10 @@ def write_summary(*, plates, template, output, title):
     print(f"{output}: {len(plates)} plates, {serial} editable pieces", flush=True)
 
 
-def publish_summary(*, plates, template, folder, title, repo_root):
+def publish_summary(*, plates, template, title, repo_root, folder=None, include_listing=True):
     """Write numbered nine-plate projects and their source inventory."""
-    folder = Path(folder)
     root = Path(repo_root).resolve()
+    folder = root / "output/main" if folder is None else Path(folder)
     if not plates or len({p.name for p in plates}) != len(plates):
         raise ValueError("Supply a nonempty catalogue with unique plate names")
     folder.mkdir(parents=True, exist_ok=True)
@@ -295,9 +291,22 @@ def publish_summary(*, plates, template, folder, title, repo_root):
             volumes.append(dict(file=filename, sha256=hashlib.sha256((stage/filename).read_bytes()).hexdigest(), plates=rows))
         index = dict(project=title, source_paths_relative_to="repository root",
                      max_plates_per_file=PLATES_PER_FILE, total_plates=len(plates), files=volumes)
-        index["makerworld"] = makerworld_listing(root, template, title, volumes)
+        setup = print_setup(template, volumes)
+        if include_listing:
+            index["makerworld"] = makerworld_listing(root, setup, title, volumes)
+        else:
+            index["print_setup"] = setup
         index_file = stage / "plates.yaml"
         index_file.write_text(yaml.safe_dump(index, sort_keys=False, allow_unicode=True), encoding="utf-8")
+        if folder.resolve() == root / "output/main":
+            from print_project_readmes import catalogue_readme
+
+            readme = folder / "README.md"
+            existing = readme.read_text(encoding="utf-8") if readme.is_file() else ""
+            rendered = stage / readme.name
+            rendered.write_text(catalogue_readme(index, folder=folder, repo_root=root, existing=existing),
+                                encoding="utf-8", newline="\n")
+            rendered.replace(readme)
         expected = {volume["file"] for volume in volumes}
         for name in sorted(expected):
             (stage / name).replace(folder / name)

@@ -31,9 +31,11 @@ def main(**kwargs):
     generate_stl = kwargs.get("generate_stl", True)
     #generate_stl = True
     kwargs["generate_stl"] = generate_stl
+    build_assembly = publish_assembly and run_scad and generate_stl
+    kwargs["publish_print_readmes"] = not build_assembly
 
     run(**kwargs)
-    if publish_assembly and run_scad and generate_stl:
+    if build_assembly:
         import turret_assembly
         turret_assembly.main(**kwargs)
 
@@ -41,6 +43,8 @@ def run(**kwargs):
 
     import working_cad
     print_projects = kwargs.pop("run_print_projects", False)
+    publish_print_readmes = kwargs.pop("publish_print_readmes", True)
+    slice_profiles = kwargs.pop("slice_profiles", False)
     selected_solidcraft = working_cad.solidcraft_mode(kwargs.get("run_solidcraft", False))
     native_context = dict(kwargs.pop("solidcraft_context", None) or {})
     if selected_solidcraft == "working_scad":
@@ -96,7 +100,8 @@ def run(**kwargs):
 
     if print_projects and kwargs.get("run_scad", False) and kwargs.get("generate_stl", False):
         import working_3mf
-        working_3mf.main(filter=kwargs.get("filter", ""))
+        working_3mf.main(filter=kwargs.get("filter", ""), slice_profiles=slice_profiles,
+                         publish_readme=publish_print_readmes)
 
 
 
@@ -106,6 +111,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument("--assembly-only", action="store_true")
     parser.add_argument("--geometry-only", action="store_true")
+    parser.add_argument("--slice", action="store_true", help="Validate the editable 3MFs in Bambu Studio")
     parser.add_argument("--filter", default="")
     options = parser.parse_args()
-    main(assembly_only=options.assembly_only, publish_assembly=not options.geometry_only, filter=options.filter)
+    main(assembly_only=options.assembly_only, publish_assembly=not options.geometry_only,
+         slice_profiles=options.slice, filter=options.filter)

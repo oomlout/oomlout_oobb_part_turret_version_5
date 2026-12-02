@@ -51,7 +51,7 @@ def turret_plate(record):
     return SummaryPlate(
         part_id=part_id,
         name=f"{width} x {height} turret",
-        notes="Print one complete layout. The black disc nests in the teal frame. Each guide uses one upper and one lower teal housing.",
+        notes="Black disc, teal frame and eight teal housings.",
         pieces=pieces,
         source_stls=[source.relative_to(ROOT).as_posix()],
         filaments=filaments,
@@ -62,6 +62,7 @@ def turret_plate(record):
 def main(**kwargs):
     kwargs.setdefault("filter", "")
     kwargs.setdefault("slice_profiles", False)
+    kwargs.setdefault("publish_readme", True)
     plates = []
     for record in get_active_parts():
         if kwargs["filter"] in build_oomp_id(record):
@@ -74,6 +75,10 @@ def main(**kwargs):
     )
     if kwargs["slice_profiles"]:
         slice_print_projects(indexes)
+    if kwargs["publish_readme"]:
+        from turret_assembly import refresh_print_readmes
+
+        refresh_print_readmes(filter=kwargs["filter"])
 
 
 if __name__ == "__main__":
