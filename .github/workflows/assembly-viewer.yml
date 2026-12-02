@@ -1,0 +1,64 @@
+name: Publish assembly viewers
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'parts/*/assembly/assembly_instructions.html'
+      - 'output/*/assembly/assembly_instructions.html'
+      - '.github/workflows/assembly-viewer.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+      - name: Stage the standalone assembly viewers
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from shutil import copyfile
+          from subprocess import check_output
+
+          site = Path("_assembly_site")
+          tracked = check_output(["git", "ls-files", "-z"]).decode().split("\0")
+          viewers = []
+          for entry in tracked:
+              path = Path(entry)
+              if (len(path.parts) == 4 and path.parts[0] in {"parts", "output"}
+                      and path.parts[2:] == ("assembly", "assembly_instructions.html")):
+                  viewers.append(path)
+          if not viewers:
+              raise SystemExit("No tracked standalone assembly viewers")
+          for source in viewers:
+              if not source.is_file() or source.is_symlink():
+                  raise ValueError(source)
+              target = site / source
+              target.parent.mkdir(parents=True, exist_ok=True)
+              copyfile(source, target)
+          index = "<!doctype html><meta charset=utf-8><title>Assembly viewers</title>"
+          index += "<h1>Assembly viewers</h1><ul>"
+          from html import escape
+          for source in viewers:
+              index += f'<li><a href="{escape(source.as_posix(), quote=True)}">{escape(source.parts[1])}</a>'
+          (site / "index.html").write_text(index + "</ul>", encoding="utf-8")
+          PY
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _assembly_site
+      - uses: actions/deploy-pages@v4
+        id: deploy
