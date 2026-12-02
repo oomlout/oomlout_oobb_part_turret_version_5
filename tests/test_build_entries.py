@@ -9,7 +9,7 @@ from unittest.mock import patch
 PROJECT = Path(__file__).resolve().parents[1]
 BACKENDS = (
     "working_oomp_populate", "working_oomp", "working_scad",
-    "working_svg", "working_action", "working_solidcraft",
+    "working_svg", "working_action", "working_solidcraft", "working_3mf",
 )
 
 
@@ -37,13 +37,14 @@ class BuildEntryTests(unittest.TestCase):
         self.assertEqual([name for name, _ in calls], list(BACKENDS))
         self.assertTrue(calls[1][1]["wait_for_completion"])
         self.assertEqual(calls[2][1]["typ"], "all")
-        self.assertEqual(calls[-1][1], {"solidcraft_context": {"recipe_source": "working_scad", "export_extras": True, "export_stl": True, "verify_solidcraft": False}})
+        self.assertEqual(dict(calls)["working_solidcraft"], {"solidcraft_context": {"recipe_source": "working_scad", "export_extras": True, "export_stl": True, "verify_solidcraft": False}})
+        self.assertEqual(calls[-1], ("working_3mf", {"filter": ""}))
 
     def test_make_all_uses_scad_recipe_source_when_selected(self):
         calls = run_entry("action_make_all.py", run_solidcraft="working_scad")
         self.assertEqual([name for name, _ in calls], list(BACKENDS))
         self.assertTrue(calls[1][1]["wait_for_completion"])
-        self.assertEqual(calls[-1][1], {"solidcraft_context": {
+        self.assertEqual(dict(calls)["working_solidcraft"], {"solidcraft_context": {
             "recipe_source": "working_scad", "export_extras": True,
             "export_stl": True, "verify_solidcraft": False}})
         self.assertTrue(all("recipe_source" not in options for _, options in calls[:-1]))
@@ -58,8 +59,8 @@ class BuildEntryTests(unittest.TestCase):
         for filename in ("action_make_all.py", "action_make_solidcraft.py"):
             with self.subTest(filename=filename):
                 calls = run_entry(filename, run_solidcraft=True)
-                self.assertNotIn("recipe_source", calls[-1][1]["solidcraft_context"])
-                self.assertTrue(calls[-1][1]["solidcraft_context"]["export_stl"])
+                self.assertNotIn("recipe_source", dict(calls)["working_solidcraft"]["solidcraft_context"])
+                self.assertTrue(dict(calls)["working_solidcraft"]["solidcraft_context"]["export_stl"])
 
     def test_invalid_solidcraft_mode_fails_before_actions_run(self):
         with self.assertRaisesRegex(ValueError, "run_solidcraft"):
@@ -71,7 +72,7 @@ class BuildEntryTests(unittest.TestCase):
 
     def test_make_all_preserves_explicit_export_opt_out(self):
         calls = run_entry("action_make_all.py", export_extras=False, export_stl=False)
-        self.assertEqual(calls[-1][1], {"solidcraft_context": {
+        self.assertEqual(dict(calls)["working_solidcraft"], {"solidcraft_context": {
             "recipe_source": "working_scad", "export_extras": False, "export_stl": False, "verify_solidcraft": False}})
 
     def test_solidcraft_action_requests_step_png_and_stl_by_default(self):

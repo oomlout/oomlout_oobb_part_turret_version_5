@@ -1,0 +1,7 @@
+filelock
+numpy
+Pillow
+PyYAML
+scipy
+shapely>=2
+trimesh

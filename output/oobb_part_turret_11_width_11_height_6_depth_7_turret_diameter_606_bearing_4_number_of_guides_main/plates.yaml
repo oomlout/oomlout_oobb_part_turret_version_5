@@ -1,0 +1,112 @@
+project: 11 x 11 turret
+source_paths_relative_to: repository root
+max_plates_per_file: 9
+total_plates: 1
+files:
+- file: working.3mf
+  sha256: 6f4f2a2ce6d6ece5c75920b05fb11ef63f865fd73b1837222321a5e0ed830369
+  plates:
+  - plate: 1
+    catalogue_plate: 1
+    part_id: oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides
+    name: 11 x 11 turret
+    source_stls:
+    - parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl
+    source_sha256:
+    - 477b8032292f6bdd1331d67b81ff794200f145c39f6d03630f2ce60eb3c98b3f
+    objects:
+    - name: Frame
+      filament: 2
+    - name: Rotating disc
+      filament: 1
+    - name: Upper housing (1 of 4)
+      filament: 2
+    - name: Upper housing (2 of 4)
+      filament: 2
+    - name: Upper housing (3 of 4)
+      filament: 2
+    - name: Upper housing (4 of 4)
+      filament: 2
+    - name: Lower housing (1 of 4)
+      filament: 2
+    - name: Lower housing (2 of 4)
+      filament: 2
+    - name: Lower housing (3 of 4)
+      filament: 2
+    - name: Lower housing (4 of 4)
+      filament: 2
+    printed_pieces: 10
+    notes: Print one complete layout. The black disc nests in the teal frame. Each
+      guide uses one upper and one lower teal housing.
+makerworld:
+  category: null
+  license: null
+  design_type: Original
+  design_credits: null
+  original_model_url: null
+  assembly: null
+  hardware: null
+  category_browser_url: https://makerworld.com/en/3d-models
+  category_list_url: https://github.com/iamdjem/modelprep/blob/main/deploy/src/data/makerworld-categories.json
+  field_inputs:
+    category: single_category_choice
+    license: license_permission_choices
+    design_type: upload_type_choice
+    design_credits: description_text
+    original_model_url: source_link_for_remix
+    printer: 3mf_profile
+    nozzle_diameter_mm: 3mf_profile
+    material: 3mf_profile
+    print_settings: 3mf_profile
+    profile_name: text
+    profile_description: text
+    assembly: description_text
+    hardware: description_text
+  model_name: 11 x 11 turret
+  printer: Bambu Lab P1S
+  nozzle_diameter_mm: 0.4
+  filaments:
+  - slot: 1
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#000000'
+  - slot: 2
+    material: PLA
+    preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+    colour: '#00B1B7'
+  material: PLA
+  filament_preset: Bambu PLA Basic @BBL P1S 0.4 nozzle
+  filament_colour: '#000000, #00B1B7'
+  print_settings:
+    process: oobb_base_layer_p1s
+    build_plate: Textured PEI Plate
+    layer_height_mm: 0.2
+    wall_loops: 2
+    infill_density: 30%
+    infill_pattern: tri-hexagon
+    supports_enabled: true
+    support_type: tree(auto)
+  print_profiles:
+  - file: working.3mf
+    name: 11 x 11 turret · 1
+    description: Catalogue plate 1. PLA, 0.2 mm layers, 2 walls and 30% tri-hexagon
+      infill.
+format: oobb-print-projects-v1
+scope: part
+description: Print one complete layout. The black disc nests in the teal frame. Each
+  guide uses one upper and one lower teal housing.
+template: source_file/print_profiles/default.3mf
+template_sha256: 2dbe41cec9ed16e34dbe2c74a136f2b2d7bc7ec4a4ba0353d2cfd04c581c8d9e
+slice_validation:
+- file: working.3mf
+  sha256: 6f4f2a2ce6d6ece5c75920b05fb11ef63f865fd73b1837222321a5e0ed830369
+  slicer: Bambu Studio 02.09.02.62
+  plates:
+  - plate: 1
+    objects: 10
+    filament_changes: 31
+    filament_slots:
+    - 1
+    - 2
+    gcode_bytes: 18566577
+    warnings: ''

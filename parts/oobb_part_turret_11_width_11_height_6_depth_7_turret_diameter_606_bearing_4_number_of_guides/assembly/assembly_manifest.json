@@ -34,11 +34,11 @@
       "1. Set out the four guide pairs. Each lower housing has three hex recesses on its outside face.",
       "2. Press one M6 nut into the side opening of every upper and lower housing.",
       "3. Pass an M6 \u00d7 20 hex bolt through each 606 bearing and one washer. Screw it into the side nut. Keep the washer against the printed housing.",
-      "4. Press three M6 nuts into the underside of each lower housing. The centre nut can slide along its pocket for edge adjustment.",
+      "4. Insert two M3 joining nuts and one M6 edge-axle nut into the underside of each lower housing.",
       "5. Set the frame on the four lower housings with their mounting holes aligned. Centre the disc in the opening with its underside on the face rollers.",
-      "6. At each station, sandwich the 606 edge bearing between two washers. Seat the washers in the circular housing recesses, align the axle slot and close the upper housing onto the frame.",
-      "7. Install three M6 \u00d7 40 hex bolts from above at each station. The two outer bolts join the housings to the frame. Leave the edge-axle bolt loose for adjustment.",
-      "8. Bring each edge roller into light contact. Tighten the edge axles and turn the disc through a full revolution. Check that the rollers turn freely and the housings sit flat.",
+      "6. At each station, sandwich the 606 edge bearing between two washers. Seat the washers in the circular housing recesses, align the round M6 axle hole and close the upper housing onto the frame.",
+      "7. Fit one M6 \u00d7 40 hex bolt through the edge roller at each station. Seat two M3 \u00d7 25 countersunk screws in the upper housing and tighten them into the lower M3 nuts.",
+      "8. Turn the disc through a full revolution on the lower rollers. Check that the rollers turn freely and the housings sit flat.",
       "AI-generated CAD illustrations and instructions. Physical fit has yet to be tested."
     ],
     "summary_title": "Printed parts",
@@ -46,7 +46,7 @@
     "summary_view": "book_cover",
     "signature_pages": 4,
     "summary_step": true,
-    "viewer_start": "page-03",
+    "viewer_start": "page-04",
     "viewer_layout": "a4-landscape-four-step"
   },
   "parts": {
@@ -107,9 +107,31 @@
       "short_label": "oom.lt/a/7vmgh",
       "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_20_mm_length"
     },
+    "joining_screw": {
+      "name": "M3 \u00d7 25 countersunk screw",
+      "quantity": 8,
+      "entry": "joining_screw();",
+      "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_25_mm_length",
+      "key": "joining_screw",
+      "md5_6_alpha": "8vzgm",
+      "short_url": "https://oom.lt/a/8vzgm",
+      "short_label": "oom.lt/a/8vzgm",
+      "identity_source": "https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_25_mm_length"
+    },
+    "joining_nut": {
+      "name": "M3 nut",
+      "quantity": 8,
+      "entry": "joining_nut();",
+      "id": "hardware_nut_m3",
+      "key": "joining_nut",
+      "md5_6_alpha": "3vb5b",
+      "short_url": "https://oom.lt/a/3vb5b",
+      "short_label": "oom.lt/a/3vb5b",
+      "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3"
+    },
     "joint_bolt": {
       "name": "M6 \u00d7 40 hex bolt",
-      "quantity": 12,
+      "quantity": 4,
       "entry": "m6_bolt();",
       "id": "hardware_set_screw_m6_40_mm_length",
       "key": "joint_bolt",
@@ -120,7 +142,7 @@
     },
     "nut": {
       "name": "M6 nut",
-      "quantity": 20,
+      "quantity": 12,
       "entry": "m6_nut();",
       "id": "hardware_nut_m6",
       "key": "nut",
@@ -162,12 +184,13 @@
       }
     },
     {
-      "action": "Press three M6 nuts into the underside of each lower housing. The centre nut can slide along its pocket for edge adjustment.",
+      "action": "Insert two M3 joining nuts and one M6 edge-axle nut into the underside of each lower housing.",
       "title": "Load the lower housings",
       "key": "step_04",
       "number": 4,
       "loose_parts": {
-        "nut": 12
+        "joining_nut": 8,
+        "nut": 4
       }
     },
     {
@@ -181,7 +204,7 @@
       }
     },
     {
-      "action": "At each station, sandwich the 606 edge bearing between two washers. Seat the washers in the circular housing recesses, align the axle slot and close the upper housing onto the frame.",
+      "action": "At each station, sandwich the 606 edge bearing between two washers. Seat the washers in the circular housing recesses, align the round M6 axle hole and close the upper housing onto the frame.",
       "title": "Stack the edge rollers",
       "key": "step_06",
       "number": 6,
@@ -191,17 +214,18 @@
       }
     },
     {
-      "action": "Install three M6 \u00d7 40 hex bolts from above at each station. The two outer bolts join the housings to the frame. Leave the edge-axle bolt loose for adjustment.",
+      "action": "Fit one M6 \u00d7 40 hex bolt through the edge roller at each station. Seat two M3 \u00d7 25 countersunk screws in the upper housing and tighten them into the lower M3 nuts.",
       "title": "Join the guides",
       "key": "step_07",
       "number": 7,
       "loose_parts": {
-        "joint_bolt": 12
+        "joining_screw": 8,
+        "joint_bolt": 4
       }
     },
     {
-      "action": "Bring each edge roller into light contact. Tighten the edge axles and turn the disc through a full revolution. Check that the rollers turn freely and the housings sit flat.",
-      "title": "Set the running fit",
+      "action": "Turn the disc through a full revolution on the lower rollers. Check that the rollers turn freely and the housings sit flat.",
+      "title": "Check the running fit",
       "key": "step_08",
       "number": 8,
       "loose_parts": {}
@@ -214,8 +238,8 @@
     "lower"
   ],
   "physical_item_count": 78,
-  "print_layout_sha256": "fff2931afb11c014100d1d6001e91c3f7046a1c5a7080cec08917c0e624168c8",
-  "cad_sha256": "c8de2a700225ed474a56a45c31c6f9456be3ce953de3d50243de2c55164e0fd9",
+  "print_layout_sha256": "477b8032292f6bdd1331d67b81ff794200f145c39f6d03630f2ce60eb3c98b3f",
+  "cad_sha256": "ceae1c59cffe8d1ef96ca7af54dbdc40205c75dd59a03f3d4387612504c27f64",
   "logo_source_sha256": "72918ba326599a1e6ae495ae4cabb51cc7a462035d35ee30de984229e30d9d67",
   "summary_inventory": {
     "printed": [
@@ -279,8 +303,30 @@
         "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_20_mm_length"
       },
       {
+        "name": "M3 \u00d7 25 countersunk screw",
+        "quantity": 8,
+        "entry": "joining_screw();",
+        "id": "hardware_screw_countersunk_hex_head_black_m3_diameter_25_mm_length",
+        "key": "joining_screw",
+        "md5_6_alpha": "8vzgm",
+        "short_url": "https://oom.lt/a/8vzgm",
+        "short_label": "oom.lt/a/8vzgm",
+        "identity_source": "https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_25_mm_length"
+      },
+      {
+        "name": "M3 nut",
+        "quantity": 8,
+        "entry": "joining_nut();",
+        "id": "hardware_nut_m3",
+        "key": "joining_nut",
+        "md5_6_alpha": "3vb5b",
+        "short_url": "https://oom.lt/a/3vb5b",
+        "short_label": "oom.lt/a/3vb5b",
+        "identity_source": "https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3"
+      },
+      {
         "name": "M6 \u00d7 40 hex bolt",
-        "quantity": 12,
+        "quantity": 4,
         "entry": "m6_bolt();",
         "id": "hardware_set_screw_m6_40_mm_length",
         "key": "joint_bolt",
@@ -291,7 +337,7 @@
       },
       {
         "name": "M6 nut",
-        "quantity": 20,
+        "quantity": 12,
         "entry": "m6_nut();",
         "id": "hardware_nut_m6",
         "key": "nut",
@@ -310,6 +356,9 @@
       "kind": "details"
     },
     {
+      "kind": "parts"
+    },
+    {
       "kind": "instructions",
       "group": 0
     },
@@ -322,10 +371,9 @@
       "number": 9
     },
     {
-      "kind": "spacer"
-    },
-    {
-      "kind": "parts"
+      "kind": "spacer",
+      "title": "Build notes",
+      "ruling": "lines"
     },
     {
       "kind": "back"

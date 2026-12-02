@@ -4,7 +4,6 @@ eps = 0.02;
 print_gap = 4;
 br = bearing_od / 2;
 washer_recess = (bearing_width + 2 * washer_depth - depth) / 2;
-boss_height = br + washer_od / 2 + 2;
 half_tread = bearing_width / 2;
 nut_recess = depth + 2*boss_height + nut_height + thread_beyond_nut - joint_length;
 assert(nut_recess >= nut_height && nut_recess < boss_height-washer_recess,
@@ -15,7 +14,7 @@ module through_hole(x, y, radius, height) {
 }
 
 module at_station(a) {
-    rotate([0,0,a]) translate([face_radius,0,0]) children();
+    rotate([0,0,a]) translate([face_radius,station_y,0]) children();
 }
 
 module housing_lands() {
@@ -43,7 +42,7 @@ module frame() {
         translate([0,0,-eps]) linear_extrude(height=depth+2*eps) polygon(frame_opening);
         for (p=frame_holes) through_hole(p[0], p[1], p[2], depth);
         for (a=station_angles) at_station(a) {
-            for (y=mount_positions) through_hole(mount_x, y, mount_hole_d/2, depth);
+            for (p=mount_points) translate([p.x,p.y,-eps]) scale([1,1,depth+2*eps]) disc_m3_bore();
         }
     }
 }
@@ -91,19 +90,21 @@ module clamp_half(lower=false) {
     difference() {
         clamp_body(is_lower=lower);
         if (lower) {
-            for (y=mount_positions) captive_nut_cut(mount_x,y);
-            play = (slot_width-bearing_bore)/2;
-            hull() for(x=[slot_ends[0]-play,slot_ends[1]+play]) captive_nut_cut(x,edge_y);
+            for (p=mount_points)
+                translate([p.x,p.y,boss_height-joining_nut_recess]) joining_nut_cut();
+            captive_nut_cut(edge_axle_x,edge_y);
+        } else {
+            for (p=mount_points)
+                translate([p.x,p.y,boss_height-joining_head_recess]) joining_head_cut();
         }
-        // Continue the frame's 606 pocket up to the washer seat in each half.
-        // Its radius includes the bearing OD, slot travel, bolt play and running clearance.
+        // Both halves have a full-diameter relief up to the washer seat.
         if (washer_recess>0) translate([pocket_x,edge_y,-eps])
             scale([pocket_radius,pocket_radius,washer_recess+eps]) unit_bore($fn=192);
-        for (y=mount_positions) through_hole(mount_x,y,mount_hole_d/2,boss_height);
-        hull() for (x=slot_ends) through_hole(x,edge_y,slot_width/2,boss_height);
-        translate([boss_x-1,0,br]) rotate([0,90,0])
+        for (p=mount_points) translate([p.x,p.y,-eps]) scale([1,1,boss_height+2*eps]) disc_m3_bore();
+        translate([edge_axle_x,edge_y,-eps]) scale([1,1,boss_height+2*eps]) edge_m6_bore();
+        translate([boss_x-1,0,face_axle_height]) rotate([0,90,0])
             scale([horizontal_bore/2,horizontal_bore/2,clamp_outer_x-boss_x+2]) unit_bore();
-        translate([nut_start,0,br]) rotate([0,90,0]) edge_nut_pocket();
+        translate([nut_start,0,face_axle_height]) rotate([0,90,0]) edge_nut_pocket();
     }
 }
 
@@ -123,7 +124,7 @@ module edge_hardware(bearings=true,fasteners=true) {
 }
 
 module face_hardware(bearings=true,fasteners=true) {
-    translate([-half_tread,0,depth/2+br]) rotate([0,90,0]) {
+    translate([-half_tread,0,depth/2+face_axle_height]) rotate([0,90,0]) {
         if (bearings) color("SlateGray") roller();
         if (fasteners) {
             color("Goldenrod") translate([0,0,bearing_width]) interface_washer();
@@ -131,6 +132,28 @@ module face_hardware(bearings=true,fasteners=true) {
             color("Silver") translate([0,0,nut_start+half_tread])
             m6_nut();
         }
+    }
+}
+
+module joining_screw() {
+    difference() {
+        joining_screw_blank();
+        translate([0,0,-1.2]) cylinder(r=1.16,h=1.2+eps,$fn=6);
+    }
+}
+
+module joining_nut() {
+    difference() {
+        joining_nut_blank();
+        through_hole(0,0,1.5,joining_nut_height);
+    }
+}
+
+module joining_fastener(p) {
+    surface = depth/2 + boss_height;
+    translate([p.x,p.y,0]) color("Silver") {
+        translate([0,0,surface-joining_head_recess]) joining_screw();
+        translate([0,0,-surface+joining_nut_recess-joining_nut_height]) joining_nut();
     }
 }
 
@@ -155,7 +178,7 @@ module assembled_hardware(bearings=true,fasteners=true) {
         face_hardware(bearings,fasteners);
         mirror([0,0,1]) face_hardware(bearings,fasteners);
         if (fasteners) {
-            for (y=mount_positions) vertical_fastener(mount_x,y);
+            for (p=mount_points) joining_fastener(p);
             vertical_fastener(edge_axle_x,edge_y);
         }
     }
@@ -203,7 +226,7 @@ module print_layout() {
 
 // Cut a single production station and a mating arc for a low-material fit trial.
 module sample_window() {
-    translate([face_radius-16.5,clamp_y_min-2,-depth])
+    translate([face_radius-16.5,station_y+clamp_y_min-2,-depth])
         cube([clamp_outer_x+19.5,clamp_length+4,3*depth]);
 }
 
@@ -221,11 +244,7 @@ module fit_sample() {
 }
 
 // Hide the upper clamp so the edge bearing and its two washer seats are visible.
-// Use the slider to inspect the complete range of a nominal 6 mm axle.
-module clearance_review(slide=0) {
-    play = (slot_width-bearing_bore)/2;
-    x = slide < 0 ? edge_axle_x+(-slide)*(slot_ends[0]-play-edge_axle_x)
-                  : edge_axle_x+slide*(slot_ends[1]+play-edge_axle_x);
+module clearance_review() {
     intersection() {
         translate([0,0,-depth/2]) sample_window();
         rotate([0,0,-station_angles[0]]) translate([0,0,-depth/2]) frame();
@@ -234,15 +253,10 @@ module clearance_review(slide=0) {
         sample_window();
         translate([0,0,-depth/2]) disc();
     }
-    translate([face_radius,0,0]) {
+    translate([face_radius,station_y,0]) {
         color("SandyBrown") mirror([0,0,1]) translate([0,0,depth/2]) clamp_half(lower=true);
-        translate([x-edge_axle_x,0,0]) edge_hardware();
+        edge_hardware();
         face_hardware();
         mirror([0,0,1]) face_hardware();
-        // Red marks actual interference with the disc for the selected setting.
-        color("red") translate([0,0,eps]) intersection() {
-            translate([x,edge_y,-half_tread]) roller();
-            translate([-face_radius,0,-depth/2]) disc();
-        }
     }
 }

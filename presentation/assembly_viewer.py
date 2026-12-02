@@ -37,9 +37,9 @@ def publish(**kwargs):
                 label = {
                     "cover": "Cover",
                     "details": "Project details",
-                    "parts": "Parts list",
+                    "parts": "Parts",
                     "back": "Back cover",
-                    "spacer": "Blank page",
+                    "spacer": spec.get("title", ""),
                 }[kind]
             image = output / "pages" / f"page_{index:02d}.png"
             images[key] = "data:image/png;base64," + base64.b64encode(

@@ -54,11 +54,14 @@ class TurretMeshFitTests(unittest.TestCase):
         record = next(catalogue_records())
         g = yaml.safe_load(record.read_text(encoding="utf-8"))["oobb_details"]
         p = get_parameters(geometry=g)
-        height = p["bearing_od"]/2+p["washer_od"]/2+2
+        height = p["boss_height"]
         stack = 2*height+p["depth"]
         recess = stack+p["nut_height"]+p["thread_beyond_nut"]-p["joint_length"]
-        self.assertEqual((stack,recess,p["joint_length"]), (41,7,40))
-        self.assertEqual(stack-p["joint_length"], 1)
+        self.assertEqual((stack,recess,p["joint_length"]), (40,6,40))
+        self.assertAlmostEqual(stack-p["joining_head_recess"]-p["joining_nut_recess"]
+                               +p["joining_nut_height"]+.5,p["joining_length"])
+        self.assertEqual(p["joining_length"],25)
+        self.assertAlmostEqual(2*p["face_axle_height"]+p["depth"]-p["bearing_od"],6.5)
         with TemporaryDirectory() as temp:
             stage = Path(temp)
             for name in ("upper","lower"):
@@ -68,11 +71,18 @@ class TurretMeshFitTests(unittest.TestCase):
                 export_mesh(executable=executable,staging=stage,name=name)
                 half = trimesh.load_mesh(stage/(name+".stl"))
                 shoulder = height-recess
-                positions = [(p["mount_x"],y) for y in p["mount_positions"]]
-                positions += [(x,p["edge_y"]) for x in p["slot_ends"]]
-                for x,y in positions:
-                    probes = [(x,y+4.1,shoulder-.1),(x,y+4.1,shoulder+.1)]
-                    self.assertEqual(half.contains(probes).tolist(),[True,name=="upper"])
+                x,y = p["edge_axle_x"],p["edge_y"]
+                probes = [(x,y+4.1,shoulder-.1),(x,y+4.1,shoulder+.1)]
+                self.assertEqual(half.contains(probes).tolist(),[True,name=="upper"])
+                for x,y in p["mount_points"]:
+                    if name == "lower":
+                        # Outside the small OOBB overhang stair, across the nut flats.
+                        z = height-p["joining_nut_recess"]
+                        probes = [(x+2.6,y,z-.1),(x+2.6,y,z+.1)]
+                    else:
+                        z = height-p["joining_head_recess"]
+                        probes = [(x+2.7,y,z-1.4),(x+2.7,y,z+.1)]
+                    self.assertEqual(half.contains(probes).tolist(),[True,False])
                 x = p["clamp_outer_x"]-.3
                 probes = [(x,-7,height-.7),(x,-7,height-.5),(x,-7,.04)]
                 self.assertEqual(half.contains(probes).tolist(),[True,False,True])
@@ -88,23 +98,18 @@ class TurretMeshFitTests(unittest.TestCase):
                         self.assertTrue(body.is_volume)
                         self.assertAlmostEqual(body.bounds[0,2],0,places=5)
 
-    def test_edge_race_clears_both_printed_housings_through_full_travel(self):
+    def test_edge_race_and_fixed_m6_bore_in_both_housings(self):
         for record in catalogue_records():
             geometry = yaml.safe_load(record.read_text(encoding="utf-8"))["oobb_details"]
             guide = geometry["guide"]
             clamp = guide["common_clamp"]
             params = get_parameters(geometry=geometry)
-            play = (clamp["slot_width_mm"]-guide["bore_mm"])/2
+            play = (geometry["m6_hole_diameter_mm"]-guide["bore_mm"])/2
             radius = guide["od_mm"]/2 + play + clamp["edge_pocket_clearance_mm"]
             seat = (guide["width_mm"] - geometry["depth"])/2 + guide["washer_thickness_mm"]
-            # The convex hull represents every shaft position, including sideways play.
-            # Allow 0.005 mm for the polygonal representation of circular surfaces.
-            ends = []
-            for x in clamp["slot_x_mm"]:
-                cylinder = trimesh.creation.cylinder(radius=radius-.005,height=seat-.005,sections=192)
-                cylinder.apply_translation([x,clamp["edge_y_mm"],(seat-.005)/2])
-                ends.append(cylinder)
-            sweep = trimesh.util.concatenate(ends).convex_hull
+            x,y = clamp["edge_x_mm"],clamp["edge_y_mm"]
+            sweep = trimesh.creation.cylinder(radius=radius-.005,height=seat-.005,sections=192)
+            sweep.apply_translation([x,y,(seat-.005)/2])
             pair = trimesh.load_mesh(record.with_name("guide_pair.stl")).split()
             self.assertEqual(len(pair),2)
             for index, half in enumerate(sorted(pair,key=lambda mesh:mesh.centroid[0])):
@@ -120,10 +125,11 @@ class TurretMeshFitTests(unittest.TestCase):
                     ])
                     overlap = trimesh.boolean.intersection([half,sweep],engine="manifold")
                     self.assertLess(abs(overlap.volume),.0001)
-                    # The washer must still bear on a solid floor at both stops.
-                    low,high = clamp["slot_x_mm"]
-                    for stop in (low-play,high+play):
-                        probes = [(stop,clamp["edge_y_mm"]+4,seat+d) for d in (-.02,.02)]
+                    probes = [(x,y+4,seat+d) for d in (-.02,.02)]
+                    self.assertEqual(half.contains(probes).tolist(),[False,True])
+                    # Round M6 through bore, including both ends of the former travel axis.
+                    for direction in (-1,1):
+                        probes = [(x+direction*r,y,3) for r in (3.20,3.30)]
                         self.assertEqual(half.contains(probes).tolist(),[False,True])
 
     def test_nominal_assembly_intersections(self):
@@ -132,7 +138,7 @@ class TurretMeshFitTests(unittest.TestCase):
         pairs = [
             ("assembled_frame()", "assembled_disc()"),
             ("assembled_frame()", "assembled_clamps()"),
-            ("assembled_frame()", "assembled_hardware(true,false)"),
+            ("assembled_frame()", "assembled_hardware()"),
             ("assembled_disc()", "assembled_clamps()"),
             ("assembled_disc()", "assembled_hardware()"),
             ("assembled_clamps()", "assembled_hardware()"),

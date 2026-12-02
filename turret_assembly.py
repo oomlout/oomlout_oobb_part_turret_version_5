@@ -27,6 +27,7 @@ def define_inventory(**kwargs):
     count = kwargs["guide_count"]
     joint = kwargs["joint_length"]
     face = kwargs["face_length"]
+    joining = kwargs["joining_length"]
     # Verified local OOMP records. The Ø14 washer is a project-specified dimension.
     parts = {
         "frame": {
@@ -67,15 +68,27 @@ def define_inventory(**kwargs):
             "entry": "face_axle_bolt();",
             "id": f"hardware_set_screw_m6_{face:g}_mm_length",
         },
+        "joining_screw": {
+            "name": f"M3 × {joining:g} countersunk screw",
+            "quantity": 2*count,
+            "entry": "joining_screw();",
+            "id": f"hardware_screw_countersunk_hex_head_black_m3_diameter_{joining:g}_mm_length",
+        },
+        "joining_nut": {
+            "name": "M3 nut",
+            "quantity": 2*count,
+            "entry": "joining_nut();",
+            "id": "hardware_nut_m3",
+        },
         "joint_bolt": {
             "name": f"M6 × {joint:g} hex bolt",
-            "quantity": 3*count,
+            "quantity": count,
             "entry": "m6_bolt();",
             "id": f"hardware_set_screw_m6_{joint:g}_mm_length",
         },
         "nut": {
             "name": "M6 nut",
-            "quantity": 5*count,
+            "quantity": 3*count,
             "entry": "m6_nut();",
             "id": "hardware_nut_m6",
         },
@@ -88,6 +101,8 @@ def define_inventory(**kwargs):
             digest = hashlib.md5(identity.encode()).hexdigest()
             code = hex_to_base36(digest[:6])
             repo = "oomp_bearing_version_5" if key=="bearing" else "oomp_hardware_bolt_version_5"
+            if key == "joining_screw":
+                repo = "oomp_hardware_screw_version_5"
             part.update({
                 "md5_6_alpha": code,
                 "short_url": "https://oom.lt/a/"+code,
@@ -111,7 +126,7 @@ def assembly_instances(**kwargs):
             "black": [.006,.006,.006],
             "steel": [.52,.56,.60],
         }
-        metal = key in ("washer","bearing","nut","face_bolt","joint_bolt")
+        metal = key in ("washer","bearing","nut","face_bolt","joint_bolt","joining_screw","joining_nut")
         items.append({
             "key": key,
             "step": step,
@@ -125,28 +140,30 @@ def assembly_instances(**kwargs):
     place("frame",5,move(),[0,0,0],-1)
     place("rotor",5,move(),[0,0,0],-1)
     half = p["bearing_width"]/2
-    br = p["bearing_od"]/2
     hd = p["depth"]/2
-    boss = br + p["washer_od"]/2 + 2
+    boss = p["boss_height"]
     surface = hd + boss
     # Vertical nut's outside face is one thread pitch above the bolt tip.
     nut_z = surface-p["joint_length"]+p["thread_beyond_nut"]
     for station,angle in enumerate(p["station_angles"]):
         orientation = turn(angle,[0,0,1])
-        origin = orientation @ move(x=p["face_radius"])
+        origin = orientation @ move(x=p["face_radius"], y=p["station_y"])
         radial = orientation[:3,:3] @ np.array([1,0,0])
         for sign,key in ((1,"upper"),(-1,"lower")):
             half_pose = origin @ np.diag([1,1,sign,1])
             lift = np.array([0,0,sign*24])
             place(key,1,half_pose @ move(z=hd),lift,station)
-            axle = half_pose @ move(-half,0,hd+br) @ turn(90,[0,1,0])
+            axle = half_pose @ move(-half,0,hd+p["face_axle_height"]) @ turn(90,[0,1,0])
             place("nut",2,axle @ move(z=p["nut_start"]+half),lift+radial*9,station)
             place("bearing",3,axle,lift-radial*4,station)
             place("washer",3,axle @ move(z=2*half),lift-radial*2,station)
             place("face_bolt",3,axle @ turn(180,[1,0,0]),lift-radial*13,station)
-        for x,y in [*( (p["mount_x"],y) for y in p["mount_positions"]), (p["edge_axle_x"],p["edge_y"])]:
-            place("nut",4,origin @ move(x,y,nut_z),[0,0,-38],station)
-            place("joint_bolt",7,origin @ move(x,y,surface),[0,0,53],station)
+        for x,y in p["mount_points"]:
+            place("joining_nut",4,origin @ move(x,y,-surface+p["joining_nut_recess"]-p["joining_nut_height"]),[0,0,-38],station)
+            place("joining_screw",7,origin @ move(x,y,surface-p["joining_head_recess"]),[0,0,53],station)
+        x,y = p["edge_axle_x"],p["edge_y"]
+        place("nut",4,origin @ move(x,y,nut_z),[0,0,-38],station)
+        place("joint_bolt",7,origin @ move(x,y,surface),[0,0,53],station)
         edge = origin @ move(p["edge_axle_x"],p["edge_y"],-half)
         place("bearing",6,edge,[0,0,0],station)
         place("washer",6,edge @ move(z=-p["washer_depth"]),[0,0,-8],station)
@@ -165,7 +182,7 @@ def publish(**kwargs):
     if (ROOT/"turret.scad").read_text(encoding="utf-8") not in source:
         raise ValueError("Rebuild the modified turret CAD before publishing the assembly")
     parts = define_inventory(guide_count=len(p["station_angles"]),joint_length=p["joint_length"],
-                             face_length=p["face_bolt_length"],part_id=record["id"])
+                             joining_length=p["joining_length"],face_length=p["face_bolt_length"],part_id=record["id"])
     output = folder/"assembly"
     raw = output/"render"/"raw"
     raw.mkdir(parents=True,exist_ok=True)
@@ -218,6 +235,13 @@ def publish(**kwargs):
             "name": "underside",
             "show": list(parts),
             "eye": [1,-1,-1.4],
+        })
+        views.append({
+            "name": "guide_detail",
+            "show": list(parts),
+            "station": 0,
+            "eye": [-1, -1, 1.2],
+            "spread": 0.35,
         })
         for name,spread in (("exploded",1),("book_cover",0)):
             views.append({
@@ -306,7 +330,7 @@ def publish_assets(**kwargs):
         writer = csv.DictWriter(stream,["key","name","id","quantity","identity_source","short_url"],extrasaction="ignore")
         writer.writeheader()
         writer.writerows(parts.values())
-    for source,target in (("book_cover","studio"),("exploded","exploded"),("underside","underside")):
+    for source,target in (("book_cover","studio"),("exploded","exploded"),("underside","underside"),("guide_detail","guide_detail")):
         with Image.open(raw/(source+".png")) as image:
             sheet = Image.new("RGB",image.size,"#f7f6f1")
             sheet.paste(image,mask=image.getchannel("A"))
@@ -356,13 +380,13 @@ AI-generated CAD illustrations and instructions. Physical fit is unverified.
 
 The 6 mm frame and disc have a {g['turret_diameter']*15} mm usable centre. The disc carries M6 holes on the 15 mm grid and M3 holes on the 7.5 mm half-grid. The outer bearing track stays solid. Exposed frame edges and housing edges have a 1.5 mm radius. Flat lands support the housings. The lower housing captures all three vertical nuts.
 
-![Underside showing the recessed M6 nuts](underside.png)
+![Underside showing the recessed M3 and M6 nuts](underside.png)
 
 ## Parts
 
-[Complete print layout](3dpr.stl) · [Replacement upper and lower housing pair](guide_pair.stl) · [One-guide fit sample](guide_fit_sample.stl) · [Hardware and quantities](assembly/parts.csv) · [OOMP record](working.yaml)
+[Editable P1S project](../../output/{folder.name}_main/working.3mf) · [Plate details](../../output/{folder.name}_main/plates.yaml) · [Complete print layout](3dpr.stl) · [Replacement upper and lower housing pair](guide_pair.stl) · [One-guide fit sample](guide_fit_sample.stl) · [Hardware and quantities](assembly/parts.csv) · [OOMP record](working.yaml)
 
-The circular frame pocket continues into both housings up to the washer seats. It clears the full edge bearing at every axle setting. Print one replacement housing pair per guide.
+The frame pocket opens into the disc aperture along two straight sides and has a rounded outer end. The fixed M6 axle locates the edge bearing. Both housings clear its outer race up to the washer seats. Print one replacement housing pair per guide.
 
 | Item | Quantity |
 |---|---:|
@@ -374,7 +398,7 @@ The circular frame pocket continues into both housings up to the washer seats. I
 
 [Offline illustrated viewer](assembly/assembly_instructions.html) · [Printable booklet](assembly/assembly_instructions.pdf) · [Clearance model](guide_clearance.scad)
 
-The first four illustrations show one guide. Repeat for all four stations. The printed stack is 41 mm from face to face. Each vertical nut seats 7 mm inside the underside. A 40 mm bolt passes fully through the nut and ends 1 mm inside the surface.
+The first four illustrations show one guide. Repeat for all four stations. Two recessed M3 countersunk screws join the housings to the frame. The M6 edge axle passes through both housings and the bearing.
 
 {instructions}
 """
@@ -402,7 +426,7 @@ def write_catalogue():
         part = yaml.safe_load(path.read_text(encoding="utf-8"))["oobb_details"]
         link = "parts/"+path.parent.name
         sizes.append(f'- [{part["width"]} × {part["height"]}, Ø{part["turret_diameter"]} OOBB centre](../{link}/)')
-        rows.append(f'| [{part["width"]} × {part["height"]}]({link}/) | Ø{part["turret_diameter"]*15} mm | [STL]({link}/3dpr.stl) | [Viewer]({link}/assembly/assembly_instructions.html) · [PDF]({link}/assembly/assembly_instructions.pdf) |')
+        rows.append(f'| [{part["width"]} × {part["height"]}]({link}/) | Ø{part["turret_diameter"]*15} mm | [3MF](output/{path.parent.name}_main/working.3mf) · [STL]({link}/3dpr.stl) | [Viewer]({link}/assembly/assembly_instructions.html) · [PDF]({link}/assembly/assembly_instructions.pdf) |')
     example = records[len(records)//2].parent.relative_to(ROOT).as_posix()
     navigation = ROOT/"navigation_oobb"
     navigation.mkdir(exist_ok=True)
@@ -419,11 +443,11 @@ Three square frames on the 15 mm OOBB grid carry a rotating 6 mm disc with M6 mo
 
 ## Details
 
-The exposed plate and housing edges have a 1.5 mm radius. Flat housing lands carry the clamping load. Each face roller runs on an M6 × 20 external-hex bolt. Three M6 × 40 bolts per station engage nuts recessed into the lower housing. Washers are M6 × Ø14 × 1.5 mm at the bearing-to-print interfaces.
+The exposed plate and housing edges have a 1.5 mm radius. Flat housing lands carry the clamping load. Each face roller runs on an M6 × 20 external-hex bolt. Each guide uses one fixed M6 × 40 edge axle and two recessed M3 × 25 countersunk joining screws. Set `bearing_running_clearance_mm` in `get_606_guide` in `working_oomp_populate.py` to adjust both the total face-roller clearance and the radial gap at each edge roller. Washers are M6 × Ø14 × 1.5 mm at the bearing-to-print interfaces.
 
 ## Parts
 
-[Browse by plate size](navigation_oobb/) · [Build and publishing instructions](presentation/README.md)
+[All turret sizes in Bambu Studio](output/main/working.3mf) · [Plate details](output/main/plates.yaml) · [Browse by plate size](navigation_oobb/) · [Build and publishing instructions](presentation/README.md)
 
 | Frame | Usable centre | Full print | Assembly |
 |---|---|---|---|
@@ -431,7 +455,7 @@ The exposed plate and housing edges have a 1.5 mm radius. Flat housing lands car
 
 ## Assembly
 
-Start with the [one-guide fit sample]({example}/guide_fit_sample.stl) to check nut capture, washer seats and roller adjustment. The illustrated books show the full hardware inventory and sequence. Physical fit has yet to be tested.
+Start with the [one-guide fit sample]({example}/guide_fit_sample.stl) to check nut capture, washer seats and the fixed roller clearances. The illustrated books show the full hardware inventory and sequence. Physical fit has yet to be tested.
 
 Run `python working.py` to populate the records and rebuild the drawings, print models, renders and assembly books. Run `python working.py --assembly-only` to republish from the current CAD. Run `python -m unittest discover -s tests` for the fit and mesh checks.
 """

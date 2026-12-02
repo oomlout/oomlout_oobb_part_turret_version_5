@@ -78,6 +78,43 @@ def get_oobb_modules(**kwargs):
             "depth": 1,
         },
         {
+            "module_name": "edge_m6_bore",
+            "shape": "oobb_hole",
+            "radius_name": "m6",
+            "mode": "3dpr",
+            "depth": 1,
+        },
+        {
+            "module_name": "joining_head_cut",
+            "shape": "oobb_screw_countersunk",
+            "radius_name": "m3",
+            "mode": "3dpr",
+            "depth": guide["joining_screw_length_mm"],
+            "clearance": "top",
+            "overhang": True,
+        },
+        {
+            "module_name": "joining_nut_cut",
+            "shape": "oobb_nut",
+            "radius_name": "m3",
+            "mode": "3dpr",
+            "clearance": "top",
+            "overhang": True,
+        },
+        {
+            "module_name": "joining_screw_blank",
+            "shape": "oobb_screw_countersunk",
+            "radius_name": "m3",
+            "depth": guide["joining_screw_length_mm"],
+            "overhang": False,
+        },
+        {
+            "module_name": "joining_nut_blank",
+            "shape": "oobb_nut",
+            "radius_name": "m3",
+            "zz": "bottom",
+        },
+        {
             "module_name": "unit_bore",
             "shape": "oobb_hole",
             "radius": 1,
@@ -130,6 +167,8 @@ def get_oobb_modules(**kwargs):
 
 
 def get_parameters(**kwargs):
+    import oobb
+
     geometry = kwargs["geometry"]
     guide = geometry["guide"]
     clamp = guide["common_clamp"]
@@ -140,29 +179,38 @@ def get_parameters(**kwargs):
     opening = get_frame_opening(layout=layout, **geometry)
     face = housing["face_axle_radius_mm"]
     pocket_r = layout["pocket_half_width"]
-    if not layout.get("circular_pocket"):
-        raise ValueError("Production turrets require the cylindrical 606 pocket")
     if geometry["depth"] > guide["width_mm"] + 2 * guide["washer_thickness_mm"]:
         raise ValueError("Plate depth exceeds the edge bearing and washer stack")
     outline = []
     lower_outline = []
-    lug_scale = clamp["lower_nut_lug_radius_mm"]/clamp["slot_lug_radius_mm"]
+    lug_scale = clamp["lower_nut_lug_radius_mm"]/clamp["edge_lug_radius_mm"]
     boss = clamp["boss_x_mm"]
-    inside = clamp["slot_x_mm"][0]-clamp["slot_lug_radius_mm"]
-    reinforced_inside = clamp["slot_x_mm"][0]-clamp["lower_nut_lug_radius_mm"]
-    for x, y in layout["stations"][0]["outline"]:
+    inside = clamp["edge_x_mm"]-clamp["edge_lug_radius_mm"]
+    reinforced_inside = clamp["edge_x_mm"]-clamp["lower_nut_lug_radius_mm"]
+    profile = layout["stations"][0]["outline"]
+    # End the flare before the corner roundover so adjacent loft vertices stay in order.
+    end_of_rail = max(y for x,y in profile) - clamp["corner_radius_mm"]
+    reach = min(clamp["edge_y_mm"] - guide["od_mm"]/2 - .5, end_of_rail - clamp["edge_y_mm"])
+    for x, y in profile:
         x -= face
         outline.append([round(x, 6), round(y, 6)])
         # Reinforce the captive-nut end of the lower lug. The blended rail uses
         # the same vertex ordering as its mating footprint for a continuous loft.
         dy = y-clamp["edge_y_mm"]
-        # Anchor the rail beyond the lobe so the face-roller washer still seats flat.
-        reach = clamp["edge_y_mm"]-guide["od_mm"]/2-.5
         if x <= boss+.00001 and abs(dy)<reach:
             x = boss+(x-boss)*(boss-reinforced_inside)/(boss-inside)
             blend = min(abs(dy),reach-abs(dy))
             y += (1 if dy>=0 else -1)*blend*(lug_scale-1)
         lower_outline.append([round(x,6),round(y,6)])
+    joining_nut_height = oobb.gv("nut_depth_m3", "true")
+    joining_head_recess = guide["joining_head_recess_mm"]
+    stack = geometry["depth"] + 2 * guide["housing_height_mm"]
+    joining_nut_recess = (stack - guide["joining_screw_length_mm"] - joining_head_recess
+                          + joining_nut_height + guide["joining_thread_beyond_nut_mm"])
+    if not 0 < guide["joining_screw_length_mm"] <= 25:
+        raise ValueError("The M3 countersunk screw must be at most 25 mm long")
+    if not joining_nut_height <= joining_nut_recess < guide["housing_height_mm"]:
+        raise ValueError("The selected joining screw cannot seat the M3 nut inside the lower housing")
     return {
         "frame_size": [2*layout["half_width"], 2*layout["half_height"]],
         "depth": geometry["depth"],
@@ -197,12 +245,16 @@ def get_parameters(**kwargs):
         "bolt_sweep_radius": layout["bolt_sweep"],
         "clamp_outer_x": clamp["outer_x_mm"],
         "boss_x": clamp["boss_x_mm"],
-        "mount_x": clamp["mount_x_mm"],
-        "mount_positions": clamp["mount_y_mm"],
+        "mount_points": clamp["mount_points_mm"],
+        "station_y": layout["station_y"],
+        "face_axle_height": guide["od_mm"]/2 + guide["bearing_running_clearance_mm"]/2,
+        "boss_height": guide["housing_height_mm"],
+        "joining_length": guide["joining_screw_length_mm"],
+        "joining_head_recess": joining_head_recess,
+        "joining_nut_recess": joining_nut_recess,
+        "joining_nut_height": joining_nut_height,
         "edge_y": clamp["edge_y_mm"],
         "edge_axle_x": round(layout["axle_x"]-face, 6),
-        "slot_ends": clamp["slot_x_mm"],
-        "slot_width": clamp["slot_width_mm"],
         "pocket_x": round(layout["pocket_end"]-pocket_r-face, 6),
         "pocket_radius": pocket_r,
         "horizontal_bore": clamp["horizontal_bolt_bore_mm"],
@@ -263,7 +315,7 @@ def build_turret(**kwargs):
             "true": "assembly();",
             "guide_fit_sample": "fit_sample();",
             "guide_pair": "guide_pair();",
-            "guide_clearance": "slide = 0; // [-1:0.05:1]\nclearance_review(slide);",
+            "guide_clearance": "clearance_review();",
         }
         for name, entry in models.items():
             if name.startswith("guide_"):

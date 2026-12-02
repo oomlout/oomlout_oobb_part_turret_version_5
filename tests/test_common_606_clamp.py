@@ -1,7 +1,7 @@
 from math import acos, degrees, dist, hypot
 import unittest
 
-from shapely.affinity import rotate
+from shapely.affinity import rotate, translate
 from shapely.geometry import Point, Polygon
 from turret_offset_review import get_frame_holes, get_frame_opening, get_offset_layout
 from working_oomp_populate import get_frame_options, get_part
@@ -25,14 +25,14 @@ class CommonClampTests(unittest.TestCase):
                     "common_clamp": guide["common_clamp"],
                     "face_bolt": housing["face_bolt"],
                     "boss_start": layout["boss_start"]-face,
-                    "pocket": (layout["pocket_start"]-face, layout["pocket_end"]-face,
+                    "pocket": (layout["axle_x"]-face, layout["pocket_end"]-face,
                                layout["axle_y"], layout["pocket_half_width"]),
                 }
                 if reference is None:
                     reference = profile
                 self.assertEqual(reference, profile)
-                self.assertAlmostEqual(hypot(layout["axle_x"], layout["axle_y"]),
-                                       housing["disc_radius_mm"] + guide["od_mm"]/2)
+                self.assertAlmostEqual(hypot(layout["axle_x"], layout["axle_y"]+layout["station_y"]),
+                                       housing["disc_radius_mm"] + guide["od_mm"]/2 + guide["bearing_running_clearance_mm"])
                 self.assertGreater(layout["roller_gap"], 2.5)
                 # Keep the disc bolt holes clear even when the larger hex head overhangs the rim.
                 self.assertGreater(layout["running_clearance"], 0)
@@ -40,30 +40,37 @@ class CommonClampTests(unittest.TestCase):
                 self.assertGreaterEqual(layout["retainer_tip"] - bore_sweep, 2)
                 self.assertGreater(layout["pocket_margin"], 0)
 
-    def test_bearing_travel_and_flush_guide(self):
+    def test_fixed_axle_and_open_rounded_pocket(self):
         for option in get_frame_options():
-            with self.subTest(option=option):
-                geometry = get_part(**option)["oobb_details"]
-                guide = geometry["guide"]
-                clamp = guide["common_clamp"]
-                layout = get_offset_layout(pattern=get_disc_pattern(**geometry), **geometry)
-                face = geometry["housing"]["face_axle_radius_mm"]
-                lower, upper = clamp["slot_x_mm"]
-                play = (clamp["slot_width_mm"] - guide["bore_mm"])/2
-                self.assertAlmostEqual(upper-lower+2*play, 2.5)
-                offset = layout["axle_x"]-face
-                self.assertGreater(min(offset-lower+play, upper+play-offset), .14)
-                opening = get_frame_opening(layout=layout, **geometry)
-                for end in (lower-play, upper+play):
-                    centre = Point(face+end,layout["axle_y"])
-                    self.assertGreater(opening.boundary.distance(centre)-guide["od_mm"]/2, .49)
-                footprint = Polygon(layout["stations"][0]["outline"])
-                self.assertGreater(footprint.distance(Point(0,0)), geometry["housing"]["disc_radius_mm"])
-                self.assertEqual((guide["width_mm"]+2*guide["washer_thickness_mm"]-geometry["depth"])/2, 1.5)
-                bolt = geometry["housing"]["face_bolt"]
-                nut_end = clamp["nut_pocket_start_mm"]+5
-                self.assertGreaterEqual(bolt["length_mm"]-guide["width_mm"]/2, nut_end)
-                self.assertGreater(clamp["outer_x_mm"],nut_end)
+            for clearance in (0.25, 0.5, 0.75):
+                with self.subTest(option=option, clearance=clearance):
+                    self.check_pocket(option, clearance)
+
+    def check_pocket(self, option, clearance):
+        geometry = get_part(bearing_running_clearance_mm=clearance, **option)["oobb_details"]
+        guide = geometry["guide"]
+        clamp = guide["common_clamp"]
+        layout = get_offset_layout(pattern=get_disc_pattern(**geometry), **geometry)
+        face = geometry["housing"]["face_axle_radius_mm"]
+        x = layout["axle_x"]
+        y = layout["axle_y"] + layout["station_y"]
+        self.assertAlmostEqual(x-face, clamp["edge_x_mm"])
+        self.assertAlmostEqual(hypot(x,y)-geometry["housing"]["disc_radius_mm"]-guide["od_mm"]/2,clearance)
+        opening = get_frame_opening(layout=layout, **geometry)
+        self.assertGreater(opening.boundary.distance(Point(x,y))-guide["od_mm"]/2, .74)
+        # Probe both straight flanks from inside the disc opening to the rounded end.
+        r = layout["pocket_half_width"]
+        for sign in (-1,1):
+            for offset in (1,2,3):
+                self.assertTrue(opening.contains(Point(x-offset,y+sign*(r-.02))))
+                self.assertFalse(opening.contains(Point(x-offset,y+sign*(r+.02))))
+        footprint = translate(Polygon(layout["stations"][0]["outline"]), yoff=layout["station_y"])
+        self.assertGreater(footprint.distance(Point(0,0)), geometry["housing"]["disc_radius_mm"])
+        self.assertEqual((guide["width_mm"]+2*guide["washer_thickness_mm"]-geometry["depth"])/2, 1.5)
+        bolt = geometry["housing"]["face_bolt"]
+        nut_end = clamp["nut_pocket_start_mm"]+5
+        self.assertGreaterEqual(bolt["length_mm"]-guide["width_mm"]/2, nut_end)
+        self.assertGreater(clamp["outer_x_mm"],nut_end)
 
     def test_housing_corner_turns_and_frame_grid(self):
         for option in get_frame_options():
@@ -80,6 +87,6 @@ class CommonClampTests(unittest.TestCase):
                 holes = get_frame_holes(layout=layout, **geometry)
                 self.assertTrue(holes)
                 for angle in layout["angles"]:
-                    footprint = rotate(Polygon(outline),angle,origin=(0,0))
+                    footprint = rotate(translate(Polygon(outline),yoff=layout["station_y"]),angle,origin=(0,0))
                     for x,y,radius in holes:
                         self.assertGreaterEqual(footprint.distance(Point(x,y)), radius+1-1e-6)

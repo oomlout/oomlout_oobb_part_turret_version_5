@@ -1,2 +1,4 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+output/**/*.3mf binary
+source_file/print_profiles/*.3mf binary

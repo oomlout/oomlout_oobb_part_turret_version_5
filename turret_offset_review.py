@@ -1,7 +1,7 @@
 """Review drawing for one integrated upper/lower housing at each side of the turret."""
 from math import atan2, copysign, cos, degrees, hypot, radians, sin, sqrt
 
-from matplotlib.patches import Circle, FancyBboxPatch, Polygon, Rectangle
+from matplotlib.patches import Circle, Polygon, Rectangle
 from matplotlib.transforms import Affine2D
 from shapely.affinity import rotate
 from shapely.geometry import Point, Polygon as Footprint, box
@@ -37,19 +37,18 @@ def get_common_clamp_layout(**kwargs):
     half_width = (kwargs["width"] * kwargs["pitch_mm"] - kwargs["plate_edge_reduction_mm"]) / 2
     half_height = (kwargs["height"] * kwargs["pitch_mm"] - kwargs["plate_edge_reduction_mm"]) / 2
     y_edge = clamp["edge_y_mm"]
-    x_edge = sqrt((radius + br)**2 - y_edge**2)
-    slot_low, slot_high = clamp["slot_x_mm"]
-    bolt_play = (clamp["slot_width_mm"] - guide["bore_mm"]) / 2
-    if bolt_play < 0 or not slot_low-bolt_play <= x_edge - face <= slot_high+bolt_play:
-        raise ValueError("The tangent edge axle falls outside the common 606 clamp slot")
-
-    # Local profile and both mounting holes depend only on the bearing's clamp definition.
-    low, high = clamp["mount_y_mm"]
-    low -= clamp["end_margin_mm"]
-    high += clamp["end_margin_mm"]
+    x_edge = face + clamp["edge_x_mm"]
+    running_gap = guide["bearing_running_clearance_mm"]
+    # Move the complete station along the frame edge. The fixed bore and both
+    # housing halves then remain interchangeable across all three disc radii.
+    station_y = sqrt((radius + br + running_gap)**2 - x_edge**2) - y_edge
+    mount_points = clamp["mount_points_mm"]
+    low = min(y for x,y in mount_points) - clamp["end_margin_mm"]
+    high = max(max(y for x,y in mount_points) + clamp["end_margin_mm"],
+               y_edge + clamp["lower_nut_lug_radius_mm"] + clamp["corner_radius_mm"])
     outer = clamp["outer_x_mm"]
     boss = clamp["boss_x_mm"]
-    lug = clamp["slot_lug_radius_mm"]
+    lug = clamp["edge_lug_radius_mm"]
     levels = {low, high, 0, y_edge, br+0.5}
     for step in range(181):
         levels.add(y_edge + lug * cos(radians(step)))
@@ -57,7 +56,7 @@ def get_common_clamp_layout(**kwargs):
     for y in sorted(levels, reverse=True):
         x = boss
         if abs(y-y_edge) <= lug:
-            x = min(x, slot_low - sqrt(max(0, lug**2 - (y-y_edge)**2)))
+            x = min(x, clamp["edge_x_mm"] - sqrt(max(0, lug**2 - (y-y_edge)**2)))
         local_outline.append((x,y))
     corner = clamp.get("corner_radius_mm", 0)
     if corner:
@@ -65,34 +64,24 @@ def get_common_clamp_layout(**kwargs):
         profile = profile.buffer(corner).buffer(-2*corner).buffer(corner)
         local_outline = list(orient(profile.simplify(.001), sign=1).exterior.coords)[:-1]
     outline = [(face+x,y) for x,y in local_outline]
-    bolts = [(face+clamp["mount_x_mm"],y) for y in clamp["mount_y_mm"]]
+    bolts = [(face+x,y) for x,y in mount_points]
     angles = [(angle+housing["station_rotation_deg"]) % 360
               for side in kwargs["guide_angles_by_side"].values() for angle in side]
     stations = []
-    circular_pocket = "edge_pocket_clearance_mm" in clamp
-    if circular_pocket:
-        pocket_x = face + (slot_low + slot_high)/2
-        pocket_radius = br + (slot_high-slot_low)/2 + bolt_play + clamp["edge_pocket_clearance_mm"]
-        pocket_start = pocket_x - pocket_radius
-        pocket_end = pocket_x + pocket_radius
-        half_pocket = pocket_radius
-    else:
-        pocket_start = face + clamp["pocket_x_mm"][0]
-        pocket_end = face + clamp["pocket_x_mm"][1]
-        half_pocket = clamp["pocket_half_width_mm"]
+    bore_play = (kwargs["m6_hole_diameter_mm"] - guide["bore_mm"]) / 2
+    pocket_radius = br + bore_play + clamp["edge_pocket_clearance_mm"]
+    pocket_end = x_edge + pocket_radius
     pocket_margin = min(half_width,half_height)
     for angle in angles:
         theta = radians(angle)
         for x,y in outline:
+            y += station_y
             if abs(x*cos(theta)-y*sin(theta)) > half_width+1e-8 or abs(x*sin(theta)+y*cos(theta)) > half_height+1e-8:
                 raise ValueError(f"The common clamp exceeds the plate at {angle:g} degrees")
-        if circular_pocket:
-            pocket_margin = min(pocket_margin, half_width-abs(pocket_x*cos(theta)-y_edge*sin(theta))-pocket_radius,
-                                half_height-abs(pocket_x*sin(theta)+y_edge*cos(theta))-pocket_radius)
-        else:
-            for y in (y_edge-half_pocket, y_edge+half_pocket):
-                pocket_margin = min(pocket_margin, half_width-abs(pocket_end*cos(theta)-y*sin(theta)),
-                                    half_height-abs(pocket_end*sin(theta)+y*cos(theta)))
+        centre_y = y_edge + station_y
+        pocket_margin = min(pocket_margin,
+                            half_width-abs(x_edge*cos(theta)-centre_y*sin(theta))-pocket_radius,
+                            half_height-abs(x_edge*sin(theta)+centre_y*cos(theta))-pocket_radius)
         stations.append({
             "angle": angle,
             "bolt_positions": bolts,
@@ -110,7 +99,8 @@ def get_common_clamp_layout(**kwargs):
         "angles": angles,
         "axle_x": x_edge,
         "axle_y": y_edge,
-        "edge_angle_deg": degrees(atan2(y_edge,x_edge)),
+        "station_y": station_y,
+        "edge_angle_deg": degrees(atan2(y_edge+station_y,x_edge)),
         "roller_gap": roller_gap,
         "boss_start": face + boss,
         "boss_end": face + outer,
@@ -119,10 +109,10 @@ def get_common_clamp_layout(**kwargs):
         "running_clearance": tip - kwargs["pattern"]["bolt_sweep"],
         "stations": stations,
         "housing_length_mm": high-low,
-        "bolt_spacing_mm": clamp["mount_y_mm"][1]-clamp["mount_y_mm"][0],
-        "pocket_start": pocket_start,
-        "pocket_half_width": half_pocket,
-        "circular_pocket": circular_pocket,
+        "bolt_spacing_mm": hypot(mount_points[1][0]-mount_points[0][0], mount_points[1][1]-mount_points[0][1]),
+        "pocket_start": 0,
+        "pocket_half_width": pocket_radius,
+        "open_pocket": True,
         "pocket_end": pocket_end,
         "pocket_margin": pocket_margin,
     }
@@ -135,13 +125,14 @@ def get_frame_opening(**kwargs):
     corner = guide["common_clamp"]["pocket_blend_radius_mm"]
     opening = Point(0,0).buffer(housing["opening_radius_mm"], quad_segs=96)
     radius = layout["pocket_half_width"]
-    centre = (layout["pocket_end"]-radius, layout["axle_y"])
-    edge_pocket = Point(centre).buffer(radius, quad_segs=48)
+    centre = (layout["axle_x"], layout["axle_y"] + layout["station_y"])
+    edge_pocket = Point(centre).buffer(radius, quad_segs=48).union(
+        box(0, centre[1]-radius, centre[0], centre[1]+radius))
     face = housing["face_axle_radius_mm"]
     half = guide["width_mm"]/2
     relief = housing["face_relief_clearance_mm"]
     end = guide["od_mm"]/2+relief
-    face_pocket = box(face-half,-end,face+half+relief,end)
+    face_pocket = box(face-half,layout["station_y"]-end,face+half+relief,layout["station_y"]+end)
     for angle in layout["angles"]:
         opening = opening.union(rotate(edge_pocket,angle,origin=(0,0)))
         opening = opening.union(rotate(face_pocket,angle,origin=(0,0)))
@@ -287,6 +278,7 @@ def get_frame_holes(**kwargs):
     mount_hole_radius = kwargs["m6_hole_diameter_mm"] / 2
     pocket_half_width = layout.get("pocket_half_width",guide["cutout_half_width_mm"])
     # Keep the full hole perimeter clear of the flush housing footprint.
+    opening = get_frame_opening(**kwargs) if layout.get("open_pocket") else None
     footprints = []
     for station in layout["stations"]:
         footprint = Footprint(station["outline"])
@@ -299,21 +291,23 @@ def get_frame_holes(**kwargs):
             hole_radius = 1.6 if row % 2 or column % 2 else mount_hole_radius
             if hypot(x,y) < housing["opening_radius_mm"] + hole_radius + frame_clearance:
                 continue
+            if opening is not None and opening.distance(Point(x,y)) < hole_radius + frame_clearance:
+                continue
             for station, footprint in zip(layout["stations"], footprints):
                 theta = radians(station["angle"])
                 u = x*cos(theta) + y*sin(theta)
-                v = -x*sin(theta) + y*cos(theta)
+                v = -x*sin(theta) + y*cos(theta) - layout.get("station_y", 0)
                 if footprint.distance(Point(u,v)) < hole_radius + frame_clearance:
                     break
-                pocket = distance_to_rectangle(x=u,y=v,left=layout.get("pocket_start",layout["axle_x"]+guide["cutout_inner_x_mm"]-guide["bolt_row_x_mm"]),
-                    right=layout["pocket_end"],bottom=layout["axle_y"]-pocket_half_width,
-                    top=layout["axle_y"]+pocket_half_width)
-                if layout.get("circular_pocket"):
-                    pocket = hypot(u-(layout["pocket_end"]-pocket_half_width),v-layout["axle_y"])-pocket_half_width
-                face_pocket = distance_to_rectangle(x=u,y=v,left=face_x-guide["width_mm"]/2,
-                    right=face_right+relief,bottom=-guide["od_mm"]/2-relief,top=guide["od_mm"]/2+relief)
-                if min(face_pocket,pocket) < hole_radius + frame_clearance:
-                    break
+                if opening is None:
+                    pocket = distance_to_rectangle(x=u,y=v,
+                        left=layout.get("pocket_start",layout["axle_x"]+guide["cutout_inner_x_mm"]-guide["bolt_row_x_mm"]),
+                        right=layout["pocket_end"],bottom=layout["axle_y"]-pocket_half_width,
+                        top=layout["axle_y"]+pocket_half_width)
+                    face_pocket = distance_to_rectangle(x=u,y=v,left=face_x-guide["width_mm"]/2,
+                        right=face_right+relief,bottom=-guide["od_mm"]/2-relief,top=guide["od_mm"]/2+relief)
+                    if min(face_pocket,pocket) < hole_radius + frame_clearance:
+                        break
                 if any(hypot(u-bx,v-by) < mount_hole_radius+hole_radius+frame_clearance
                        for bx,by in station["bolt_positions"]):
                     break
@@ -359,7 +353,7 @@ def draw_offset_review(**kwargs):
     tip = layout["retainer_tip"]
     if supplied_plan is None:
         figure = make_sheet(
-            title=f'Turret housings with {housing["face_contact_mm"]:g} mm of tread on the disc' if face_bolt else f"One housing per side, edge roller at {angle:g}°",
+            title=f'Turret housings with {housing["face_contact_mm"]:g} mm nominal tread overlap' if face_bolt else f"One housing per side, edge roller at {angle:g}°",
             subtitle=(f'{kwargs["width"]} × {kwargs["height"]} OOBB plate     /     Ø{2*layout["usable_radius"]:g} mm usable circle'
                       f'     /     Ø{2*radius:g} mm disc     /     Edge roller {angle:.1f}° from each housing axis'),
         )
@@ -370,7 +364,7 @@ def draw_offset_review(**kwargs):
     plan.set_xlim(-width-3,width+3)
     plan.set_ylim(-height-3,height+3)
     plan.add_patch(Rectangle((-width,-height),2*width,2*height,fc=FRAME,ec=INK))
-    if layout.get("circular_pocket"):
+    if layout.get("open_pocket"):
         plan.add_patch(Polygon(get_frame_opening(**kwargs).exterior.coords,fc=PAPER,ec=MUTED))
     else:
         plan.add_patch(Circle((0,0),opening,fc=PAPER,ec=MUTED))
@@ -385,8 +379,8 @@ def draw_offset_review(**kwargs):
     for x,y in layout["m3_holes"]:
         plan.add_patch(Circle((x,y),kwargs["disc_m3_hole_diameter_mm"]/2,fc=PAPER,ec=INK,lw=.55))
     for station in layout["stations"]:
-        tr = Affine2D().rotate_deg(station["angle"]) + plan.transData
-        if not layout.get("circular_pocket"):
+        tr = Affine2D().translate(0,layout.get("station_y",0)).rotate_deg(station["angle"]) + plan.transData
+        if not layout.get("open_pocket"):
             cutout = [(pocket,edge_y-notch), (pocket,edge_y+notch)]
             pocket_start = layout.get("pocket_start",edge_x + guide["cutout_inner_x_mm"] - guide["bolt_row_x_mm"])
             for step in range(41):
@@ -394,7 +388,7 @@ def draw_offset_review(**kwargs):
                 x = max(pocket_start, sqrt(max(0, opening**2-y**2)))
                 cutout.append((x,y))
             plan.add_patch(Polygon(cutout,transform=tr,fc=PAPER,ec=MUTED,lw=.65))
-        if face_bolt and not layout.get("circular_pocket"):
+        if face_bolt and not layout.get("open_pocket"):
             half_relief = br+relief
             cut = [(face_right+relief,-half_relief),(face_right+relief,half_relief)]
             for step in range(41):
@@ -406,7 +400,7 @@ def draw_offset_review(**kwargs):
         plan.plot(*zip(*bolts), transform=tr,
                   color=MUTED,lw=.7,ls="-.")
         for centre in bolts:
-            plan.add_patch(Circle(centre,hole,transform=tr,fc=PAPER,ec=INK,lw=.65))
+            plan.add_patch(Circle(centre,kwargs["disc_m3_hole_diameter_mm"]/2,transform=tr,fc=PAPER,ec=INK,lw=.65))
         # Edge bearing shown through the upper clamp to locate the contact.
         plan.add_patch(Circle((edge_x,edge_y),br,transform=tr,fc=BEARING,ec=INK))
         plan.add_patch(Circle((edge_x,edge_y),bore,transform=tr,fc=PAPER,ec=INK,lw=.65))
@@ -441,7 +435,7 @@ def draw_offset_review(**kwargs):
                                 half_width=width, half_height=height, y=0)
     section.set_xlim(layout["bolt_sweep"]-11,section_edge+2)
     hd = kwargs["depth"]/2
-    roller_z = hd + br
+    roller_z = hd + br + guide.get("bearing_running_clearance_mm",0)/2
     section.set_ylim(-roller_z-br-2,roller_z+br+2)
     start = section.get_xlim()[0]
     def block(**values):
@@ -451,7 +445,7 @@ def draw_offset_review(**kwargs):
     frame_start = max(opening,face_right+relief) if face_bolt else opening
     block(x=frame_start,z=-hd,w=section_edge-frame_start,h=2*hd,color=FRAME)
     for sign in (1,-1):
-        boss_height = br + wr + 2
+        boss_height = guide.get("housing_height_mm",br + wr + 2)
         seat_z = hd
         block(x=boss,z=min(sign*seat_z,sign*(hd+boss_height)),w=end-boss,h=hd+boss_height-seat_z,color=CLAMP)
         if housing.get("common_clamp"):
@@ -482,7 +476,7 @@ def draw_clamp_comparison(**kwargs):
     variants = kwargs["variants"]
     figure = make_sheet(
         title="One compact 606 clamp on two plate sizes",
-        subtitle="Four side stations per plate   /   Plans at the same scale   /   3 mm tread contact on both disc faces",
+        subtitle="Four side stations per plate   /   Plans at the same scale   /   Approximately 3 mm tread overlap on both disc faces",
     )
     limit = max(layout["half_width"] for geometry,layout in variants) + 3
     for (geometry,layout),left in zip(variants,(.024,.345)):
@@ -511,20 +505,16 @@ def draw_clamp_comparison(**kwargs):
     detail.add_patch(Polygon(recess.exterior.coords,fc=TRACK,ec=MUTED,lw=.8))
     detail.plot([pocket_x+radius*.7,19,25],[clamp["edge_y_mm"]+radius*.7,32,32],color=MUTED,lw=.8)
     detail.text(26,32,f"Ø{2*radius:g} bearing relief",va="center",size=9.5,color=INK)
-    for y in clamp["mount_y_mm"]:
-        detail.add_patch(Circle((clamp["mount_x_mm"],y),geometry["m6_hole_diameter_mm"]/2,fc=PAPER,ec=INK))
-    low, high = clamp["slot_x_mm"]
-    r = clamp["slot_width_mm"]/2
+    for x,y in clamp["mount_points_mm"]:
+        detail.add_patch(Circle((x,y),geometry["disc_m3_hole_diameter_mm"]/2,fc=PAPER,ec=INK))
     y = clamp["edge_y_mm"]
-    detail.add_patch(FancyBboxPatch((low-r,y-r),high-low+2*r,2*r,
-                                    boxstyle=f"round,pad=0,rounding_size={r}",fc=PAPER,ec=INK))
-    detail.plot([high+r,25],[y,y],color=MUTED,lw=.8)
-    detail.text(26,y,"Edge-axle slot",va="center",size=9.5,color=INK)
+    detail.add_patch(Circle((pocket_x,y),geometry["m6_hole_diameter_mm"]/2,fc=PAPER,ec=INK))
+    detail.plot([pocket_x+3.25,25],[y,y],color=MUTED,lw=.8)
+    detail.text(26,y,"Fixed M6 axle",va="center",size=9.5,color=INK)
     detail.plot([4.5,17],[-3,-3],ls="--",lw=.8,color=INK)
     detail.plot([4.5,17],[3,3],ls="--",lw=.8,color=INK)
     detail.plot([17,25],[0,0],color=MUTED,lw=.8)
     detail.text(26,0,"Face axle",va="center",size=9.5,color=INK)
     figure.text(.685,.135,f'{layout["housing_length_mm"]:g} mm long   ·   {layout["bolt_spacing_mm"]:g} mm fixing centres',size=10,color=INK)
-    travel = high-low+clamp["slot_width_mm"]-geometry["guide"]["bore_mm"]
-    figure.text(.685,.091,f'{travel:g} mm of travel with a 6 mm axle',size=10,color=MUTED)
+    figure.text(.685,.091,f'{geometry["guide"]["bearing_running_clearance_mm"]:g} mm radial running clearance',size=10,color=MUTED)
     return figure

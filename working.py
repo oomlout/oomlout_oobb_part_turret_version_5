@@ -8,6 +8,7 @@ def main(**kwargs):
         turret_assembly.main(**kwargs)
         return
     kwargs.setdefault("review_first", True)
+    kwargs.setdefault("run_print_projects", True)
     run_oomp_populate = kwargs.get("run_oomp_populate", True)
     #run_oomp_populate = False
     kwargs["run_oomp_populate"] = run_oomp_populate
@@ -39,6 +40,7 @@ def main(**kwargs):
 def run(**kwargs):
 
     import working_cad
+    print_projects = kwargs.pop("run_print_projects", False)
     selected_solidcraft = working_cad.solidcraft_mode(kwargs.get("run_solidcraft", False))
     native_context = dict(kwargs.pop("solidcraft_context", None) or {})
     if selected_solidcraft == "working_scad":
@@ -91,6 +93,10 @@ def run(**kwargs):
     if kwargs.get("run_solidcraft", False):
         import working_solidcraft
         working_solidcraft.main(solidcraft_context=native_context)
+
+    if print_projects and kwargs.get("run_scad", False) and kwargs.get("generate_stl", False):
+        import working_3mf
+        working_3mf.main(filter=kwargs.get("filter", ""))
 
 
 

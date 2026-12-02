@@ -7,6 +7,10 @@ from oomp_populate_helper import build_oomp_id, write_extras
 
 def get_606_guide(**kwargs):
     # Plan coordinates use the disc rim as zero, positive outward.
+    # Total free movement between the face rollers, and radial rim gap at a fixed edge axle.
+    bearing_running_clearance_mm = kwargs.get("bearing_running_clearance_mm", 0.5)
+    if bearing_running_clearance_mm < 0:
+        raise ValueError("Bearing clearance must be nonnegative")
     bearing_od_mm = 17
     bolt_spacing_mm = 18
     return {
@@ -14,13 +18,14 @@ def get_606_guide(**kwargs):
         "common_clamp": {
             "outer_x_mm": 19.5,
             "boss_x_mm": 4.5,
-            "mount_x_mm": 12,
-            "mount_y_mm": [-15, 37.5],
-            "end_margin_mm": 8,
-            "edge_y_mm": 19.5,
-            "slot_x_mm": [3.67, 5.67],
-            "slot_width_mm": 6.5,
-            "slot_lug_radius_mm": 5.5,
+            "mount_points_mm": [
+                [9.5, -7.5],
+                [14.5, 15],
+            ],
+            "end_margin_mm": 6,
+            "edge_y_mm": 22,
+            "edge_x_mm": 4.5,
+            "edge_lug_radius_mm": 5.5,
             "corner_radius_mm": 1.5,
             "pocket_blend_radius_mm": 1,
             "outer_edge_radius_mm": 1.5,
@@ -29,6 +34,11 @@ def get_606_guide(**kwargs):
             "horizontal_bolt_bore_mm": 6.4,
             "nut_pocket_start_mm": 12,
         },
+        "bearing_running_clearance_mm": bearing_running_clearance_mm,
+        "housing_height_mm": 17,
+        "joining_screw_length_mm": 25,
+        "joining_head_recess_mm": 8.5,
+        "joining_thread_beyond_nut_mm": 0.5,
         "bore_mm": 6,
         "od_mm": bearing_od_mm,
         "width_mm": 6,
@@ -86,7 +96,7 @@ def get_assembly_steps(**kwargs):
         },
         {
             "title": "Load the lower housings",
-            "action": "Press three M6 nuts into the underside of each lower housing. The centre nut can slide along its pocket for edge adjustment.",
+            "action": "Insert two M3 joining nuts and one M6 edge-axle nut into the underside of each lower housing.",
         },
         {
             "title": "Seat the frame and disc",
@@ -94,15 +104,15 @@ def get_assembly_steps(**kwargs):
         },
         {
             "title": "Stack the edge rollers",
-            "action": "At each station, sandwich the 606 edge bearing between two washers. Seat the washers in the circular housing recesses, align the axle slot and close the upper housing onto the frame.",
+            "action": "At each station, sandwich the 606 edge bearing between two washers. Seat the washers in the circular housing recesses, align the round M6 axle hole and close the upper housing onto the frame.",
         },
         {
             "title": "Join the guides",
-            "action": "Install three M6 × 40 hex bolts from above at each station. The two outer bolts join the housings to the frame. Leave the edge-axle bolt loose for adjustment.",
+            "action": "Fit one M6 × 40 hex bolt through the edge roller at each station. Seat two M3 × 25 countersunk screws in the upper housing and tighten them into the lower M3 nuts.",
         },
         {
-            "title": "Set the running fit",
-            "action": "Bring each edge roller into light contact. Tighten the edge axles and turn the disc through a full revolution. Check that the rollers turn freely and the housings sit flat.",
+            "title": "Check the running fit",
+            "action": "Turn the disc through a full revolution on the lower rollers. Check that the rollers turn freely and the housings sit flat.",
         },
     ]
 

@@ -15,6 +15,7 @@ def main(**kwargs):
     kwargs["run_svg"] = True
 
     kwargs["generate_stl"] = True
+    kwargs.setdefault("run_print_projects", True)
 
     # Rebuild native CAD and all selected exports from the recipe every run.
     kwargs["export_extras"] = kwargs.get("export_extras", True)  # STEP and PNG previews.

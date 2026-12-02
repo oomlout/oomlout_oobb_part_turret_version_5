@@ -11,13 +11,13 @@ AI-generated CAD illustrations and instructions. Physical fit is unverified.
 
 The 6 mm frame and disc have a 45 mm usable centre. The disc carries M6 holes on the 15 mm grid and M3 holes on the 7.5 mm half-grid. The outer bearing track stays solid. Exposed frame edges and housing edges have a 1.5 mm radius. Flat lands support the housings. The lower housing captures all three vertical nuts.
 
-![Underside showing the recessed M6 nuts](underside.png)
+![Underside showing the recessed M3 and M6 nuts](underside.png)
 
 ## Parts
 
-[Complete print layout](3dpr.stl) · [Replacement upper and lower housing pair](guide_pair.stl) · [One-guide fit sample](guide_fit_sample.stl) · [Hardware and quantities](assembly/parts.csv) · [OOMP record](working.yaml)
+[Editable P1S project](../../output/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides_main/working.3mf) · [Plate details](../../output/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides_main/plates.yaml) · [Complete print layout](3dpr.stl) · [Replacement upper and lower housing pair](guide_pair.stl) · [One-guide fit sample](guide_fit_sample.stl) · [Hardware and quantities](assembly/parts.csv) · [OOMP record](working.yaml)
 
-The circular frame pocket continues into both housings up to the washer seats. It clears the full edge bearing at every axle setting. Print one replacement housing pair per guide.
+The frame pocket opens into the disc aperture along two straight sides and has a rounded outer end. The fixed M6 axle locates the edge bearing. Both housings clear its outer race up to the washer seats. Print one replacement housing pair per guide.
 
 | Item | Quantity |
 |---|---:|
@@ -28,8 +28,10 @@ The circular frame pocket continues into both housings up to the washer seats. I
 | [606 bearing](https://github.com/oomlout/oomp_bearing_version_5/tree/main/parts/hardware_bearing_600_series_606_size_6_mm_id_17_mm_od_6_mm_depth) | 12 |
 | M6 washer Ø14 × 1.5 mm, 6 mm bore | 16 |
 | [M6 × 20 hex bolt](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_20_mm_length) | 8 |
-| [M6 × 40 hex bolt](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_40_mm_length) | 12 |
-| [M6 nut](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m6) | 20 |
+| [M3 × 25 countersunk screw](https://github.com/oomlout/oomp_hardware_screw_version_5/tree/main/parts/hardware_screw_countersunk_hex_head_black_m3_diameter_25_mm_length) | 8 |
+| [M3 nut](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m3) | 8 |
+| [M6 × 40 hex bolt](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_set_screw_m6_40_mm_length) | 4 |
+| [M6 nut](https://github.com/oomlout/oomp_hardware_bolt_version_5/tree/main/parts/hardware_nut_m6) | 12 |
 
 ![Exploded production assembly](exploded.png)
 
@@ -37,7 +39,7 @@ The circular frame pocket continues into both housings up to the washer seats. I
 
 [Offline illustrated viewer](assembly/assembly_instructions.html) · [Printable booklet](assembly/assembly_instructions.pdf) · [Clearance model](guide_clearance.scad)
 
-The first four illustrations show one guide. Repeat for all four stations. The printed stack is 41 mm from face to face. Each vertical nut seats 7 mm inside the underside. A 40 mm bolt passes fully through the nut and ends 1 mm inside the surface.
+The first four illustrations show one guide. Repeat for all four stations. Two recessed M3 countersunk screws join the housings to the frame. The M6 edge axle passes through both housings and the bearing.
 
 **1. Identify the housings**
 
@@ -59,7 +61,7 @@ Pass an M6 × 20 hex bolt through each 606 bearing and one washer. Screw it into
 
 **4. Load the lower housings**
 
-Press three M6 nuts into the underside of each lower housing. The centre nut can slide along its pocket for edge adjustment.
+Insert two M3 joining nuts and one M6 edge-axle nut into the underside of each lower housing.
 
 [![Load the lower housings](assembly/cards/step_04.png)](assembly/render/raw/step_04.png)
 
@@ -71,19 +73,19 @@ Set the frame on the four lower housings with their mounting holes aligned. Cent
 
 **6. Stack the edge rollers**
 
-At each station, sandwich the 606 edge bearing between two washers. Seat the washers in the circular housing recesses, align the axle slot and close the upper housing onto the frame.
+At each station, sandwich the 606 edge bearing between two washers. Seat the washers in the circular housing recesses, align the round M6 axle hole and close the upper housing onto the frame.
 
 [![Stack the edge rollers](assembly/cards/step_06.png)](assembly/render/raw/step_06.png)
 
 **7. Join the guides**
 
-Install three M6 × 40 hex bolts from above at each station. The two outer bolts join the housings to the frame. Leave the edge-axle bolt loose for adjustment.
+Fit one M6 × 40 hex bolt through the edge roller at each station. Seat two M3 × 25 countersunk screws in the upper housing and tighten them into the lower M3 nuts.
 
 [![Join the guides](assembly/cards/step_07.png)](assembly/render/raw/step_07.png)
 
-**8. Set the running fit**
+**8. Check the running fit**
 
-Bring each edge roller into light contact. Tighten the edge axles and turn the disc through a full revolution. Check that the rollers turn freely and the housings sit flat.
+Turn the disc through a full revolution on the lower rollers. Check that the rollers turn freely and the housings sit flat.
 
-[![Set the running fit](assembly/cards/step_08.png)](assembly/render/raw/step_08.png)
+[![Check the running fit](assembly/cards/step_08.png)](assembly/render/raw/step_08.png)
 <!-- oobb-presentation:end -->
