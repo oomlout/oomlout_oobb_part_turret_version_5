@@ -26,8 +26,8 @@
   "quantity_audit": "Every physical item introduced once; singleton multipliers hidden; printed and hardware summary reconciled to production inventory; identical hardware roles combined",
   "layout_checks": "Text fits; only black typography; compact URL code/prefix hierarchy; no instruction prose or arrows; Parts precedes step 1 and signature padding is ruled or dotted",
   "physical_validation": "Not physically assembled or load tested",
-  "pdf_sha256": "4dec81d2a34904c804b9e1f51461de9edbcbdb1495bee89acf9fe0c3d671fa5e",
-  "html_sha256": "cfade5103c4e31d37b7c1fd82a53e8f044427ab35d8c006e392ae6cdb0d3b4bd",
+  "pdf_sha256": "b39d1d3cfedbc9f4337d1071165ac02990915d40a5b02705d1f59bc639fbcc37",
+  "html_sha256": "ad87036e6dea32efede6f17b3794375db5af2f54a0ac830f6d97cdbc4ab5bdf1",
   "html_slides": 8,
   "html_steps": 8,
   "html_self_contained": true,
@@ -45,6 +45,5 @@
       7,
       8
     ]
-  ],
-  "html_start": "page-01"
+  ]
 }

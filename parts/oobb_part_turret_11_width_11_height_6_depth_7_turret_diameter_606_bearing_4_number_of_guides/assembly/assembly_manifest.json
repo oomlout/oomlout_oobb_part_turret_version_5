@@ -33,12 +33,12 @@
       "Steps 1\u20134 show one guide pair. Repeat at all four stations. Quantities cover the complete turret.",
       "1. Set out the four guide pairs. Each lower housing has three hex recesses on its outside face.",
       "2. Press one M6 nut into the side opening of every upper and lower housing.",
-      "3. Pass an M6 \u00d7 20 hex bolt through each 606 bearing and one washer. Screw it into the side nut. Keep the washer against the printed housing.",
+      "3. For each of the eight face rollers, pass an M6 \u00d7 20 hex bolt through a 606 bearing and one washer. Screw it into the side nut. Keep the washer against the printed housing.",
       "4. Insert two M3 joining nuts and one M6 edge-axle nut into the underside of each lower housing.",
       "5. Set the frame on the four lower housings with their mounting holes aligned. Centre the disc in the opening with its underside on the face rollers.",
       "6. At each station, sandwich the 606 edge bearing between two washers. Seat the washers in the circular housing recesses, align the round M6 axle hole and close the upper housing onto the frame.",
-      "7. Fit one M6 \u00d7 40 hex bolt through the edge roller at each station. Seat two M3 \u00d7 25 countersunk screws in the upper housing and tighten them into the lower M3 nuts.",
-      "8. Turn the disc through a full revolution on the lower rollers. Check that the rollers turn freely and the housings sit flat.",
+      "7. Pass an M6 \u00d7 40 bolt through each edge roller into its captive M6 nut. Seat two M3 \u00d7 25 countersunk screws in the upper housing and tighten them into the lower M3 nuts.",
+      "8. Turn the disc a full revolution. Check all eight face rollers and four edge rollers for binding. Confirm the housings sit flat.",
       "AI-generated CAD illustrations and instructions. Physical fit has yet to be tested."
     ],
     "summary_title": "Printed parts",
@@ -47,6 +47,7 @@
     "signature_pages": 4,
     "summary_step": true,
     "viewer_layout": "a4-landscape-four-step",
+    "holder_url": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides",
     "viewer_start": "page-01"
   },
   "parts": {
@@ -55,28 +56,206 @@
       "quantity": 1,
       "entry": "assembled_frame();",
       "key": "frame",
-      "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/frame"
+      "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/frame",
+      "pieces": [
+        {
+          "key": "frame",
+          "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_1",
+          "name": "P1 Frame",
+          "quantity": 1,
+          "index": 1,
+          "md5_6_alpha": "6qc9xo_1",
+          "short_url": "https://oom.lt/a/6qc9xo_1",
+          "short_label": "oom.lt/a/6qc9xo_1",
+          "links": {
+            "a": "https://oom.lt/a/6qc9xo_1",
+            "bip": "https://oom.lt/bip/prosper_cry_impulse_install_1",
+            "md5": "https://oom.lt/md5/ac86a5_1",
+            "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_1"
+          },
+          "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_1"
+        }
+      ]
     },
     "rotor": {
       "name": "Disc",
       "quantity": 1,
       "entry": "assembled_disc();",
       "key": "rotor",
-      "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/rotor"
+      "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/rotor",
+      "pieces": [
+        {
+          "key": "rotor",
+          "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_2",
+          "name": "P2 Rotating disc",
+          "quantity": 1,
+          "index": 2,
+          "md5_6_alpha": "6qc9xo_2",
+          "short_url": "https://oom.lt/a/6qc9xo_2",
+          "short_label": "oom.lt/a/6qc9xo_2",
+          "links": {
+            "a": "https://oom.lt/a/6qc9xo_2",
+            "bip": "https://oom.lt/bip/prosper_cry_impulse_install_2",
+            "md5": "https://oom.lt/md5/ac86a5_2",
+            "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_2"
+          },
+          "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_2"
+        }
+      ]
     },
     "upper": {
       "name": "Upper housing",
       "quantity": 4,
       "entry": "clamp_half();",
       "key": "upper",
-      "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/upper"
+      "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/upper",
+      "pieces": [
+        {
+          "key": "upper",
+          "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_3",
+          "name": "P3 Upper housing (1 of 4)",
+          "quantity": 1,
+          "index": 3,
+          "md5_6_alpha": "6qc9xo_3",
+          "short_url": "https://oom.lt/a/6qc9xo_3",
+          "short_label": "oom.lt/a/6qc9xo_3",
+          "links": {
+            "a": "https://oom.lt/a/6qc9xo_3",
+            "bip": "https://oom.lt/bip/prosper_cry_impulse_install_3",
+            "md5": "https://oom.lt/md5/ac86a5_3",
+            "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_3"
+          },
+          "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_3"
+        },
+        {
+          "key": "upper",
+          "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_4",
+          "name": "P4 Upper housing (2 of 4)",
+          "quantity": 1,
+          "index": 4,
+          "md5_6_alpha": "6qc9xo_4",
+          "short_url": "https://oom.lt/a/6qc9xo_4",
+          "short_label": "oom.lt/a/6qc9xo_4",
+          "links": {
+            "a": "https://oom.lt/a/6qc9xo_4",
+            "bip": "https://oom.lt/bip/prosper_cry_impulse_install_4",
+            "md5": "https://oom.lt/md5/ac86a5_4",
+            "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_4"
+          },
+          "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_4"
+        },
+        {
+          "key": "upper",
+          "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_5",
+          "name": "P5 Upper housing (3 of 4)",
+          "quantity": 1,
+          "index": 5,
+          "md5_6_alpha": "6qc9xo_5",
+          "short_url": "https://oom.lt/a/6qc9xo_5",
+          "short_label": "oom.lt/a/6qc9xo_5",
+          "links": {
+            "a": "https://oom.lt/a/6qc9xo_5",
+            "bip": "https://oom.lt/bip/prosper_cry_impulse_install_5",
+            "md5": "https://oom.lt/md5/ac86a5_5",
+            "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_5"
+          },
+          "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_5"
+        },
+        {
+          "key": "upper",
+          "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_6",
+          "name": "P6 Upper housing (4 of 4)",
+          "quantity": 1,
+          "index": 6,
+          "md5_6_alpha": "6qc9xo_6",
+          "short_url": "https://oom.lt/a/6qc9xo_6",
+          "short_label": "oom.lt/a/6qc9xo_6",
+          "links": {
+            "a": "https://oom.lt/a/6qc9xo_6",
+            "bip": "https://oom.lt/bip/prosper_cry_impulse_install_6",
+            "md5": "https://oom.lt/md5/ac86a5_6",
+            "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_6"
+          },
+          "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_6"
+        }
+      ]
     },
     "lower": {
       "name": "Lower housing",
       "quantity": 4,
       "entry": "clamp_half(lower=true);",
       "key": "lower",
-      "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/lower"
+      "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/lower",
+      "pieces": [
+        {
+          "key": "lower",
+          "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_7",
+          "name": "P7 Lower housing (1 of 4)",
+          "quantity": 1,
+          "index": 7,
+          "md5_6_alpha": "6qc9xo_7",
+          "short_url": "https://oom.lt/a/6qc9xo_7",
+          "short_label": "oom.lt/a/6qc9xo_7",
+          "links": {
+            "a": "https://oom.lt/a/6qc9xo_7",
+            "bip": "https://oom.lt/bip/prosper_cry_impulse_install_7",
+            "md5": "https://oom.lt/md5/ac86a5_7",
+            "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_7"
+          },
+          "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_7"
+        },
+        {
+          "key": "lower",
+          "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_8",
+          "name": "P8 Lower housing (2 of 4)",
+          "quantity": 1,
+          "index": 8,
+          "md5_6_alpha": "6qc9xo_8",
+          "short_url": "https://oom.lt/a/6qc9xo_8",
+          "short_label": "oom.lt/a/6qc9xo_8",
+          "links": {
+            "a": "https://oom.lt/a/6qc9xo_8",
+            "bip": "https://oom.lt/bip/prosper_cry_impulse_install_8",
+            "md5": "https://oom.lt/md5/ac86a5_8",
+            "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_8"
+          },
+          "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_8"
+        },
+        {
+          "key": "lower",
+          "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_9",
+          "name": "P9 Lower housing (3 of 4)",
+          "quantity": 1,
+          "index": 9,
+          "md5_6_alpha": "6qc9xo_9",
+          "short_url": "https://oom.lt/a/6qc9xo_9",
+          "short_label": "oom.lt/a/6qc9xo_9",
+          "links": {
+            "a": "https://oom.lt/a/6qc9xo_9",
+            "bip": "https://oom.lt/bip/prosper_cry_impulse_install_9",
+            "md5": "https://oom.lt/md5/ac86a5_9",
+            "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_9"
+          },
+          "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_9"
+        },
+        {
+          "key": "lower",
+          "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_10",
+          "name": "P10 Lower housing (4 of 4)",
+          "quantity": 1,
+          "index": 10,
+          "md5_6_alpha": "6qc9xo_10",
+          "short_url": "https://oom.lt/a/6qc9xo_10",
+          "short_label": "oom.lt/a/6qc9xo_10",
+          "links": {
+            "a": "https://oom.lt/a/6qc9xo_10",
+            "bip": "https://oom.lt/bip/prosper_cry_impulse_install_10",
+            "md5": "https://oom.lt/md5/ac86a5_10",
+            "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_10"
+          },
+          "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_10"
+        }
+      ]
     },
     "bearing": {
       "name": "606 bearing",
@@ -161,6 +340,148 @@
       "loose_parts": {
         "upper": 4,
         "lower": 4
+      },
+      "pieces": {
+        "upper": [
+          {
+            "key": "upper",
+            "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_3",
+            "name": "P3 Upper housing (1 of 4)",
+            "quantity": 1,
+            "index": 3,
+            "md5_6_alpha": "6qc9xo_3",
+            "short_url": "https://oom.lt/a/6qc9xo_3",
+            "short_label": "oom.lt/a/6qc9xo_3",
+            "links": {
+              "a": "https://oom.lt/a/6qc9xo_3",
+              "bip": "https://oom.lt/bip/prosper_cry_impulse_install_3",
+              "md5": "https://oom.lt/md5/ac86a5_3",
+              "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_3"
+            },
+            "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_3"
+          },
+          {
+            "key": "upper",
+            "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_4",
+            "name": "P4 Upper housing (2 of 4)",
+            "quantity": 1,
+            "index": 4,
+            "md5_6_alpha": "6qc9xo_4",
+            "short_url": "https://oom.lt/a/6qc9xo_4",
+            "short_label": "oom.lt/a/6qc9xo_4",
+            "links": {
+              "a": "https://oom.lt/a/6qc9xo_4",
+              "bip": "https://oom.lt/bip/prosper_cry_impulse_install_4",
+              "md5": "https://oom.lt/md5/ac86a5_4",
+              "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_4"
+            },
+            "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_4"
+          },
+          {
+            "key": "upper",
+            "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_5",
+            "name": "P5 Upper housing (3 of 4)",
+            "quantity": 1,
+            "index": 5,
+            "md5_6_alpha": "6qc9xo_5",
+            "short_url": "https://oom.lt/a/6qc9xo_5",
+            "short_label": "oom.lt/a/6qc9xo_5",
+            "links": {
+              "a": "https://oom.lt/a/6qc9xo_5",
+              "bip": "https://oom.lt/bip/prosper_cry_impulse_install_5",
+              "md5": "https://oom.lt/md5/ac86a5_5",
+              "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_5"
+            },
+            "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_5"
+          },
+          {
+            "key": "upper",
+            "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_6",
+            "name": "P6 Upper housing (4 of 4)",
+            "quantity": 1,
+            "index": 6,
+            "md5_6_alpha": "6qc9xo_6",
+            "short_url": "https://oom.lt/a/6qc9xo_6",
+            "short_label": "oom.lt/a/6qc9xo_6",
+            "links": {
+              "a": "https://oom.lt/a/6qc9xo_6",
+              "bip": "https://oom.lt/bip/prosper_cry_impulse_install_6",
+              "md5": "https://oom.lt/md5/ac86a5_6",
+              "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_6"
+            },
+            "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_6"
+          }
+        ],
+        "lower": [
+          {
+            "key": "lower",
+            "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_7",
+            "name": "P7 Lower housing (1 of 4)",
+            "quantity": 1,
+            "index": 7,
+            "md5_6_alpha": "6qc9xo_7",
+            "short_url": "https://oom.lt/a/6qc9xo_7",
+            "short_label": "oom.lt/a/6qc9xo_7",
+            "links": {
+              "a": "https://oom.lt/a/6qc9xo_7",
+              "bip": "https://oom.lt/bip/prosper_cry_impulse_install_7",
+              "md5": "https://oom.lt/md5/ac86a5_7",
+              "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_7"
+            },
+            "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_7"
+          },
+          {
+            "key": "lower",
+            "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_8",
+            "name": "P8 Lower housing (2 of 4)",
+            "quantity": 1,
+            "index": 8,
+            "md5_6_alpha": "6qc9xo_8",
+            "short_url": "https://oom.lt/a/6qc9xo_8",
+            "short_label": "oom.lt/a/6qc9xo_8",
+            "links": {
+              "a": "https://oom.lt/a/6qc9xo_8",
+              "bip": "https://oom.lt/bip/prosper_cry_impulse_install_8",
+              "md5": "https://oom.lt/md5/ac86a5_8",
+              "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_8"
+            },
+            "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_8"
+          },
+          {
+            "key": "lower",
+            "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_9",
+            "name": "P9 Lower housing (3 of 4)",
+            "quantity": 1,
+            "index": 9,
+            "md5_6_alpha": "6qc9xo_9",
+            "short_url": "https://oom.lt/a/6qc9xo_9",
+            "short_label": "oom.lt/a/6qc9xo_9",
+            "links": {
+              "a": "https://oom.lt/a/6qc9xo_9",
+              "bip": "https://oom.lt/bip/prosper_cry_impulse_install_9",
+              "md5": "https://oom.lt/md5/ac86a5_9",
+              "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_9"
+            },
+            "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_9"
+          },
+          {
+            "key": "lower",
+            "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_10",
+            "name": "P10 Lower housing (4 of 4)",
+            "quantity": 1,
+            "index": 10,
+            "md5_6_alpha": "6qc9xo_10",
+            "short_url": "https://oom.lt/a/6qc9xo_10",
+            "short_label": "oom.lt/a/6qc9xo_10",
+            "links": {
+              "a": "https://oom.lt/a/6qc9xo_10",
+              "bip": "https://oom.lt/bip/prosper_cry_impulse_install_10",
+              "md5": "https://oom.lt/md5/ac86a5_10",
+              "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_10"
+            },
+            "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_10"
+          }
+        ]
       }
     },
     {
@@ -170,10 +491,11 @@
       "number": 2,
       "loose_parts": {
         "nut": 8
-      }
+      },
+      "pieces": {}
     },
     {
-      "action": "Pass an M6 \u00d7 20 hex bolt through each 606 bearing and one washer. Screw it into the side nut. Keep the washer against the printed housing.",
+      "action": "For each of the eight face rollers, pass an M6 \u00d7 20 hex bolt through a 606 bearing and one washer. Screw it into the side nut. Keep the washer against the printed housing.",
       "title": "Fit the face rollers",
       "key": "step_03",
       "number": 3,
@@ -181,7 +503,8 @@
         "bearing": 8,
         "washer": 8,
         "face_bolt": 8
-      }
+      },
+      "pieces": {}
     },
     {
       "action": "Insert two M3 joining nuts and one M6 edge-axle nut into the underside of each lower housing.",
@@ -191,7 +514,8 @@
       "loose_parts": {
         "joining_nut": 8,
         "nut": 4
-      }
+      },
+      "pieces": {}
     },
     {
       "action": "Set the frame on the four lower housings with their mounting holes aligned. Centre the disc in the opening with its underside on the face rollers.",
@@ -201,6 +525,46 @@
       "loose_parts": {
         "frame": 1,
         "rotor": 1
+      },
+      "pieces": {
+        "frame": [
+          {
+            "key": "frame",
+            "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_1",
+            "name": "P1 Frame",
+            "quantity": 1,
+            "index": 1,
+            "md5_6_alpha": "6qc9xo_1",
+            "short_url": "https://oom.lt/a/6qc9xo_1",
+            "short_label": "oom.lt/a/6qc9xo_1",
+            "links": {
+              "a": "https://oom.lt/a/6qc9xo_1",
+              "bip": "https://oom.lt/bip/prosper_cry_impulse_install_1",
+              "md5": "https://oom.lt/md5/ac86a5_1",
+              "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_1"
+            },
+            "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_1"
+          }
+        ],
+        "rotor": [
+          {
+            "key": "rotor",
+            "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_2",
+            "name": "P2 Rotating disc",
+            "quantity": 1,
+            "index": 2,
+            "md5_6_alpha": "6qc9xo_2",
+            "short_url": "https://oom.lt/a/6qc9xo_2",
+            "short_label": "oom.lt/a/6qc9xo_2",
+            "links": {
+              "a": "https://oom.lt/a/6qc9xo_2",
+              "bip": "https://oom.lt/bip/prosper_cry_impulse_install_2",
+              "md5": "https://oom.lt/md5/ac86a5_2",
+              "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_2"
+            },
+            "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_2"
+          }
+        ]
       }
     },
     {
@@ -211,24 +575,27 @@
       "loose_parts": {
         "bearing": 4,
         "washer": 8
-      }
+      },
+      "pieces": {}
     },
     {
-      "action": "Fit one M6 \u00d7 40 hex bolt through the edge roller at each station. Seat two M3 \u00d7 25 countersunk screws in the upper housing and tighten them into the lower M3 nuts.",
+      "action": "Pass an M6 \u00d7 40 bolt through each edge roller into its captive M6 nut. Seat two M3 \u00d7 25 countersunk screws in the upper housing and tighten them into the lower M3 nuts.",
       "title": "Join the guides",
       "key": "step_07",
       "number": 7,
       "loose_parts": {
         "joining_screw": 8,
         "joint_bolt": 4
-      }
+      },
+      "pieces": {}
     },
     {
-      "action": "Turn the disc through a full revolution on the lower rollers. Check that the rollers turn freely and the housings sit flat.",
+      "action": "Turn the disc a full revolution. Check all eight face rollers and four edge rollers for binding. Confirm the housings sit flat.",
       "title": "Check the running fit",
       "key": "step_08",
       "number": 8,
-      "loose_parts": {}
+      "loose_parts": {},
+      "pieces": {}
     }
   ],
   "printed_keys": [
@@ -239,37 +606,226 @@
   ],
   "physical_item_count": 78,
   "print_layout_sha256": "477b8032292f6bdd1331d67b81ff794200f145c39f6d03630f2ce60eb3c98b3f",
-  "cad_sha256": "ceae1c59cffe8d1ef96ca7af54dbdc40205c75dd59a03f3d4387612504c27f64",
-  "logo_source_sha256": "72918ba326599a1e6ae495ae4cabb51cc7a462035d35ee30de984229e30d9d67",
+  "cad_sha256": "26267a00d51165eb841f425243a900aef26756814e23195a3c7f2bf75de380fa",
+  "render_inputs": "c7cab73228370448b5827ba085e394e37a15fc6da2a613652b8f5cb6148f4010",
+  "illustrations": {
+    "part_frame.png": "0dcc5ebb73da52d4561640c623ced1a39f01fcab72fd874b074b92641d0bd6f8",
+    "part_rotor.png": "230a69afff47a90a1a19a90f52c98d9880f3aeade1a4a3c58d27b2dcaedbc760",
+    "part_upper.png": "88f08ae70518b601a5f0fbe32c45fa3726cbdffc9a61d5f13efaff57ee348195",
+    "part_lower.png": "2b7d06474e9f75102bc7949cc4ffec1447e87bbb35b05c82c7c4f8dccdaae4bc",
+    "part_bearing.png": "a3f45d60a06628eaa68078b9592ff4d5acbb796e21d7ee415f5ef8cff6edf592",
+    "part_washer.png": "2784dc8650a6b28d835231524d30ffabbe0d7a6825d1984f274876b58d2b649c",
+    "part_face_bolt.png": "f8ccaebcae32da650e977f273af9569fa610e7128faf0a56dc2713b9ab3266c1",
+    "part_joining_screw.png": "bc21e5f14d71d294b0c987926b9df2c15a26ac3f2dfc58977346ed5287513d45",
+    "part_joining_nut.png": "c16df0ca1b4429ea09c36c68461817d8f8ae6d263d0680884f108a849f9337ef",
+    "part_joint_bolt.png": "f7f001e903a0a07ee1a4633716038a17c576b7f70b79de92acaff31424c3279c",
+    "part_nut.png": "a9ec0e6328a7533f13910b1c99c93e1d77aacd8da0d534cedd93ab0517f6543f",
+    "step_01.png": "e191b778a7eacb24c8a5f0f83f08bf8d9861f2816362a67a7bae4e6703c4f304",
+    "step_02.png": "fabc276b92233e5acbdffe3cd41529b1a6610c0914333bfe1b1b2c75ebbbc843",
+    "step_03.png": "658ac85c755f803a9a3ce05f0d80283b6b02a3b3dc146c83428d9ad467c4f251",
+    "step_04.png": "4b367cd77f6478e9835e7ec38df13b6194b00a53f19f2e9008f3a33bf2abfb5e",
+    "step_05.png": "684ef88167c24fbb93f41652c74be72856a1379c3619594b79a983c0f5de207e",
+    "step_06.png": "13a16a46f0ceb05a8c8779861fe99f9114fc13dcf5f5c35eb7d269f0eee71da9",
+    "step_07.png": "4433838d7207b8fe8765d8336359c0924ddaee66928552b541e5f140508833f6",
+    "step_08.png": "79cbf2929de72d466ee654844791a3c08908e1a6d9b52f6354b82cb4795b7e83",
+    "underside.png": "22c344d48dde72f4c3d65673208d3e409542354eb77ee39e9b0333750a36df6e",
+    "guide_detail.png": "5d2acd88b297e689bd695d2cf8c43590e8d6178d62affafce902e58945ab6d3a",
+    "exploded.png": "ad33c5a50b1d48aafa9f852d83cfce999fa45eb83ec46e87f41b93ffb24bda27",
+    "book_cover.png": "a1165677185ed5ed9ad84fd842e8e4018cb0b211ad31066f5b295c68d2e63b8c"
+  },
+  "logo_source_sha256": "f4e85602791944376889a7337718986695f4ee0fd99dfd3bf0ae73445ebdc3ef",
+  "source_hashes": {
+    "working_populate.py": "8af20f1473eccd7d8d507b8ec98b424b8bfd18bf56d8de41423d083028eb4bf7",
+    "working_oomp_populate.py": "06ef0c6f1fcef3f71fbe183f36a7509c41b7136d46a19bc3a527cfee1a7d2a1c",
+    "working_oomp.py": "85b83c47cd9378336669df29ee040f4b5aa40951e9d2979de50daca40b4b699b",
+    "working_3mf.py": "782c6b901ddd16fc76c9e3e6210187bb32d983d5b9b933614a1e4b0b45ac99ea",
+    "working_pieces.py": "6cfb057f987e2c514a1687867c643dfc45070bbbc2bee90c1f281db1738230bc",
+    "working_printed_pieces.py": "ca87c4ed053c626e7a15e111129930d60289d8ca800a52d8a20827bd7c346387",
+    "turret.scad": "831db654f1fc0f977f184988e6a7d0bb231cabe677ebd88328e441a5da1a9a43",
+    "turret_assembly.py": "fcbeb0b7e9f64a569dc145a7cf7acc2e6a5c4e095b427f042af707be82d7c777",
+    "turret_cad.py": "2d19ecf10eaaa1e15e8561869d2d647b2f9e7ab8a01f49dcf35ca4510745d0da",
+    "presentation/assembly_booklet.py": "4be773e04fe05d8b88bee409248e698ee0284d1499f4e55945353756d9435fe7",
+    "presentation/assembly_book_sheets.py": "807e2f931712e6eadb73e508e18bc8ed41a3c175945b70f8b72290990ec5afa5",
+    "presentation/assembly_viewer.py": "4df55d66d90fce8287b932167b43efb7a08b9c0a26cf3a032ab475a880341faa",
+    "presentation/scripts/assembly_offline.py": "bcd02fa9fd5cc009bff9b0597f7c2c275eee419426af68500f744fcb3ecedbd5",
+    "presentation/templates/assembly_page_viewer.html": "c901ad727cf12e0691f873818adcc3b70d8ac20b7f3a9bbb575bd6f6ac8aa590",
+    "config/part_details/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/working.yaml": "96213c6c08daf26d97b9ee4abd2412eab2630dfd3e3e227acba9428f5aad8125",
+    "parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/working.yaml": "3a1f57af59a89b8ed505663081afe590ad6a36708718c6d92d8463b5fa179a8a",
+    "parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/pieces.json": "f2aba0bc3b7a8d8b9a00da093d18a3c15b2510e3d97b65d09ee7fbf8947ef10d",
+    "parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/true.scad": "26267a00d51165eb841f425243a900aef26756814e23195a3c7f2bf75de380fa",
+    "parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl": "477b8032292f6bdd1331d67b81ff794200f145c39f6d03630f2ce60eb3c98b3f"
+  },
   "summary_inventory": {
     "printed": [
       {
-        "name": "Plate",
-        "quantity": 1,
-        "entry": "assembled_frame();",
         "key": "frame",
-        "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/frame"
-      },
-      {
-        "name": "Disc",
+        "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_1",
+        "name": "P1 Frame",
         "quantity": 1,
-        "entry": "assembled_disc();",
+        "index": 1,
+        "md5_6_alpha": "6qc9xo_1",
+        "short_url": "https://oom.lt/a/6qc9xo_1",
+        "short_label": "oom.lt/a/6qc9xo_1",
+        "links": {
+          "a": "https://oom.lt/a/6qc9xo_1",
+          "bip": "https://oom.lt/bip/prosper_cry_impulse_install_1",
+          "md5": "https://oom.lt/md5/ac86a5_1",
+          "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_1"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_1"
+      },
+      {
         "key": "rotor",
-        "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/rotor"
+        "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_2",
+        "name": "P2 Rotating disc",
+        "quantity": 1,
+        "index": 2,
+        "md5_6_alpha": "6qc9xo_2",
+        "short_url": "https://oom.lt/a/6qc9xo_2",
+        "short_label": "oom.lt/a/6qc9xo_2",
+        "links": {
+          "a": "https://oom.lt/a/6qc9xo_2",
+          "bip": "https://oom.lt/bip/prosper_cry_impulse_install_2",
+          "md5": "https://oom.lt/md5/ac86a5_2",
+          "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_2"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_2"
       },
       {
-        "name": "Upper housing",
-        "quantity": 4,
-        "entry": "clamp_half();",
         "key": "upper",
-        "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/upper"
+        "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_3",
+        "name": "P3 Upper housing (1 of 4)",
+        "quantity": 1,
+        "index": 3,
+        "md5_6_alpha": "6qc9xo_3",
+        "short_url": "https://oom.lt/a/6qc9xo_3",
+        "short_label": "oom.lt/a/6qc9xo_3",
+        "links": {
+          "a": "https://oom.lt/a/6qc9xo_3",
+          "bip": "https://oom.lt/bip/prosper_cry_impulse_install_3",
+          "md5": "https://oom.lt/md5/ac86a5_3",
+          "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_3"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_3"
       },
       {
-        "name": "Lower housing",
-        "quantity": 4,
-        "entry": "clamp_half(lower=true);",
+        "key": "upper",
+        "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_4",
+        "name": "P4 Upper housing (2 of 4)",
+        "quantity": 1,
+        "index": 4,
+        "md5_6_alpha": "6qc9xo_4",
+        "short_url": "https://oom.lt/a/6qc9xo_4",
+        "short_label": "oom.lt/a/6qc9xo_4",
+        "links": {
+          "a": "https://oom.lt/a/6qc9xo_4",
+          "bip": "https://oom.lt/bip/prosper_cry_impulse_install_4",
+          "md5": "https://oom.lt/md5/ac86a5_4",
+          "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_4"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_4"
+      },
+      {
+        "key": "upper",
+        "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_5",
+        "name": "P5 Upper housing (3 of 4)",
+        "quantity": 1,
+        "index": 5,
+        "md5_6_alpha": "6qc9xo_5",
+        "short_url": "https://oom.lt/a/6qc9xo_5",
+        "short_label": "oom.lt/a/6qc9xo_5",
+        "links": {
+          "a": "https://oom.lt/a/6qc9xo_5",
+          "bip": "https://oom.lt/bip/prosper_cry_impulse_install_5",
+          "md5": "https://oom.lt/md5/ac86a5_5",
+          "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_5"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_5"
+      },
+      {
+        "key": "upper",
+        "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_6",
+        "name": "P6 Upper housing (4 of 4)",
+        "quantity": 1,
+        "index": 6,
+        "md5_6_alpha": "6qc9xo_6",
+        "short_url": "https://oom.lt/a/6qc9xo_6",
+        "short_label": "oom.lt/a/6qc9xo_6",
+        "links": {
+          "a": "https://oom.lt/a/6qc9xo_6",
+          "bip": "https://oom.lt/bip/prosper_cry_impulse_install_6",
+          "md5": "https://oom.lt/md5/ac86a5_6",
+          "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_6"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_6"
+      },
+      {
         "key": "lower",
-        "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/lower"
+        "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_7",
+        "name": "P7 Lower housing (1 of 4)",
+        "quantity": 1,
+        "index": 7,
+        "md5_6_alpha": "6qc9xo_7",
+        "short_url": "https://oom.lt/a/6qc9xo_7",
+        "short_label": "oom.lt/a/6qc9xo_7",
+        "links": {
+          "a": "https://oom.lt/a/6qc9xo_7",
+          "bip": "https://oom.lt/bip/prosper_cry_impulse_install_7",
+          "md5": "https://oom.lt/md5/ac86a5_7",
+          "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_7"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_7"
+      },
+      {
+        "key": "lower",
+        "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_8",
+        "name": "P8 Lower housing (2 of 4)",
+        "quantity": 1,
+        "index": 8,
+        "md5_6_alpha": "6qc9xo_8",
+        "short_url": "https://oom.lt/a/6qc9xo_8",
+        "short_label": "oom.lt/a/6qc9xo_8",
+        "links": {
+          "a": "https://oom.lt/a/6qc9xo_8",
+          "bip": "https://oom.lt/bip/prosper_cry_impulse_install_8",
+          "md5": "https://oom.lt/md5/ac86a5_8",
+          "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_8"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_8"
+      },
+      {
+        "key": "lower",
+        "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_9",
+        "name": "P9 Lower housing (3 of 4)",
+        "quantity": 1,
+        "index": 9,
+        "md5_6_alpha": "6qc9xo_9",
+        "short_url": "https://oom.lt/a/6qc9xo_9",
+        "short_label": "oom.lt/a/6qc9xo_9",
+        "links": {
+          "a": "https://oom.lt/a/6qc9xo_9",
+          "bip": "https://oom.lt/bip/prosper_cry_impulse_install_9",
+          "md5": "https://oom.lt/md5/ac86a5_9",
+          "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_9"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_9"
+      },
+      {
+        "key": "lower",
+        "id": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_10",
+        "name": "P10 Lower housing (4 of 4)",
+        "quantity": 1,
+        "index": 10,
+        "md5_6_alpha": "6qc9xo_10",
+        "short_url": "https://oom.lt/a/6qc9xo_10",
+        "short_label": "oom.lt/a/6qc9xo_10",
+        "links": {
+          "a": "https://oom.lt/a/6qc9xo_10",
+          "bip": "https://oom.lt/bip/prosper_cry_impulse_install_10",
+          "md5": "https://oom.lt/md5/ac86a5_10",
+          "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_10"
+        },
+        "identity_source": "https://github.com/oomlout/oomlout_oobb_part_turret_version_5/tree/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/part_10"
       }
     ],
     "hardware": [

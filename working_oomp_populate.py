@@ -2,6 +2,7 @@
 from contextlib import chdir
 from pathlib import Path
 
+from working_populate import definitions
 from oomp_populate_helper import build_oomp_id, write_extras
 
 
@@ -61,60 +62,64 @@ def get_606_guide(**kwargs):
 
 
 def get_frame_options(**kwargs):
-    return [
-        {
-            "width": 11,
-            "height": 11,
-            "turret_diameter": 7,
-        },
-        {
-            "width": 9,
-            "height": 9,
-            "turret_diameter": 5,
-        },
-        {
-            "width": 7,
-            "height": 7,
-            "turret_diameter": 3,
-        },
-    ]
+    frames = []
+    for record in definitions(**kwargs):
+        params = record["parameters"]
+        frames.append({key: params[key] for key in ("width", "height", "turret_diameter")})
+    return frames
 
 
 def get_assembly_steps(**kwargs):
-    return [
+    steps = []
+    steps.append(
         {
             "title": "Identify the housings",
             "action": "Set out the four guide pairs. Each lower housing has three hex recesses on its outside face.",
-        },
+        }
+    )
+    steps.append(
         {
             "title": "Load the face-axle nuts",
             "action": "Press one M6 nut into the side opening of every upper and lower housing.",
-        },
+        }
+    )
+    steps.append(
         {
             "title": "Fit the face rollers",
-            "action": "Pass an M6 × 20 hex bolt through each 606 bearing and one washer. Screw it into the side nut. Keep the washer against the printed housing.",
-        },
+            "action": "For each of the eight face rollers, pass an M6 × 20 hex bolt through a 606 bearing and one washer. Screw it into the side nut. Keep the washer against the printed housing.",
+        }
+    )
+    steps.append(
         {
             "title": "Load the lower housings",
             "action": "Insert two M3 joining nuts and one M6 edge-axle nut into the underside of each lower housing.",
-        },
+        }
+    )
+    steps.append(
         {
             "title": "Seat the frame and disc",
             "action": "Set the frame on the four lower housings with their mounting holes aligned. Centre the disc in the opening with its underside on the face rollers.",
-        },
+        }
+    )
+    steps.append(
         {
             "title": "Stack the edge rollers",
             "action": "At each station, sandwich the 606 edge bearing between two washers. Seat the washers in the circular housing recesses, align the round M6 axle hole and close the upper housing onto the frame.",
-        },
+        }
+    )
+    steps.append(
         {
             "title": "Join the guides",
-            "action": "Fit one M6 × 40 hex bolt through the edge roller at each station. Seat two M3 × 25 countersunk screws in the upper housing and tighten them into the lower M3 nuts.",
-        },
+            "action": "Pass an M6 × 40 bolt through each edge roller into its captive M6 nut. Seat two M3 × 25 countersunk screws in the upper housing and tighten them into the lower M3 nuts.",
+        }
+    )
+    steps.append(
         {
             "title": "Check the running fit",
-            "action": "Turn the disc through a full revolution on the lower rollers. Check that the rollers turn freely and the housings sit flat.",
-        },
-    ]
+            "action": "Turn the disc a full revolution. Check all eight face rollers and four edge rollers for binding. Confirm the housings sit flat.",
+        }
+    )
+    return steps
 
 
 def get_part(**kwargs):
@@ -226,16 +231,18 @@ def get_part(**kwargs):
 
 
 def get_active_parts(**kwargs):
-    frame_options = get_frame_options(**kwargs)
-    if "width" in kwargs or "height" in kwargs:
-        frame_options = [{}]
-    elif "turret_diameter" in kwargs:
-        frame_options = [frame for frame in frame_options if frame["turret_diameter"] == kwargs["turret_diameter"]]
+    selected = {key: kwargs[key] for key in ("width", "height", "turret_diameter") if key in kwargs}
     parts = []
-    for frame in frame_options:
-        options = frame.copy()
+    for design in definitions(**kwargs):
+        options = design["parameters"].copy()
+        if any(options[key] != value for key, value in selected.items()):
+            continue
         options.update(kwargs)
         part = get_part(**options)
+        if build_oomp_id(part) != design["id"]:
+            raise ValueError(f"Parameter changes require a matching taxonomy ID for {design['id']}")
+        part["printed_pieces"] = design["printed_pieces"]
+        part["hardware"] = design["hardware"]
         parts.append(part)
     return parts
 
@@ -254,7 +261,10 @@ def catalogue_records(**kwargs):
 def main(**kwargs):
     selected = kwargs.get("filter", "")
     project_directory = Path(__file__).resolve().parent
-    parts = [part for part in get_active_parts(**kwargs) if selected in build_oomp_id(part)]
+    parts = []
+    for part in get_active_parts(**kwargs):
+        if selected in build_oomp_id(part):
+            parts.append(part)
     if parts:
         with chdir(project_directory):
             write_extras(parts)

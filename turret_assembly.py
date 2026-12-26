@@ -18,7 +18,8 @@ from trimesh.transformations import rotation_matrix, translation_matrix
 
 from presentation import assembly_booklet, assembly_viewer
 from turret_cad import export_mesh, get_parameters
-from working_oomp_populate import catalogue_records
+from working_oomp_populate import catalogue_records, get_active_parts, build_oomp_id
+import working_pieces
 
 
 ROOT = Path(__file__).resolve().parent
@@ -182,7 +183,28 @@ def assembly_instances(**kwargs):
     return items
 
 
+def file_hash(path):
+    content = path.read_bytes()
+    if path.suffix in (".py", ".scad", ".yaml", ".svg", ".html", ".json"):
+        content = content.replace(b"\r\n", b"\n")
+    return hashlib.sha256(content).hexdigest()
+
+
+def render_inputs(folder, job, parts):
+    scene = dict(job)
+    scene.pop("output")
+    scene["items"] = []
+    for item in job["items"]:
+        scene["items"].append(dict(item, source=Path(item["source"]).name))
+    scene["entries"] = {key: part["entry"] for key, part in parts.items()}
+    scene["cad"] = file_hash(folder / "true.scad")
+    scene["stl"] = file_hash(folder / "3dpr.stl")
+    scene["renderer"] = file_hash(ROOT / "presentation/render_steps.py")
+    return hashlib.sha256(json.dumps(scene, sort_keys=True).encode()).hexdigest()
+
+
 def publish(**kwargs):
+    reuse = kwargs.get("reuse_renders", False)
     folder = kwargs["folder"]
     record = kwargs["record"]
     p = get_parameters(geometry=record["oobb_details"])
@@ -199,21 +221,22 @@ def publish(**kwargs):
     raw.mkdir(parents=True,exist_ok=True)
     with TemporaryDirectory() as temporary:
         stage = Path(temporary)
-        for key, part in parts.items():
-            (stage/(key+".scad")).write_text(f"use <{(folder/'true.scad').as_posix()}>;\n$fn=96;\n{part['entry']}\n")
-            export_mesh(executable=kwargs["openscad"],staging=stage,name=key)
         items = assembly_instances(parameters=p,stage=stage)
-        printed = ("frame","rotor","upper","lower")
-        expected = []
-        for key in printed:
-            mesh = trimesh.load_mesh(stage/(key+".stl"))
-            expected.extend([mesh.volume]*parts[key]["quantity"])
-        bodies = trimesh.load_mesh(folder/"3dpr.stl").split(only_watertight=False,repair=False)
-        actual = [body.volume for body in bodies]
-        if len(actual)!=len(expected) or not all(body.is_volume for body in bodies):
-            raise ValueError("The print layout must contain one closed mesh for each printed item")
-        if not np.allclose(sorted(actual),sorted(expected),atol=.015,rtol=1e-6):
-            raise ValueError("Rebuild the print layout before publishing the changed assembly")
+        if not reuse:
+            for key, part in parts.items():
+                (stage/(key+".scad")).write_text(f"use <{(folder/'true.scad').as_posix()}>;\n$fn=96;\n{part['entry']}\n")
+                export_mesh(executable=kwargs["openscad"],staging=stage,name=key)
+            printed = ("frame","rotor","upper","lower")
+            expected = []
+            for key in printed:
+                mesh = trimesh.load_mesh(stage/(key+".stl"))
+                expected.extend([mesh.volume]*parts[key]["quantity"])
+            bodies = trimesh.load_mesh(folder/"3dpr.stl").split(only_watertight=False,repair=False)
+            actual = [body.volume for body in bodies]
+            if len(actual)!=len(expected) or not all(body.is_volume for body in bodies):
+                raise ValueError("The print layout must contain one closed mesh for each printed item")
+            if not np.allclose(sorted(actual),sorted(expected),atol=.015,rtol=1e-6):
+                raise ValueError("Rebuild the print layout before publishing the changed assembly")
         if Counter(item["key"] for item in items) != {k:v["quantity"] for k,v in parts.items()}:
             raise ValueError("Assembly poses disagree with the hardware and printed inventory")
         views = []
@@ -266,13 +289,21 @@ def publish(**kwargs):
             "items": items,
             "views": views,
         }
-        job_file = stage/"render.json"
-        job_file.write_text(json.dumps(job),encoding="utf-8")
-        command = [kwargs["blender"],"--background","--factory-startup","--python-exit-code","1",
-                   "--python",str(ROOT/"presentation/render_steps.py"),"--",str(job_file)]
-        result = subprocess.run(command,capture_output=True,text=True,errors="replace")
-        if result.returncode:
-            raise RuntimeError(result.stdout[-3500:]+result.stderr[-2000:])
+        signature = render_inputs(folder, job, parts)
+        images = [raw / (view["name"] + ".png") for view in views]
+        if reuse:
+            previous = json.loads((output / "assembly_manifest.json").read_bytes())
+            if previous["render_inputs"] != signature or previous["illustrations"] != {
+                    path.name: file_hash(path) for path in images}:
+                raise ValueError(f"Scene changed for {folder.name}. Run the full build.")
+        else:
+            job_file = stage/"render.json"
+            job_file.write_text(json.dumps(job),encoding="utf-8")
+            command = [kwargs["blender"],"--background","--factory-startup","--python-exit-code","1",
+                       "--python",str(ROOT/"presentation/render_steps.py"),"--",str(job_file)]
+            result = subprocess.run(command,capture_output=True,text=True,errors="replace")
+            if result.returncode:
+                raise RuntimeError(result.stdout[-3500:]+result.stderr[-2000:])
     g = record["oobb_details"]
     title = f'{g["width"]} × {g["height"]} OOBB turret'
     data = {
@@ -320,9 +351,24 @@ def publish(**kwargs):
         "printed_keys": ["frame","rotor","upper","lower"],
         "physical_item_count": len(items),
         "print_layout_sha256": hashlib.sha256((folder/"3dpr.stl").read_bytes()).hexdigest(),
-        "cad_sha256": hashlib.sha256((folder/"true.scad").read_bytes()).hexdigest(),
-        "logo_source_sha256": hashlib.sha256((ROOT/"presentation/oomlout-LOGO-unshaded-vector.svg").read_bytes()).hexdigest(),
+        "cad_sha256": file_hash(folder / "true.scad"),
+        "render_inputs": signature,
+        "illustrations": {path.name: file_hash(path) for path in images},
+        "logo_source_sha256": file_hash(ROOT / "presentation/oomlout-LOGO-unshaded-vector.svg"),
     }
+    sources = [
+        "working_populate.py", "working_oomp_populate.py", "working_oomp.py",
+        "working_3mf.py", "working_pieces.py", "working_printed_pieces.py",
+        "turret.scad", "turret_assembly.py", "turret_cad.py",
+        "presentation/assembly_booklet.py", "presentation/assembly_book_sheets.py",
+        "presentation/assembly_viewer.py", "presentation/scripts/assembly_offline.py",
+        "presentation/templates/assembly_page_viewer.html",
+        f"config/part_details/{folder.name}/working.yaml",
+        f"parts/{folder.name}/working.yaml", f"parts/{folder.name}/pieces.json",
+        f"parts/{folder.name}/true.scad", f"parts/{folder.name}/3dpr.stl",
+    ]
+    data["source_hashes"] = {name: file_hash(ROOT / name) for name in sources}
+    working_pieces.index_book(folder=folder, data=data)
     assembly_booklet.publish(output=output,data=data)
     assembly_booklet.review_outputs(output=output,data=data)
     publish_assets(folder=folder,record=record,data=data)
@@ -335,11 +381,12 @@ def publish_assets(**kwargs):
     output = folder/"assembly"
     raw = output/"render"/"raw"
     parts = data["parts"]
-    assembly_viewer.publish(output=output,data=data)
     with (output/"parts.csv").open("w",encoding="utf-8",newline="") as stream:
-        writer = csv.DictWriter(stream,["key","name","id","quantity","identity_source","short_url"],extrasaction="ignore")
+        writer = csv.DictWriter(stream,["key","name","id","quantity","identity_source","short_url"],extrasaction="ignore",lineterminator="\n")
         writer.writeheader()
-        writer.writerows(parts.values())
+        for item in parts.values():
+            writer.writerows(item.get("pieces", [item]))
+    assembly_viewer.publish(output=output,data=data)
     for source,target in (("book_cover","studio"),("exploded","exploded"),("underside","underside"),("guide_detail","guide_detail")):
         with Image.open(raw/(source+".png")) as image:
             sheet = Image.new("RGB",image.size,"#f7f6f1")
@@ -364,6 +411,25 @@ def write_readme(**kwargs):
     path.write_text(block.rstrip()+"\n",encoding="utf-8")
 
 
+def guide_links(folder):
+    path = folder.relative_to(ROOT).as_posix()
+    html = f"{PROJECT_URL}/raw/refs/heads/main/{path}/assembly/assembly_instructions.html"
+    pdf = f"{PROJECT_URL}/blob/main/{path}/assembly/assembly_instructions.pdf"
+    return (f"[Open assembly viewer]({viewer_url(folder)}) · "
+            f"[Offline assembly guide (HTML)]({html}) · [Full assembly guide (PDF)]({pdf}?raw=true)")
+
+
+def piece_links(items):
+    return " · ".join(f'[P{piece["index"]}](part_{piece["index"]}/)' for piece in items)
+
+
+def introduced(step):
+    rows = []
+    for key, copies in step.get("pieces", {}).items():
+        rows.append(piece_links(copies))
+    return (" · ".join(rows) + "\n\n") if rows else ""
+
+
 def write_part_readme(**kwargs):
     folder = kwargs["folder"]
     record = kwargs["record"]
@@ -371,18 +437,22 @@ def write_part_readme(**kwargs):
     print_summary = render_part_print_summary(folder, folder, ROOT)
     instructions = "\n\n".join(
         f"**{s['number']}. {s['title']}**\n\n{s['action']}\n\n"
-        f"[![{s['title']}](assembly/cards/{s['key']}.png)](assembly/render/raw/{s['key']}.png)"
+        f"{introduced(s)}[![{s['title']}](assembly/cards/{s['key']}.png)](assembly/render/raw/{s['key']}.png)"
         for s in kwargs["steps"]
     )
     inventory = []
     for part in kwargs["parts"].values():
         name = part["name"]
+        if part.get("pieces"):
+            name += " · " + piece_links(part["pieces"])
         if "identity_source" in part:
             name = f"[{name}]({part['identity_source']})"
         if part["key"]=="washer":
             name += " × 1.5 mm, 6 mm bore"
         inventory.append(f"| {name} | {part['quantity']} |")
     text = f"""# {kwargs['title']}
+
+{guide_links(folder)}
 
 AI-generated CAD illustrations and instructions. Physical fit is unverified.
 
@@ -392,7 +462,7 @@ AI-generated CAD illustrations and instructions. Physical fit is unverified.
 
 ## Details
 
-The 6 mm frame and disc have a {g['turret_diameter']*15} mm usable centre. The disc carries M6 holes on the 15 mm grid and M3 holes on the 7.5 mm half-grid. The outer bearing track stays solid. Exposed frame edges and housing edges have a 1.5 mm radius. Flat lands support the housings. The lower housing captures all three vertical nuts.
+The {g["depth"]} mm frame and disc have a {g['turret_diameter']*15} mm usable centre. The disc carries M6 holes on the 15 mm grid and M3 holes on the 7.5 mm half-grid. The outer bearing track stays solid. Exposed frame edges and housing edges have a 1.5 mm radius. Flat lands support the housings. The lower housing captures all three vertical nuts.
 
 ![Underside showing the recessed M3 and M6 nuts](underside.png)
 
@@ -405,6 +475,16 @@ The frame pocket opens into the disc aperture along two straight sides and has a
 | Item | Quantity |
 |---|---:|
 {chr(10).join(inventory)}
+
+### Sort the fasteners
+
+| Position | Per guide | Complete turret |
+| --- | --- | --- |
+| Face rollers | 2 bearings, 2 washers, 2 M6 × 20 bolts, 2 M6 nuts | 8 bearings and 8 washers |
+| Edge roller | 1 bearing, 2 washers, 1 M6 × 40 bolt, 1 M6 nut | 4 bearings and 8 washers |
+| Frame joint | 2 M3 × 25 countersunk screws and 2 M3 nuts | 8 screws and 8 nuts |
+
+A washer separates each printed surface from a bearing. Use the small fit sample to check one guide before committing to the complete plate. The sample and replacement pair are optional.
 
 ![Exploded production assembly](exploded.png)
 
@@ -419,6 +499,17 @@ The first four illustrations show one guide. Repeat for all four stations. Two r
 {instructions}
 """
     write_readme(path=folder/"README.md",text=text)
+    clearance = g["guide"]["bearing_running_clearance_mm"]
+    write_readme(path=folder/"README_AI.md", text=f"""# {kwargs['title']} build notes
+
+[Editable definition](../../config/part_details/{folder.name}/working.yaml) · [Resolved geometry](working.yaml) · [Print identities](pieces.json) · [Guide sources](assembly/assembly_manifest.json)
+
+This design uses a {g['width']} × {g['height']} grid and a {g['depth']} mm frame and disc. The usable centre is Ø{g['turret_diameter'] * 15} mm. The disc itself is Ø{2*g['housing']['disc_radius_mm']:g} mm. The running clearance is {clearance:g} mm across the face rollers and {clearance:g} mm at each edge roller.
+
+Keep P1 for the frame, P2 for the disc, P3–P6 for upper housings and P7–P10 for lower housings. The lower pieces have three underside nut seats. Each of four guide pairs uses two face rollers and one edge roller. Verify the hardware against [the parts list](assembly/parts.csv).
+
+Run `python action_make_all.py --filter {g['width']}_width --slice` from the repository root to rebuild this size. Rebuild without the filter to refresh the [combined print project](../../output/main/README.md). See [build notes](../../README_AI.md).
+""")
 
 
 def refresh_print_readmes(**kwargs):
@@ -437,12 +528,20 @@ def main(**kwargs):
     selected = kwargs.get("filter","")
     blender = kwargs.get("blender",shutil.which("blender"))
     openscad = kwargs.get("openscad",shutil.which("openscad.com") or shutil.which("openscad"))
-    if not blender or not openscad:
+    reuse = kwargs.get("reuse_renders", False)
+    if not reuse and (not blender or not openscad):
         raise FileNotFoundError("Assembly publishing requires Blender and OpenSCAD on PATH")
-    for path in catalogue_records(filter=selected):
+    designs = {build_oomp_id(part): part for part in get_active_parts() if selected in build_oomp_id(part)}
+    paths = list(catalogue_records(filter=selected))
+    if not paths or len(paths) != len(designs):
+        raise ValueError("Missing turret records or filter has no matches")
+    for path in paths:
         print(f"Publishing assembly for {path.parent.name}",flush=True)
         record = yaml.safe_load(path.read_text(encoding="utf-8"))
-        publish(folder=path.parent,record=record,blender=blender,openscad=openscad)
+        expected = designs[path.parent.name]
+        if any(record.get(key) != val for key, val in expected.items()):
+            raise ValueError(f"Repopulate {path.parent.name} before publishing")
+        publish(folder=path.parent,record=record,blender=blender,openscad=openscad,reuse_renders=reuse)
     write_catalogue()
 
 
@@ -478,9 +577,11 @@ def write_catalogue():
     if not all((folder / "assembly/assembly_instructions.pdf").is_file() for folder, _ in records):
         return
     rows = []
+    guides = []
     for folder, part in records:
         size = f'{part["width"]} × {part["height"]}'
         link = folder.relative_to(ROOT).as_posix()
+        guides.append(f"**{size}** · {guide_links(folder)}")
         thumbnail = "studio_thumbnail.png" if (folder / "studio_thumbnail.png").is_file() else "studio.png"
         rows.append(
             f'| [![{size} turret]({link}/{thumbnail})]({link}/) | [{size} turret]({link}/) · '
@@ -503,11 +604,13 @@ This is an entirely AI-generated coding project. The source code is largely unre
 
 AI-generated CAD illustrations and instructions. Errors possible. Physical fit has yet to be tested.
 
+{(chr(10)*2).join(guides)}
+
 [![Assembled 9 × 9 turret]({example}/studio.png)]({example}/)
 
 ## Details
 
-The exposed plate and housing edges have a 1.5 mm radius. Flat housing lands carry the clamping load. Each face roller runs on an M6 × 20 external-hex bolt. Each guide uses one fixed M6 × 40 edge axle and two recessed M3 × 25 countersunk joining screws. Set `bearing_running_clearance_mm` in `get_606_guide` in `working_oomp_populate.py` to adjust both the total face-roller clearance and the radial gap at each edge roller. Washers are M6 × Ø14 × 1.5 mm at the bearing-to-print interfaces.
+The exposed plate and housing edges have a 1.5 mm radius. Flat housing lands carry the clamping load. Each face roller runs on an M6 × 20 external-hex bolt. Each guide uses one fixed M6 × 40 edge axle and two recessed M3 × 25 countersunk joining screws. Set `bearing_running_clearance_mm` in the [size definition](config/part_details/) to adjust both the total face-roller clearance and the radial gap at each edge roller. Washers are M6 × Ø14 × 1.5 mm at the bearing-to-print interfaces.
 
 [Browse by size](navigation_oobb/) · [Build and publishing instructions](presentation/README.md)
 
@@ -520,6 +623,16 @@ Choose a frame size for its assembly guide, hardware list and fit sample.
 {chr(10).join(rows)}
 """
     write_readme(path=ROOT/"README.md",text=text)
+    write_readme(path=ROOT/"README_AI.md", text="""# Rebuild the 606-bearing turrets
+
+Edit the [per-size definitions](config/part_details/) and keep the full taxonomy ID as the directory name. The [populate stage](working_populate.py) checks the numbered copies. [The common guide recipe](working_oomp_populate.py) defines the bearing cutout once for all sizes. [Materialization](working_oomp.py) resolves each parent identity.
+
+Run `python action_make_all.py --slice` for CAD, drawings, individual prints, 3MFs, assembly books and the catalogue. The [print stage](working_3mf.py) matches each physical body to the definition. Never change a published piece number to match a new plate ordering. All four guides share the same 606 profile.
+
+Use `python action_generate_readmes.py` to republish books with the existing illustrations. The publisher compares the scene, renderer, CAD, production layout and illustration hashes before reuse. Use the full build for geometry changes. Run `python -m unittest discover -s tests` and `python action_check_viewers.py` before publishing.
+
+[Build instructions](presentation/README.md) · [Assembly and print files](README.md) · [Combined plates](output/main/README.md)
+""")
 
 
 if __name__ == "__main__":

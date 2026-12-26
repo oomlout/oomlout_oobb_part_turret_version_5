@@ -22,7 +22,8 @@ def load(name,path):
 class CadContractTests(unittest.TestCase):
     def test_populate_declares_type_and_output_flags(self):
         writer=Mock()
-        helpers=SimpleNamespace(build_oomp_id=lambda item:'sample',write_extras=writer)
+        from oomp_populate_helper import build_oomp_id
+        helpers=SimpleNamespace(build_oomp_id=build_oomp_id,write_extras=writer)
         with patch.dict(sys.modules,{'oomp_populate_helper':helpers,'working_oomp_populate_extra_detail':SimpleNamespace(main=lambda **kwargs:None)}):
             populate=load('population_contract',PROJECT/'working_oomp_populate.py')
             populate.main()

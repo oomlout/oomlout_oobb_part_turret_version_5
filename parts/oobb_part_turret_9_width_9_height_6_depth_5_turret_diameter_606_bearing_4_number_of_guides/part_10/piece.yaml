@@ -1,0 +1,19 @@
+parent: oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides
+index: 10
+role: lower
+name: Lower housing (4 of 4)
+folder: part_10
+plate: 1
+links:
+  a: https://oom.lt/a/m52nvc_10
+  bip: https://oom.lt/bip/average_bonus_weather_mushroom_10
+  md5: https://oom.lt/md5/0fc32f_10
+  oomp: https://oom.lt/oomp/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides_10
+copy: 4
+origin_mm:
+- 4.5
+- 100.5
+- 0.0
+source: parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl
+source_sha256: a1d9383b525f49c14d3b2574c53bd497350dd0f8d748ae906c4dbe22240ed5a2
+stl_sha256: aec796cf8a3be6e7e400ff04673bd7d65a97971852c1b4b6009872aa20a5c827

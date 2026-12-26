@@ -1,30 +1,22 @@
-"""Populate parts and run SCAD, SolidCraft and the existing project actions."""
+"""Build turret CAD, numbered prints, plates, assembly books and documentation."""
+import argparse
+
 
 def main(**kwargs):
-    kwargs["run_oomp_populate"] = True
-
-    kwargs["run_oomp"] = True
-
-    kwargs["run_action"] = True
-    #kwargs["run_action"] = False
-
-    kwargs["run_scad"] = True
-    # True: native recipe; False: off; "working_scad": share SCAD definitions.
-    kwargs.setdefault("run_solidcraft", "working_scad")
-
-    kwargs["run_svg"] = True
-
-    kwargs["generate_stl"] = True
+    kwargs.setdefault("run_solidcraft", False)
+    kwargs.setdefault("export_extras", True)
+    kwargs.setdefault("export_stl", True)
+    kwargs.setdefault("verify_solidcraft", False)
     kwargs.setdefault("run_print_projects", True)
-
-    # Rebuild native CAD and all selected exports from the recipe every run.
-    kwargs["export_extras"] = kwargs.get("export_extras", True)  # STEP and PNG previews.
-    kwargs["export_stl"] = kwargs.get("export_stl", True)
-    kwargs["verify_solidcraft"] = kwargs.get("verify_solidcraft", False)
-
+    kwargs.setdefault("publish_assembly", True)
     import working
-    working.run(**kwargs)
+    return working.main(**kwargs)
 
-if __name__ == '__main__':
-    kwargs = {}
-    main(**kwargs)
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--slice", dest="slice_profiles", action="store_true")
+    parser.add_argument("--filter", default="")
+    parser.add_argument("--solidcraft", dest="run_solidcraft", action="store_const",
+                        const="working_scad", default=False)
+    main(**vars(parser.parse_args()))

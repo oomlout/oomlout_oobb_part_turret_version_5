@@ -1,0 +1,19 @@
+parent: oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides
+index: 2
+role: rotor
+name: Rotating disc
+folder: part_2
+plate: 1
+links:
+  a: https://oom.lt/a/m52nvc_2
+  bip: https://oom.lt/bip/average_bonus_weather_mushroom_2
+  md5: https://oom.lt/md5/0fc32f_2
+  oomp: https://oom.lt/oomp/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides_2
+copy: 1
+origin_mm:
+- 0.0
+- 0.0
+- 0.0
+source: parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl
+source_sha256: a1d9383b525f49c14d3b2574c53bd497350dd0f8d748ae906c4dbe22240ed5a2
+stl_sha256: 95e5000a0f61a0ec2853930fcec86c0e9f6a63d776e80457c499b85e994932d0

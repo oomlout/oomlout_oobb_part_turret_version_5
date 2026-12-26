@@ -62,8 +62,8 @@ def run(**kwargs):
 
 
     if kwargs.get("run_oomp_populate", False):
-        import working_oomp_populate
-        working_oomp_populate.main(**kwargs_2)
+        import working_populate
+        working_populate.main(**kwargs_2)
 
     if kwargs.get("run_oomp", False):
         import working_oomp

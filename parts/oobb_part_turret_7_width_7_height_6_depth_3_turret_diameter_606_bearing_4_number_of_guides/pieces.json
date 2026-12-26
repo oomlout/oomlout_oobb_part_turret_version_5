@@ -1,0 +1,232 @@
+[
+  {
+    "parent": "oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 1,
+    "role": "frame",
+    "name": "Frame",
+    "folder": "part_1",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/7ynfka_1",
+      "bip": "https://oom.lt/bip/slot_much_amused_season_1",
+      "md5": "https://oom.lt/md5/cc1220_1",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides_1"
+    },
+    "copy": 1,
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "e2c7acbfc49492b3a8b44656b6b86aef3186522c8f856c8d687738612a347c30",
+    "stl_sha256": "e497402457495c483a35ba2c145b657a8ee1718e3526cffc8fe010ea213261db"
+  },
+  {
+    "parent": "oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 2,
+    "role": "rotor",
+    "name": "Rotating disc",
+    "folder": "part_2",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/7ynfka_2",
+      "bip": "https://oom.lt/bip/slot_much_amused_season_2",
+      "md5": "https://oom.lt/md5/cc1220_2",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides_2"
+    },
+    "copy": 1,
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "e2c7acbfc49492b3a8b44656b6b86aef3186522c8f856c8d687738612a347c30",
+    "stl_sha256": "3777d2e766d542718d3bb545a41ced088dc383c1b651f5741ae042d9e5fd5d64"
+  },
+  {
+    "parent": "oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 3,
+    "role": "upper",
+    "name": "Upper housing (1 of 4)",
+    "folder": "part_3",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/7ynfka_3",
+      "bip": "https://oom.lt/bip/slot_much_amused_season_3",
+      "md5": "https://oom.lt/md5/cc1220_3",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides_3"
+    },
+    "copy": 1,
+    "origin_mm": [
+      64.5,
+      -19.5,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "e2c7acbfc49492b3a8b44656b6b86aef3186522c8f856c8d687738612a347c30",
+    "stl_sha256": "f893389722f88902a0a6cab1b987caca24704d5743b9e2b39faf2db809c5c554"
+  },
+  {
+    "parent": "oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 4,
+    "role": "upper",
+    "name": "Upper housing (2 of 4)",
+    "folder": "part_4",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/7ynfka_4",
+      "bip": "https://oom.lt/bip/slot_much_amused_season_4",
+      "md5": "https://oom.lt/md5/cc1220_4",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides_4"
+    },
+    "copy": 2,
+    "origin_mm": [
+      64.5,
+      29.5,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "e2c7acbfc49492b3a8b44656b6b86aef3186522c8f856c8d687738612a347c30",
+    "stl_sha256": "cc1f4bc4724bfde5b993c7a3b06cfb1d556446bfab7d437c45ed9bc2f5891b44"
+  },
+  {
+    "parent": "oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 5,
+    "role": "upper",
+    "name": "Upper housing (3 of 4)",
+    "folder": "part_5",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/7ynfka_5",
+      "bip": "https://oom.lt/bip/slot_much_amused_season_5",
+      "md5": "https://oom.lt/md5/cc1220_5",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides_5"
+    },
+    "copy": 3,
+    "origin_mm": [
+      85.5,
+      -19.5,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "e2c7acbfc49492b3a8b44656b6b86aef3186522c8f856c8d687738612a347c30",
+    "stl_sha256": "ebcd1f8cae563666e3b7f7343bb3ac099a18f9771b65667b69f218e188aa6fc1"
+  },
+  {
+    "parent": "oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 6,
+    "role": "upper",
+    "name": "Upper housing (4 of 4)",
+    "folder": "part_6",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/7ynfka_6",
+      "bip": "https://oom.lt/bip/slot_much_amused_season_6",
+      "md5": "https://oom.lt/md5/cc1220_6",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides_6"
+    },
+    "copy": 4,
+    "origin_mm": [
+      85.5,
+      29.5,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "e2c7acbfc49492b3a8b44656b6b86aef3186522c8f856c8d687738612a347c30",
+    "stl_sha256": "14f7c123f4de32e7fcdaf4f2022abb2cf42010a5ade4d79f3dab52715cb75e09"
+  },
+  {
+    "parent": "oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 7,
+    "role": "lower",
+    "name": "Lower housing (1 of 4)",
+    "folder": "part_7",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/7ynfka_7",
+      "bip": "https://oom.lt/bip/slot_much_amused_season_7",
+      "md5": "https://oom.lt/md5/cc1220_7",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides_7"
+    },
+    "copy": 1,
+    "origin_mm": [
+      -29.5,
+      64.5,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "e2c7acbfc49492b3a8b44656b6b86aef3186522c8f856c8d687738612a347c30",
+    "stl_sha256": "0829c15842071f55ef2c4502174d48d7a0baad7345edb9ae281fa2b0a0de87a6"
+  },
+  {
+    "parent": "oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 8,
+    "role": "lower",
+    "name": "Lower housing (2 of 4)",
+    "folder": "part_8",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/7ynfka_8",
+      "bip": "https://oom.lt/bip/slot_much_amused_season_8",
+      "md5": "https://oom.lt/md5/cc1220_8",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides_8"
+    },
+    "copy": 2,
+    "origin_mm": [
+      -29.5,
+      85.5,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "e2c7acbfc49492b3a8b44656b6b86aef3186522c8f856c8d687738612a347c30",
+    "stl_sha256": "de6fc9ce81443cca0a2bdd7082841762af5feac8f5e46d9750dd0bc60650d68a"
+  },
+  {
+    "parent": "oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 9,
+    "role": "lower",
+    "name": "Lower housing (3 of 4)",
+    "folder": "part_9",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/7ynfka_9",
+      "bip": "https://oom.lt/bip/slot_much_amused_season_9",
+      "md5": "https://oom.lt/md5/cc1220_9",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides_9"
+    },
+    "copy": 3,
+    "origin_mm": [
+      19.5,
+      64.5,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "e2c7acbfc49492b3a8b44656b6b86aef3186522c8f856c8d687738612a347c30",
+    "stl_sha256": "c54865ad3ade804357fa764f1e8f2528257f0d4f8cfac50a5f2abee7633ec8fe"
+  },
+  {
+    "parent": "oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 10,
+    "role": "lower",
+    "name": "Lower housing (4 of 4)",
+    "folder": "part_10",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/7ynfka_10",
+      "bip": "https://oom.lt/bip/slot_much_amused_season_10",
+      "md5": "https://oom.lt/md5/cc1220_10",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides_10"
+    },
+    "copy": 4,
+    "origin_mm": [
+      19.5,
+      85.5,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "e2c7acbfc49492b3a8b44656b6b86aef3186522c8f856c8d687738612a347c30",
+    "stl_sha256": "181a5ba046aa19a2d0bd36e838106b3a9a907fb7217aeda94cb23d4ae2e24bd4"
+  }
+]

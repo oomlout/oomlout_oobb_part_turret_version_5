@@ -1,0 +1,19 @@
+parent: oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides
+index: 6
+role: upper
+name: Upper housing (4 of 4)
+folder: part_6
+plate: 1
+links:
+  a: https://oom.lt/a/7ynfka_6
+  bip: https://oom.lt/bip/slot_much_amused_season_6
+  md5: https://oom.lt/md5/cc1220_6
+  oomp: https://oom.lt/oomp/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides_6
+copy: 4
+origin_mm:
+- 85.5
+- 29.5
+- 0.0
+source: parts/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl
+source_sha256: e2c7acbfc49492b3a8b44656b6b86aef3186522c8f856c8d687738612a347c30
+stl_sha256: 14f7c123f4de32e7fcdaf4f2022abb2cf42010a5ade4d79f3dab52715cb75e09

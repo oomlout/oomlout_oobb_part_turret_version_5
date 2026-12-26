@@ -1,0 +1,19 @@
+parent: oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides
+index: 5
+role: upper
+name: Upper housing (3 of 4)
+folder: part_5
+plate: 1
+links:
+  a: https://oom.lt/a/m52nvc_5
+  bip: https://oom.lt/bip/average_bonus_weather_mushroom_5
+  md5: https://oom.lt/md5/0fc32f_5
+  oomp: https://oom.lt/oomp/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides_5
+copy: 3
+origin_mm:
+- 100.5
+- -4.5
+- 0.0
+source: parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl
+source_sha256: a1d9383b525f49c14d3b2574c53bd497350dd0f8d748ae906c4dbe22240ed5a2
+stl_sha256: cd775132e95b99543c338455384d9f239feaea2e50c9e99d87aebab3612b3566

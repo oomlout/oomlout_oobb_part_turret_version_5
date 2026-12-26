@@ -1,0 +1,84 @@
+id: oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides
+parameters:
+  width: 7
+  height: 7
+  depth: 6
+  turret_diameter: 3
+  bearing: '606'
+  number_of_guides: 4
+  guide_angles_by_side:
+    east:
+    - 0
+    north:
+    - 90
+    west:
+    - 180
+    south:
+    - 270
+  disc_to_frame_gap_mm: 1
+  bearing_running_clearance_mm: 0.5
+  face_contact_mm: 3
+  station_rotation_deg: 0
+printed_pieces:
+- index: 1
+  role: frame
+  copy: 1
+  name: Frame
+- index: 2
+  role: rotor
+  copy: 1
+  name: Rotating disc
+- index: 3
+  role: upper
+  copy: 1
+  name: Upper housing (1 of 4)
+- index: 4
+  role: upper
+  copy: 2
+  name: Upper housing (2 of 4)
+- index: 5
+  role: upper
+  copy: 3
+  name: Upper housing (3 of 4)
+- index: 6
+  role: upper
+  copy: 4
+  name: Upper housing (4 of 4)
+- index: 7
+  role: lower
+  copy: 1
+  name: Lower housing (1 of 4)
+- index: 8
+  role: lower
+  copy: 2
+  name: Lower housing (2 of 4)
+- index: 9
+  role: lower
+  copy: 3
+  name: Lower housing (3 of 4)
+- index: 10
+  role: lower
+  copy: 4
+  name: Lower housing (4 of 4)
+hardware:
+  bearing:
+    id: hardware_bearing_600_series_606_size_6_mm_id_17_mm_od_6_mm_depth
+    quantity: 12
+  washer:
+    id: M6 ID6 OD14 thickness1.5 mm
+    quantity: 16
+  face_bolt:
+    id: hardware_set_screw_m6_20_mm_length
+    quantity: 8
+  joining_screw:
+    id: hardware_screw_countersunk_hex_head_black_m3_diameter_25_mm_length
+    quantity: 8
+  joining_nut:
+    id: hardware_nut_m3
+    quantity: 8
+  joint_bolt:
+    id: hardware_set_screw_m6_40_mm_length
+    quantity: 4
+  nut:
+    id: hardware_nut_m6
+    quantity: 12

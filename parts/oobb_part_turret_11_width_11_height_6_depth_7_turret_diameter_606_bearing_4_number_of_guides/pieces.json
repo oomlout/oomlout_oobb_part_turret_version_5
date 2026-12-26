@@ -1,0 +1,232 @@
+[
+  {
+    "parent": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 1,
+    "role": "frame",
+    "name": "Frame",
+    "folder": "part_1",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/6qc9xo_1",
+      "bip": "https://oom.lt/bip/prosper_cry_impulse_install_1",
+      "md5": "https://oom.lt/md5/ac86a5_1",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_1"
+    },
+    "copy": 1,
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "477b8032292f6bdd1331d67b81ff794200f145c39f6d03630f2ce60eb3c98b3f",
+    "stl_sha256": "24bb8c82f52eed271a068554e350acea68709d94e14adf4860e2fc08d9359624"
+  },
+  {
+    "parent": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 2,
+    "role": "rotor",
+    "name": "Rotating disc",
+    "folder": "part_2",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/6qc9xo_2",
+      "bip": "https://oom.lt/bip/prosper_cry_impulse_install_2",
+      "md5": "https://oom.lt/md5/ac86a5_2",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_2"
+    },
+    "copy": 1,
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "477b8032292f6bdd1331d67b81ff794200f145c39f6d03630f2ce60eb3c98b3f",
+    "stl_sha256": "fbda0ba8287b864f7527d0610acfc8c0430e541692597c8ac5e62dc0d8aad50f"
+  },
+  {
+    "parent": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 3,
+    "role": "upper",
+    "name": "Upper housing (1 of 4)",
+    "folder": "part_3",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/6qc9xo_3",
+      "bip": "https://oom.lt/bip/prosper_cry_impulse_install_3",
+      "md5": "https://oom.lt/md5/ac86a5_3",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_3"
+    },
+    "copy": 1,
+    "origin_mm": [
+      94.5,
+      10.5,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "477b8032292f6bdd1331d67b81ff794200f145c39f6d03630f2ce60eb3c98b3f",
+    "stl_sha256": "d5f2968794b308a1bb219ee72b60e409dc73ba7507ef3b69fb2fdc13c664e6e2"
+  },
+  {
+    "parent": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 4,
+    "role": "upper",
+    "name": "Upper housing (2 of 4)",
+    "folder": "part_4",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/6qc9xo_4",
+      "bip": "https://oom.lt/bip/prosper_cry_impulse_install_4",
+      "md5": "https://oom.lt/md5/ac86a5_4",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_4"
+    },
+    "copy": 2,
+    "origin_mm": [
+      94.5,
+      59.5,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "477b8032292f6bdd1331d67b81ff794200f145c39f6d03630f2ce60eb3c98b3f",
+    "stl_sha256": "988b955926ad1d0253e03ec34dc6758b381b8a5ccf9006769b11a63b3b697440"
+  },
+  {
+    "parent": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 5,
+    "role": "upper",
+    "name": "Upper housing (3 of 4)",
+    "folder": "part_5",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/6qc9xo_5",
+      "bip": "https://oom.lt/bip/prosper_cry_impulse_install_5",
+      "md5": "https://oom.lt/md5/ac86a5_5",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_5"
+    },
+    "copy": 3,
+    "origin_mm": [
+      115.5,
+      10.5,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "477b8032292f6bdd1331d67b81ff794200f145c39f6d03630f2ce60eb3c98b3f",
+    "stl_sha256": "f77220d0f1def8f95cf3d4514e85ddb14103ead77a96eac80e8f1d301fcbbdf3"
+  },
+  {
+    "parent": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 6,
+    "role": "upper",
+    "name": "Upper housing (4 of 4)",
+    "folder": "part_6",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/6qc9xo_6",
+      "bip": "https://oom.lt/bip/prosper_cry_impulse_install_6",
+      "md5": "https://oom.lt/md5/ac86a5_6",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_6"
+    },
+    "copy": 4,
+    "origin_mm": [
+      115.5,
+      59.5,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "477b8032292f6bdd1331d67b81ff794200f145c39f6d03630f2ce60eb3c98b3f",
+    "stl_sha256": "53be877aefe80ed83acdd5ebb5b6c6e765ace0c9a87dad583d8c5f1ae9647dd4"
+  },
+  {
+    "parent": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 7,
+    "role": "lower",
+    "name": "Lower housing (1 of 4)",
+    "folder": "part_7",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/6qc9xo_7",
+      "bip": "https://oom.lt/bip/prosper_cry_impulse_install_7",
+      "md5": "https://oom.lt/md5/ac86a5_7",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_7"
+    },
+    "copy": 1,
+    "origin_mm": [
+      -59.5,
+      94.5,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "477b8032292f6bdd1331d67b81ff794200f145c39f6d03630f2ce60eb3c98b3f",
+    "stl_sha256": "40362eeec417f8bbd41a40aaf2e7bb685917d8937faf791efc0d0e798df45ef1"
+  },
+  {
+    "parent": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 8,
+    "role": "lower",
+    "name": "Lower housing (2 of 4)",
+    "folder": "part_8",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/6qc9xo_8",
+      "bip": "https://oom.lt/bip/prosper_cry_impulse_install_8",
+      "md5": "https://oom.lt/md5/ac86a5_8",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_8"
+    },
+    "copy": 2,
+    "origin_mm": [
+      -59.5,
+      115.5,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "477b8032292f6bdd1331d67b81ff794200f145c39f6d03630f2ce60eb3c98b3f",
+    "stl_sha256": "0a05187447f7e76a4562a31179d90b6f3fa1b95e3ac30cb72dbebad3809ac4bf"
+  },
+  {
+    "parent": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 9,
+    "role": "lower",
+    "name": "Lower housing (3 of 4)",
+    "folder": "part_9",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/6qc9xo_9",
+      "bip": "https://oom.lt/bip/prosper_cry_impulse_install_9",
+      "md5": "https://oom.lt/md5/ac86a5_9",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_9"
+    },
+    "copy": 3,
+    "origin_mm": [
+      -10.5,
+      94.5,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "477b8032292f6bdd1331d67b81ff794200f145c39f6d03630f2ce60eb3c98b3f",
+    "stl_sha256": "c073637e7e7001cce2b49ec239eca2aecfd29c27bbc120a79647d5ade1ca3e4a"
+  },
+  {
+    "parent": "oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 10,
+    "role": "lower",
+    "name": "Lower housing (4 of 4)",
+    "folder": "part_10",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/6qc9xo_10",
+      "bip": "https://oom.lt/bip/prosper_cry_impulse_install_10",
+      "md5": "https://oom.lt/md5/ac86a5_10",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_10"
+    },
+    "copy": 4,
+    "origin_mm": [
+      -10.5,
+      115.5,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "477b8032292f6bdd1331d67b81ff794200f145c39f6d03630f2ce60eb3c98b3f",
+    "stl_sha256": "c74f22cf431227e1875c3d9ddc00f0ac262d2982188b184b023398c05b49c0f6"
+  }
+]

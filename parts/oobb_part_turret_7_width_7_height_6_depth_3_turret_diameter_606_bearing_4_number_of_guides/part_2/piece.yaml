@@ -1,0 +1,19 @@
+parent: oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides
+index: 2
+role: rotor
+name: Rotating disc
+folder: part_2
+plate: 1
+links:
+  a: https://oom.lt/a/7ynfka_2
+  bip: https://oom.lt/bip/slot_much_amused_season_2
+  md5: https://oom.lt/md5/cc1220_2
+  oomp: https://oom.lt/oomp/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides_2
+copy: 1
+origin_mm:
+- 0.0
+- 0.0
+- 0.0
+source: parts/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl
+source_sha256: e2c7acbfc49492b3a8b44656b6b86aef3186522c8f856c8d687738612a347c30
+stl_sha256: 3777d2e766d542718d3bb545a41ced088dc383c1b651f5741ae042d9e5fd5d64

@@ -140,7 +140,7 @@ def draw_parts_page(pdf, *, data, raw):
                 pdf.drawString(start, baseline, "oom.lt/a/")
                 pdf.setFont(mono_bold, style["font_code_pt"])
                 pdf.drawRightString(start + code_width, baseline, part["md5_6_alpha"])
-                pdf.linkURL(part["short_url"], (start, baseline-1, start+code_width,
+                pdf.linkURL(part.get("identity_source", part["short_url"]), (start, baseline-1, start+code_width,
                                                 baseline+style["font_code_pt"]), thickness=0)
         left += panel_w + gutter
 

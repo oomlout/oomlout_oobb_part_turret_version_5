@@ -6,6 +6,7 @@ import sys
 import numpy as np
 import trimesh
 import yaml
+import working_pieces
 
 from working_oomp_populate import build_oomp_id, get_active_parts
 
@@ -66,7 +67,9 @@ def main(**kwargs):
     plates = []
     for record in get_active_parts():
         if kwargs["filter"] in build_oomp_id(record):
-            plates.append(turret_plate(record))
+            plate = turret_plate(record)
+            working_pieces.export(plate=plate)
+            plates.append(plate)
     indexes = publish_print_projects(
         plates=plates, template=ROOT / "source_file/print_profiles/default.3mf",
         repo_root=ROOT, title="OOBB 606-bearing turrets",

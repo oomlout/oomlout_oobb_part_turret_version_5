@@ -1,0 +1,19 @@
+parent: oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides
+index: 1
+role: frame
+name: Frame
+folder: part_1
+plate: 1
+links:
+  a: https://oom.lt/a/6qc9xo_1
+  bip: https://oom.lt/bip/prosper_cry_impulse_install_1
+  md5: https://oom.lt/md5/ac86a5_1
+  oomp: https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_1
+copy: 1
+origin_mm:
+- 0.0
+- 0.0
+- 0.0
+source: parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl
+source_sha256: 477b8032292f6bdd1331d67b81ff794200f145c39f6d03630f2ce60eb3c98b3f
+stl_sha256: 24bb8c82f52eed271a068554e350acea68709d94e14adf4860e2fc08d9359624

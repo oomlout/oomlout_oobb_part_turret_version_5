@@ -75,13 +75,15 @@ def inventory_groups(**kwargs):
     merged = {}
     for key, part in data["parts"].items():
         if key in data["printed_keys"]:
-            groups["printed"].append(copy.deepcopy(part))
+            for piece in part["pieces"]:
+                groups["printed"].append(copy.deepcopy(piece))
         elif part["id"] in merged:
             merged[part["id"]]["quantity"] += part["quantity"]
         else:
             item = copy.deepcopy(part)
             merged[part["id"]] = item
             groups["hardware"].append(item)
+    groups["printed"].sort(key=lambda item: item["index"])
     assert (
         sum(p["quantity"] for group in groups.values() for p in group)
         == data["physical_item_count"]
@@ -204,7 +206,7 @@ def publish(**kwargs):
             part["md5_6_alpha"], mono_bold, style["font_code_pt"]
         )
         pdf.linkURL(
-            part["short_url"],
+            part.get("identity_source", part["short_url"]),
             (x, baseline - 1, end, baseline + style["font_code_pt"]),
             relative=0,
             thickness=0,
@@ -262,7 +264,20 @@ def publish(**kwargs):
             baseline = name_top - used - 0.65 * mm - style["font_code_pt"] * 0.75
             if baseline < item_top - 19.8 * mm:
                 raise ValueError("Part URL outside its row: " + key)
-            part_url(part, box_x + 2 * mm, baseline)
+            if key in step["pieces"]:
+                copies = step["pieces"][key]
+                cell = (box_w - 4 * mm) / len(copies)
+                pdf.setFont(mono_bold, style["font_code_pt"])
+                for position, piece in enumerate(copies):
+                    start = box_x + 2 * mm + position * cell
+                    label = f'P{piece["index"]}'
+                    if pdfmetrics.stringWidth(label, mono_bold, style["font_code_pt"]) >= cell:
+                        raise ValueError("Too many printed copies for the step panel")
+                    pdf.drawString(start, baseline, label)
+                    pdf.linkURL(piece["identity_source"], (start, baseline-1, start+cell,
+                                baseline+style["font_code_pt"]), thickness=0)
+            else:
+                part_url(part, box_x + 2 * mm, baseline)
         picture(
             step["key"],
             x + 2 * mm,

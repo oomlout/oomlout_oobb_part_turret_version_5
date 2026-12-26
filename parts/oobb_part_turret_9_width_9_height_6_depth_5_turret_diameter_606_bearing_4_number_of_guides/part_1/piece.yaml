@@ -1,0 +1,19 @@
+parent: oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides
+index: 1
+role: frame
+name: Frame
+folder: part_1
+plate: 1
+links:
+  a: https://oom.lt/a/m52nvc_1
+  bip: https://oom.lt/bip/average_bonus_weather_mushroom_1
+  md5: https://oom.lt/md5/0fc32f_1
+  oomp: https://oom.lt/oomp/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides_1
+copy: 1
+origin_mm:
+- 0.0
+- 0.0
+- 0.0
+source: parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl
+source_sha256: a1d9383b525f49c14d3b2574c53bd497350dd0f8d748ae906c4dbe22240ed5a2
+stl_sha256: 3da5bb3fbab9e5bf5207a5be3251505ae14d25b9014578cefc2ced4fd04c030a

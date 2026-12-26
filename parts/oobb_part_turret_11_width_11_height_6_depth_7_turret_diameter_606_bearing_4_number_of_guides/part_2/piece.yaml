@@ -1,0 +1,19 @@
+parent: oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides
+index: 2
+role: rotor
+name: Rotating disc
+folder: part_2
+plate: 1
+links:
+  a: https://oom.lt/a/6qc9xo_2
+  bip: https://oom.lt/bip/prosper_cry_impulse_install_2
+  md5: https://oom.lt/md5/ac86a5_2
+  oomp: https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_2
+copy: 1
+origin_mm:
+- 0.0
+- 0.0
+- 0.0
+source: parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl
+source_sha256: 477b8032292f6bdd1331d67b81ff794200f145c39f6d03630f2ce60eb3c98b3f
+stl_sha256: fbda0ba8287b864f7527d0610acfc8c0430e541692597c8ac5e62dc0d8aad50f

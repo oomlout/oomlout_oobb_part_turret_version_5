@@ -33,18 +33,23 @@ def run_entry(filename, **kwargs):
 
 
 class BuildEntryTests(unittest.TestCase):
-    def test_make_all_runs_both_backends_after_population(self):
-        calls = run_entry("action_make_all.py")
-        self.assertEqual([name for name, _ in calls], list(BACKENDS))
-        self.assertTrue(calls[1][1]["wait_for_completion"])
-        self.assertEqual(calls[2][1]["typ"], "all")
-        self.assertEqual(dict(calls)["working_solidcraft"], {"solidcraft_context": {"recipe_source": "working_scad", "export_extras": True, "export_stl": True, "verify_solidcraft": False}})
-        self.assertEqual(calls[-1], ("working_3mf", {
-            "filter": "", "slice_profiles": False, "publish_readme": True}))
+    def test_make_all_publishes_turret_assembly_after_print_projects(self):
+        calls = run_entry("action_make_all.py", slice_profiles=True, filter="9_width")
+        self.assertEqual([name for name, _ in calls], [
+            "working_oomp_populate", "working_oomp", "working_svg", "working_scad",
+            "working_3mf", "turret_assembly",
+        ])
+        self.assertEqual(calls[3][1]["typ"], "all")
+        self.assertEqual(calls[-2][1], {
+            "filter": "9_width", "slice_profiles": True, "publish_readme": False})
+        self.assertEqual(calls[-1][1]["filter"], "9_width")
 
     def test_make_all_uses_scad_recipe_source_when_selected(self):
         calls = run_entry("action_make_all.py", run_solidcraft="working_scad")
-        self.assertEqual([name for name, _ in calls], list(BACKENDS))
+        self.assertEqual([name for name, _ in calls], [
+            "working_oomp_populate", "working_oomp", "working_svg", "working_scad",
+            "working_solidcraft", "working_3mf", "turret_assembly",
+        ])
         self.assertTrue(calls[1][1]["wait_for_completion"])
         self.assertEqual(dict(calls)["working_solidcraft"], {"solidcraft_context": {
             "recipe_source": "working_scad", "export_extras": True,
@@ -79,7 +84,7 @@ class BuildEntryTests(unittest.TestCase):
         self.assertNotIn("working_solidcraft", [name for name, _ in calls])
 
     def test_make_all_preserves_explicit_export_opt_out(self):
-        calls = run_entry("action_make_all.py", export_extras=False, export_stl=False)
+        calls = run_entry("action_make_all.py", run_solidcraft="working_scad", export_extras=False, export_stl=False)
         self.assertEqual(dict(calls)["working_solidcraft"], {"solidcraft_context": {
             "recipe_source": "working_scad", "export_extras": False, "export_stl": False, "verify_solidcraft": False}})
 

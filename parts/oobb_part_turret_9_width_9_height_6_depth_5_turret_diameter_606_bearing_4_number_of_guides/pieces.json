@@ -1,0 +1,232 @@
+[
+  {
+    "parent": "oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 1,
+    "role": "frame",
+    "name": "Frame",
+    "folder": "part_1",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/m52nvc_1",
+      "bip": "https://oom.lt/bip/average_bonus_weather_mushroom_1",
+      "md5": "https://oom.lt/md5/0fc32f_1",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides_1"
+    },
+    "copy": 1,
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "a1d9383b525f49c14d3b2574c53bd497350dd0f8d748ae906c4dbe22240ed5a2",
+    "stl_sha256": "3da5bb3fbab9e5bf5207a5be3251505ae14d25b9014578cefc2ced4fd04c030a"
+  },
+  {
+    "parent": "oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 2,
+    "role": "rotor",
+    "name": "Rotating disc",
+    "folder": "part_2",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/m52nvc_2",
+      "bip": "https://oom.lt/bip/average_bonus_weather_mushroom_2",
+      "md5": "https://oom.lt/md5/0fc32f_2",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides_2"
+    },
+    "copy": 1,
+    "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "a1d9383b525f49c14d3b2574c53bd497350dd0f8d748ae906c4dbe22240ed5a2",
+    "stl_sha256": "95e5000a0f61a0ec2853930fcec86c0e9f6a63d776e80457c499b85e994932d0"
+  },
+  {
+    "parent": "oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 3,
+    "role": "upper",
+    "name": "Upper housing (1 of 4)",
+    "folder": "part_3",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/m52nvc_3",
+      "bip": "https://oom.lt/bip/average_bonus_weather_mushroom_3",
+      "md5": "https://oom.lt/md5/0fc32f_3",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides_3"
+    },
+    "copy": 1,
+    "origin_mm": [
+      79.5,
+      -4.5,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "a1d9383b525f49c14d3b2574c53bd497350dd0f8d748ae906c4dbe22240ed5a2",
+    "stl_sha256": "7955ba92a13697f239cbe178fb58e1c2fde1ed6a7d9c2880cc68c7aed564c3f8"
+  },
+  {
+    "parent": "oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 4,
+    "role": "upper",
+    "name": "Upper housing (2 of 4)",
+    "folder": "part_4",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/m52nvc_4",
+      "bip": "https://oom.lt/bip/average_bonus_weather_mushroom_4",
+      "md5": "https://oom.lt/md5/0fc32f_4",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides_4"
+    },
+    "copy": 2,
+    "origin_mm": [
+      79.5,
+      44.5,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "a1d9383b525f49c14d3b2574c53bd497350dd0f8d748ae906c4dbe22240ed5a2",
+    "stl_sha256": "ffff1792105da80ac3bd5d69a922f99138168e61d506a83c973ef84544fa7a60"
+  },
+  {
+    "parent": "oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 5,
+    "role": "upper",
+    "name": "Upper housing (3 of 4)",
+    "folder": "part_5",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/m52nvc_5",
+      "bip": "https://oom.lt/bip/average_bonus_weather_mushroom_5",
+      "md5": "https://oom.lt/md5/0fc32f_5",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides_5"
+    },
+    "copy": 3,
+    "origin_mm": [
+      100.5,
+      -4.5,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "a1d9383b525f49c14d3b2574c53bd497350dd0f8d748ae906c4dbe22240ed5a2",
+    "stl_sha256": "cd775132e95b99543c338455384d9f239feaea2e50c9e99d87aebab3612b3566"
+  },
+  {
+    "parent": "oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 6,
+    "role": "upper",
+    "name": "Upper housing (4 of 4)",
+    "folder": "part_6",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/m52nvc_6",
+      "bip": "https://oom.lt/bip/average_bonus_weather_mushroom_6",
+      "md5": "https://oom.lt/md5/0fc32f_6",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides_6"
+    },
+    "copy": 4,
+    "origin_mm": [
+      100.5,
+      44.5,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "a1d9383b525f49c14d3b2574c53bd497350dd0f8d748ae906c4dbe22240ed5a2",
+    "stl_sha256": "617b53f743fb18964fb3ac7a9749de26c0fb393ddb3de2a0514ed0b56b2f076a"
+  },
+  {
+    "parent": "oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 7,
+    "role": "lower",
+    "name": "Lower housing (1 of 4)",
+    "folder": "part_7",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/m52nvc_7",
+      "bip": "https://oom.lt/bip/average_bonus_weather_mushroom_7",
+      "md5": "https://oom.lt/md5/0fc32f_7",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides_7"
+    },
+    "copy": 1,
+    "origin_mm": [
+      -44.5,
+      79.5,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "a1d9383b525f49c14d3b2574c53bd497350dd0f8d748ae906c4dbe22240ed5a2",
+    "stl_sha256": "81c13c0fe40bf15420489b7876ff6d27e5aa0ccfe2d761174d3a33a331a59610"
+  },
+  {
+    "parent": "oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 8,
+    "role": "lower",
+    "name": "Lower housing (2 of 4)",
+    "folder": "part_8",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/m52nvc_8",
+      "bip": "https://oom.lt/bip/average_bonus_weather_mushroom_8",
+      "md5": "https://oom.lt/md5/0fc32f_8",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides_8"
+    },
+    "copy": 2,
+    "origin_mm": [
+      -44.5,
+      100.5,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "a1d9383b525f49c14d3b2574c53bd497350dd0f8d748ae906c4dbe22240ed5a2",
+    "stl_sha256": "8e54fd9390fa0be47e841effa7a32ea741dc64d36a01b65d5f695adc4779b46f"
+  },
+  {
+    "parent": "oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 9,
+    "role": "lower",
+    "name": "Lower housing (3 of 4)",
+    "folder": "part_9",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/m52nvc_9",
+      "bip": "https://oom.lt/bip/average_bonus_weather_mushroom_9",
+      "md5": "https://oom.lt/md5/0fc32f_9",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides_9"
+    },
+    "copy": 3,
+    "origin_mm": [
+      4.5,
+      79.5,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "a1d9383b525f49c14d3b2574c53bd497350dd0f8d748ae906c4dbe22240ed5a2",
+    "stl_sha256": "d290da5f35f12d23deff509e8f0907d4ab583e8e7fadd2c2ffb7d1fd0ba831c5"
+  },
+  {
+    "parent": "oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides",
+    "index": 10,
+    "role": "lower",
+    "name": "Lower housing (4 of 4)",
+    "folder": "part_10",
+    "plate": 1,
+    "links": {
+      "a": "https://oom.lt/a/m52nvc_10",
+      "bip": "https://oom.lt/bip/average_bonus_weather_mushroom_10",
+      "md5": "https://oom.lt/md5/0fc32f_10",
+      "oomp": "https://oom.lt/oomp/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides_10"
+    },
+    "copy": 4,
+    "origin_mm": [
+      4.5,
+      100.5,
+      0.0
+    ],
+    "source": "parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
+    "source_sha256": "a1d9383b525f49c14d3b2574c53bd497350dd0f8d748ae906c4dbe22240ed5a2",
+    "stl_sha256": "aec796cf8a3be6e7e400ff04673bd7d65a97971852c1b4b6009872aa20a5c827"
+  }
+]

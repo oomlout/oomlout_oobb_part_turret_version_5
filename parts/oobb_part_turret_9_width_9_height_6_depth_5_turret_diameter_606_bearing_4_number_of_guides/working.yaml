@@ -4,8 +4,9 @@ assembly_steps:
   title: Identify the housings
 - action: Press one M6 nut into the side opening of every upper and lower housing.
   title: Load the face-axle nuts
-- action: Pass an M6 × 20 hex bolt through each 606 bearing and one washer. Screw
-    it into the side nut. Keep the washer against the printed housing.
+- action: For each of the eight face rollers, pass an M6 × 20 hex bolt through a 606
+    bearing and one washer. Screw it into the side nut. Keep the washer against the
+    printed housing.
   title: Fit the face rollers
 - action: Insert two M3 joining nuts and one M6 edge-axle nut into the underside of
     each lower housing.
@@ -17,13 +18,35 @@ assembly_steps:
     the washers in the circular housing recesses, align the round M6 axle hole and
     close the upper housing onto the frame.
   title: Stack the edge rollers
-- action: Fit one M6 × 40 hex bolt through the edge roller at each station. Seat two
-    M3 × 25 countersunk screws in the upper housing and tighten them into the lower
-    M3 nuts.
+- action: Pass an M6 × 40 bolt through each edge roller into its captive M6 nut. Seat
+    two M3 × 25 countersunk screws in the upper housing and tighten them into the
+    lower M3 nuts.
   title: Join the guides
-- action: Turn the disc through a full revolution on the lower rollers. Check that
-    the rollers turn freely and the housings sit flat.
+- action: Turn the disc a full revolution. Check all eight face rollers and four edge
+    rollers for binding. Confirm the housings sit flat.
   title: Check the running fit
+hardware:
+  bearing:
+    id: hardware_bearing_600_series_606_size_6_mm_id_17_mm_od_6_mm_depth
+    quantity: 12
+  face_bolt:
+    id: hardware_set_screw_m6_20_mm_length
+    quantity: 8
+  joining_nut:
+    id: hardware_nut_m3
+    quantity: 8
+  joining_screw:
+    id: hardware_screw_countersunk_hex_head_black_m3_diameter_25_mm_length
+    quantity: 8
+  joint_bolt:
+    id: hardware_set_screw_m6_40_mm_length
+    quantity: 4
+  nut:
+    id: hardware_nut_m6
+    quantity: 12
+  washer:
+    id: M6 ID6 OD14 thickness1.5 mm
+    quantity: 16
 oobb_details:
   bearing: '606'
   depth: 6
@@ -118,6 +141,47 @@ plate_3dpr_contents:
   disc: 1
   outer_plate: 1
   top_clamp: 4
+printed_pieces:
+- copy: 1
+  index: 1
+  name: Frame
+  role: frame
+- copy: 1
+  index: 2
+  name: Rotating disc
+  role: rotor
+- copy: 1
+  index: 3
+  name: Upper housing (1 of 4)
+  role: upper
+- copy: 2
+  index: 4
+  name: Upper housing (2 of 4)
+  role: upper
+- copy: 3
+  index: 5
+  name: Upper housing (3 of 4)
+  role: upper
+- copy: 4
+  index: 6
+  name: Upper housing (4 of 4)
+  role: upper
+- copy: 1
+  index: 7
+  name: Lower housing (1 of 4)
+  role: lower
+- copy: 2
+  index: 8
+  name: Lower housing (2 of 4)
+  role: lower
+- copy: 3
+  index: 9
+  name: Lower housing (3 of 4)
+  role: lower
+- copy: 4
+  index: 10
+  name: Lower housing (4 of 4)
+  role: lower
 svg_details:
   svg_name: offset_housing_review
 taxonomy_1: oobb
@@ -139,4 +203,4 @@ id: oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_nu
 directory: parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides
 md5: 0fc32fe2c8e1c92eb1beb4428181e515
 md5_6: 0fc32f
-md5_6_alpha: m52n
+md5_6_alpha: m52nvc

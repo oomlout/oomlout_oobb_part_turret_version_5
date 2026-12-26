@@ -7,11 +7,17 @@ This is an entirely AI-generated coding project. The source code is largely unre
 
 AI-generated CAD illustrations and instructions. Errors possible. Physical fit has yet to be tested.
 
+**7 × 7** · [Open assembly viewer](https://oomlout.github.io/oomlout_oobb_part_turret_version_5/parts/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides/assembly/assembly_instructions.html) · [Offline assembly guide (HTML)](https://github.com/oomlout/oomlout_oobb_part_turret_version_5/raw/refs/heads/main/parts/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides/assembly/assembly_instructions.html) · [Full assembly guide (PDF)](https://github.com/oomlout/oomlout_oobb_part_turret_version_5/blob/main/parts/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides/assembly/assembly_instructions.pdf?raw=true)
+
+**9 × 9** · [Open assembly viewer](https://oomlout.github.io/oomlout_oobb_part_turret_version_5/parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/assembly/assembly_instructions.html) · [Offline assembly guide (HTML)](https://github.com/oomlout/oomlout_oobb_part_turret_version_5/raw/refs/heads/main/parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/assembly/assembly_instructions.html) · [Full assembly guide (PDF)](https://github.com/oomlout/oomlout_oobb_part_turret_version_5/blob/main/parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/assembly/assembly_instructions.pdf?raw=true)
+
+**11 × 11** · [Open assembly viewer](https://oomlout.github.io/oomlout_oobb_part_turret_version_5/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/assembly/assembly_instructions.html) · [Offline assembly guide (HTML)](https://github.com/oomlout/oomlout_oobb_part_turret_version_5/raw/refs/heads/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/assembly/assembly_instructions.html) · [Full assembly guide (PDF)](https://github.com/oomlout/oomlout_oobb_part_turret_version_5/blob/main/parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/assembly/assembly_instructions.pdf?raw=true)
+
 [![Assembled 9 × 9 turret](parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/studio.png)](parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/)
 
 ## Details
 
-The exposed plate and housing edges have a 1.5 mm radius. Flat housing lands carry the clamping load. Each face roller runs on an M6 × 20 external-hex bolt. Each guide uses one fixed M6 × 40 edge axle and two recessed M3 × 25 countersunk joining screws. Set `bearing_running_clearance_mm` in `get_606_guide` in `working_oomp_populate.py` to adjust both the total face-roller clearance and the radial gap at each edge roller. Washers are M6 × Ø14 × 1.5 mm at the bearing-to-print interfaces.
+The exposed plate and housing edges have a 1.5 mm radius. Flat housing lands carry the clamping load. Each face roller runs on an M6 × 20 external-hex bolt. Each guide uses one fixed M6 × 40 edge axle and two recessed M3 × 25 countersunk joining screws. Set `bearing_running_clearance_mm` in the [size definition](config/part_details/) to adjust both the total face-roller clearance and the radial gap at each edge roller. Washers are M6 × Ø14 × 1.5 mm at the bearing-to-print interfaces.
 
 [Browse by size](navigation_oobb/) · [Build and publishing instructions](presentation/README.md)
 

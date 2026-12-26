@@ -1,0 +1,19 @@
+parent: oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides
+index: 9
+role: lower
+name: Lower housing (3 of 4)
+folder: part_9
+plate: 1
+links:
+  a: https://oom.lt/a/7ynfka_9
+  bip: https://oom.lt/bip/slot_much_amused_season_9
+  md5: https://oom.lt/md5/cc1220_9
+  oomp: https://oom.lt/oomp/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides_9
+copy: 3
+origin_mm:
+- 19.5
+- 64.5
+- 0.0
+source: parts/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl
+source_sha256: e2c7acbfc49492b3a8b44656b6b86aef3186522c8f856c8d687738612a347c30
+stl_sha256: c54865ad3ade804357fa764f1e8f2528257f0d4f8cfac50a5f2abee7633ec8fe

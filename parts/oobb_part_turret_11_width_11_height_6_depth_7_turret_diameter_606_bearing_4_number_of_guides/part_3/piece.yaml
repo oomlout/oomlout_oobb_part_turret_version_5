@@ -1,0 +1,19 @@
+parent: oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides
+index: 3
+role: upper
+name: Upper housing (1 of 4)
+folder: part_3
+plate: 1
+links:
+  a: https://oom.lt/a/6qc9xo_3
+  bip: https://oom.lt/bip/prosper_cry_impulse_install_3
+  md5: https://oom.lt/md5/ac86a5_3
+  oomp: https://oom.lt/oomp/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides_3
+copy: 1
+origin_mm:
+- 94.5
+- 10.5
+- 0.0
+source: parts/oobb_part_turret_11_width_11_height_6_depth_7_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl
+source_sha256: 477b8032292f6bdd1331d67b81ff794200f145c39f6d03630f2ce60eb3c98b3f
+stl_sha256: d5f2968794b308a1bb219ee72b60e409dc73ba7507ef3b69fb2fdc13c664e6e2
