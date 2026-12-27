@@ -1,0 +1,14 @@
+{% from "links.md.j2" import row -%}
+{{ project.purpose }}
+
+{{ row(links) }}
+
+{% if project.photo %}[![{{ project.photo.alt }}]({{ project.photo.image }})]({{ project.photo.original }})
+
+{% endif %}{% if project.scene %}[![{{ project.scene.alt }}]({{ project.scene.image }})]({{ project.scene.file }})
+
+*{{ project.scene.caption }}* [Open the Blender scene]({{ project.scene.file }}) · [Rebuild this example](README_AI.md)
+
+{% endif %}{% if project.check %}**Before you print** — {{ project.check }}{% endif %}
+
+{{ row(credits) }}{{ " · " if credits }}{{ project.notice }}

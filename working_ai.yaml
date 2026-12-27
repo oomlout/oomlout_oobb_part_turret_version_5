@@ -1,0 +1,105 @@
+# Edit descriptions and links here. Dimensions belong in the design records.
+# Project paths start at the root. Part and AI links start at parts/<full-id>/.
+project:
+  title: OOBB turrets
+  featured: oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides
+  purpose: Rotate a centre disc inside a square frame. Pick the frame size to leave room for the four bearing guides
+    and the payload.
+  photo: null
+  scene:
+    alt: a hand-operated turntable
+    image: showcase/in-use.jpg
+    file: showcase/workshop.blend
+    caption: A short crank and grip turn the centre of the 9 × 9 turret. The four pairs of guides constrain the
+      disc around the rim.
+  check: Keep fasteners clear of the guide path. Try the bearing sample before printing the entire frame.
+  links:
+    - label: Example design
+      path: parts/{id}/
+    - label: Print project
+      path: parts/{id}/working.3mf
+    - label: Print layout
+      path: parts/{id}/3dpr.stl
+    - label: Offline guide
+      path: parts/{id}/assembly/assembly_instructions.html
+    - label: Assembly PDF
+      path: parts/{id}/assembly/assembly_instructions.pdf
+    - label: Browse sizes
+      path: navigation_oobb/
+  credits:
+    - label: OOBB system
+      url: https://github.com/oomlout/oomlout_oobb_version_5
+    - label: OOMP hardware sources
+      path: showcase/SOURCES.md
+  notice: AI-generated CAD illustration. Check physical fit before use.
+
+part:
+  links:
+    - label: Offline assembly guide (HTML)
+      path: assembly_instructions.html
+      optional: true
+    - label: Full assembly guide (PDF)
+      path: assembly_instructions.pdf
+      optional: true
+    - label: Offline assembly guide (HTML)
+      path: assembly/assembly_instructions.html
+      optional: true
+    - label: Full assembly guide (PDF)
+      path: assembly/assembly_instructions.pdf
+      optional: true
+    - label: Cut sheet (PDF)
+      path: cutting.pdf
+      optional: true
+    - label: Cut list (CSV)
+      path: cut_list.csv
+      optional: true
+    - label: Print project
+      path: working.3mf
+      optional: true
+    - label: Native STL
+      path: 3dpr_solidcraft.stl
+      optional: true
+    - label: Print layout
+      path: 3dpr.stl
+      optional: true
+
+ai:
+  edit: Edit the full-ID YAML in `config/part_details/` and preserve its taxonomy.
+  verify: Verify the disc diameter, the four guide positions and the clearance above and below the rim. Check the
+    whole travel under light hand pressure.
+  source: To rebuild from the editable definition, run `python action_make_all.py --filter {id}` from the repository
+    root. This updates published files and can also refresh shared indexes.
+  instructions:
+    scad: Run from the repository root with Python 3.12 and OpenSCAD on PATH. The output goes to `build/recreate/`
+      under this ID. This exports the committed geometry. Use the source workflow below after changing parameters.
+    assembly: This is an assembled view. Use the separate cutting and bracket files for fabrication.
+  links:
+    - label: Layout SCAD
+      path: 3dpr.scad
+      optional: true
+    - label: Layout STL
+      path: 3dpr.stl
+      optional: true
+    - label: Native print mesh
+      path: 3dpr_solidcraft.stl
+      optional: true
+    - label: Printer project
+      path: working.3mf
+      optional: true
+    - label: Plate assignments
+      path: plates.yaml
+      optional: true
+    - label: Fit checks
+      path: checks.json
+      optional: true
+    - label: Cut sheet
+      path: cutting.pdf
+      optional: true
+    - label: Assembly PDF
+      path: assembly/assembly_instructions.pdf
+      optional: true
+
+# Optional full-ID fields include use, check, verify, source, links and ai_links.
+overrides:
+  oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides:
+    check: Keep fasteners clear of the guide path. Try the bearing sample before printing the entire frame.

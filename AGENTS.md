@@ -11,6 +11,7 @@
 
 [Publishing guide](presentation/README.md) · [Shared print workflow](https://github.com/oomlout/oomlout_oobb_version_5/blob/main/presentation/PRINT_PROJECTS.md)
 
+<!-- workshop:start -->
 ## OOBB documentation and scenes
 
 Start at [README_AI.md](README_AI.md) and open the matching full ID under `parts/`. Read its inputs before editing. Edit the full-ID YAML in `config/part_details/` and preserve its taxonomy. Keep physical piece numbers stable. Use named lists, explicit append calls and editable kwargs defaults. Run populate, working_oomp and the affected working stages through the project build.
@@ -19,4 +20,7 @@ Verify the disc diameter, the four guide positions and the clearance above and b
 
 Keep real workshop photos first. Show the actual assembly in use in Blender and identify illustrative props. Use sourced OOMP hex bolts for M6, countersunk M3 screws in countersinks and M3 socket caps on flat seats. Keep general plates mechanical. Record model origins and check scale, seating and clearance.
 
-Refresh with `python working_showcase.py` or add `--render` after a scene edit. Run `python working_showcase.py --check` and test the changed ID's Python example. Preserve manual notes outside the workshop markers and publish individual files.
+Edit [working_ai.yaml](working_ai.yaml) for prose, links and optional full-ID overrides. Keep geometry in the design records. For shared layout changes edit the [OOBB base templates](https://github.com/oomlout/oomlout_oobb_version_5/tree/main/presentation/workshop/templates) and sync the local copies. Keep project-specific notes outside generated sections.
+
+Install `showcase/requirements.txt`. Refresh with `python working_showcase.py` or add `--render` after a scene edit. Run `python working_showcase.py --check` and test the changed ID's Python example. Publish individual files.
+<!-- workshop:end -->

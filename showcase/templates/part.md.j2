@@ -1,0 +1,8 @@
+{% from "links.md.j2" import row -%}
+{% if use %}{{ use }}
+
+{% endif %}{% include "dimensions.md.j2" %}{% if downloads %}{{ row(downloads) }}
+
+{% endif %}{% if check %}**Before you print** — {{ check }}
+
+{% endif %}[Recreate this exact design](README_AI.md) · [Project overview](../../{{ home }})

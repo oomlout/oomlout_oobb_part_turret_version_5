@@ -1,0 +1,30 @@
+{% from "links.md.j2" import row -%}
+## {{ "Recreate the featured design" if top else "Recreate this design" }}
+
+{{ row(links) }}
+
+Full ID `{{ ident }}`
+
+{% include "dimensions.md.j2" %}{% if facts %}Input | Value
+---|---
+{% for key, value, unit in facts %}`{{ key }}` | `{{ value }}`{{ " " ~ unit if unit }}
+{% endfor %}
+{% endif %}{{ instruction }}
+
+```python
+{{ code }}
+```
+
+{{ source_run }}
+
+**Check the result** — {{ check }}
+
+{% if outputs %}{{ row(outputs) }}{% endif %}{% if top %}
+
+## Rebuild the documentation
+
+{{ ai.edit }}
+
+Edit [working_ai.yaml](working_ai.yaml) for descriptions, links and individual design notes. The [templates](showcase/templates/) control the layout. Install the documentation dependencies with `python -m pip install -r showcase/requirements.txt`.
+
+Each design has its own `parts/<full-id>/README_AI.md`. Run `python working_showcase.py` to refresh the workshop sections and `python working_showcase.py --check` to detect drift.{% if project.scene and render %} Run `python working_showcase.py --render` to rebuild the [Blender scene]({{ project.scene.file }}).{% endif %}{% endif %}

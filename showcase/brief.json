@@ -1,44 +1,6 @@
 {
   "home": "README.md",
-  "id": "oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides",
-  "example": "a hand-operated turntable",
-  "purpose": "Rotate a centre disc inside a square frame. Pick the frame size to leave room for the four bearing guides and the payload.",
-  "caption": "A short crank and grip turn the centre of the 9 × 9 turret. The four pairs of guides constrain the disc around the rim.",
-  "check": "Keep fasteners clear of the guide path. Try the bearing sample before printing the entire frame.",
-  "verify": "Verify the disc diameter, the four guide positions and the clearance above and below the rim. Check the whole travel under light hand pressure.",
-  "edit": "Edit the full-ID YAML in `config/part_details/` and preserve its taxonomy.",
-  "source": "To rebuild from the editable definition, run `python action_make_all.py --filter {id}` from the repository root. This updates published files and can also refresh shared indexes.",
-  "photo": "",
-  "photo_path": null,
-  "links": [
-    [
-      "parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/",
-      "Example design"
-    ],
-    [
-      "parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/working.3mf",
-      "Print project"
-    ],
-    [
-      "parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl",
-      "Print layout"
-    ],
-    [
-      "parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/assembly/assembly_instructions.html",
-      "Offline guide"
-    ],
-    [
-      "parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/assembly/assembly_instructions.pdf",
-      "Assembly PDF"
-    ],
-    [
-      "navigation_oobb/",
-      "Browse sizes"
-    ]
-  ],
   "mode": "design",
-  "image": "showcase/in-use.jpg",
-  "scene": "showcase/workshop.blend",
   "render": [
     "blender",
     "-b",
@@ -51,7 +13,6 @@
     "-P",
     "showcase/studio.py"
   ],
-  "credit": "[OOBB system](https://github.com/oomlout/oomlout_oobb_version_5) · [OOMP hardware sources](showcase/SOURCES.md) · AI-generated CAD illustration. Check physical fit before use.",
   "extra": [],
   "exclude": []
 }

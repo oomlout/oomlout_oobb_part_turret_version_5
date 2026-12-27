@@ -1,0 +1,3 @@
+{% macro row(links) -%}
+{% for label, url in links %}[{{ label }}]({{ url }}){{ " · " if not loop.last }}{% endfor %}
+{%- endmacro %}

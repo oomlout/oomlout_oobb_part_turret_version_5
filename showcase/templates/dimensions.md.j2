@@ -1,0 +1,3 @@
+{% if plate %}{% if plate.form == "disc" %}The disc is {{ plate.width }} mm in diameter and {{ plate.depth }} mm thick. It has one central M6 position.{% else %}The {{ plate.form }} measures {{ plate.width }} × {{ plate.height }} × {{ plate.depth }} mm. The hole pitch is {{ plate.pitch }} mm.{% if plate.span_w %} The outer hole centres span {{ plate.span_w }} mm across the width.{% endif %}{% if plate.span_h %} They span {{ plate.span_h }} mm along the height.{% endif %}{% endif %}
+
+{% endif %}
