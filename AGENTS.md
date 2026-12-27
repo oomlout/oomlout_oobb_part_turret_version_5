@@ -10,3 +10,13 @@
 - Keep the full OOMP ID and a byte-identical `3dpr.stl` copy in each `navigation_oobb` taxonomy leaf. Run `python -m unittest discover -s tests` to check the geometry and build entry points.
 
 [Publishing guide](presentation/README.md) · [Shared print workflow](https://github.com/oomlout/oomlout_oobb_version_5/blob/main/presentation/PRINT_PROJECTS.md)
+
+## OOBB documentation and scenes
+
+Start at [README_AI.md](README_AI.md) and open the matching full ID under `parts/`. Read its inputs before editing. Edit the full-ID YAML in `config/part_details/` and preserve its taxonomy. Keep physical piece numbers stable. Use named lists, explicit append calls and editable kwargs defaults. Run populate, working_oomp and the affected working stages through the project build.
+
+Verify the disc diameter, the four guide positions and the clearance above and below the rim. Check the whole travel under light hand pressure.
+
+Keep real workshop photos first. Show the actual assembly in use in Blender and identify illustrative props. Use sourced OOMP hex bolts for M6, countersunk M3 screws in countersinks and M3 socket caps on flat seats. Keep general plates mechanical. Record model origins and check scale, seating and clearance.
+
+Refresh with `python working_showcase.py` or add `--render` after a scene edit. Run `python working_showcase.py --check` and test the changed ID's Python example. Preserve manual notes outside the workshop markers and publish individual files.

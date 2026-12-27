@@ -20,3 +20,5 @@ if __name__ == "__main__":
     parser.add_argument("--solidcraft", dest="run_solidcraft", action="store_const",
                         const="working_scad", default=False)
     main(**vars(parser.parse_args()))
+    import working_showcase
+    working_showcase.main(render=True)

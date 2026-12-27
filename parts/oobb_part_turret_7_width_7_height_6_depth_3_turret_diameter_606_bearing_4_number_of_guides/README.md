@@ -1,6 +1,10 @@
 <!-- oobb-presentation:start -->
 # 7 × 7 OOBB turret
 
+<!-- workshop:start -->
+[Recreate this exact design](README_AI.md) · [Project overview](../../README.md)
+<!-- workshop:end -->
+
 [Open assembly viewer](https://oomlout.github.io/oomlout_oobb_part_turret_version_5/parts/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides/assembly/assembly_instructions.html) · [Offline assembly guide (HTML)](https://github.com/oomlout/oomlout_oobb_part_turret_version_5/raw/refs/heads/main/parts/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides/assembly/assembly_instructions.html) · [Full assembly guide (PDF)](https://github.com/oomlout/oomlout_oobb_part_turret_version_5/blob/main/parts/oobb_part_turret_7_width_7_height_6_depth_3_turret_diameter_606_bearing_4_number_of_guides/assembly/assembly_instructions.pdf?raw=true)
 
 AI-generated CAD illustrations and instructions. Physical fit is unverified.

@@ -1,6 +1,20 @@
 <!-- oobb-presentation:start -->
 # OOBB turrets
 
+<!-- workshop:start -->
+Rotate a centre disc inside a square frame. Pick the frame size to leave room for the four bearing guides and the payload.
+
+[Example design](parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/) · [Print project](parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/working.3mf) · [Print layout](parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/3dpr.stl) · [Offline guide](parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/assembly/assembly_instructions.html) · [Assembly PDF](parts/oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides/assembly/assembly_instructions.pdf) · [Browse sizes](navigation_oobb/)
+
+[![a hand-operated turntable](showcase/in-use.jpg)](showcase/workshop.blend)
+
+*A short crank and grip turn the centre of the 9 × 9 turret. The four pairs of guides constrain the disc around the rim.* [Open the Blender scene](showcase/workshop.blend) · [Rebuild this example](README_AI.md)
+
+**Before you print** — Keep fasteners clear of the guide path. Try the bearing sample before printing the entire frame.
+
+[OOBB system](https://github.com/oomlout/oomlout_oobb_version_5) · [OOMP hardware sources](showcase/SOURCES.md) · AI-generated CAD illustration. Check physical fit before use.
+<!-- workshop:end -->
+
 These 3D-printable rotary mounts use square frames on [Oomlout’s 15 mm OOBB grid](https://github.com/oomlout/oomlout_oobb_version_5). Each 6 mm disc turns on four 606-bearing guides and carries M6 holes on the grid and M3 holes on the half-grid.
 
 This is an entirely AI-generated coding project. The source code is largely unreadable by humans, but usable generated files are included. It is published so others can use their own AI tools to understand, modify and regenerate the design.
