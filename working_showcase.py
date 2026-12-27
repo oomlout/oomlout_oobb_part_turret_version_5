@@ -3,11 +3,12 @@ import argparse
 import ast
 from functools import lru_cache
 import json
+import posixpath
 from pathlib import Path
 import re
 import subprocess
 import sys
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 import yaml
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
@@ -96,7 +97,37 @@ def fact_rows(data, values):
     return rows
 
 
-def refresh(path, body, check, title=None, remove=None, heading_text=None):
+
+def guide_links(text, page, project):
+    """Turn links to assembly HTML into links to the project's published viewers."""
+    site = project.get("guide_site")
+    if not site:
+        return text
+    if not site.startswith("https://"):
+        raise ValueError("Use HTTPS for guide_site")
+    routes = project.get("guide_routes", {})
+    parent = page.parent.relative_to(ROOT).as_posix()
+
+    def viewer(match):
+        label, href = match.groups()
+        if "://" in href or href.startswith("#"):
+            return match.group()
+        filename, _, anchor = href.partition("#")
+        key = posixpath.normpath(posixpath.join(parent, unquote(filename)))
+        if key.startswith("../") or not available(ROOT / key):
+            return match.group()
+        route = routes.get(key, key)
+        dest = site.rstrip("/") + "/" + quote(route, safe="/._-")
+        if anchor:
+            dest += "#" + anchor
+        if label in ("Offline guide", "Offline viewer", "Offline assembly guide (HTML)", "Offline page viewer"):
+            label = "Open assembly guide"
+        return f"[{label}]({dest})"
+
+    return re.sub(r"\[([^\]\n]+)\]\(([^)\s]*assembly_instructions\.html(?:#[^)\s]*)?)\)", viewer, text)
+
+
+def refresh(path, body, check, title=None, remove=None, heading_text=None, project=None):
     old = read(path) if path.is_file() else ""
     if old.count(START) != old.count(END) or old.count(START) > 1 or old.find(END) < old.find(START):
         raise ValueError(f"Malformed workshop section in {path}")
@@ -116,6 +147,8 @@ def refresh(path, body, check, title=None, remove=None, heading_text=None):
         new = new.rstrip() + "\n"
     if heading_text:
         new = re.sub(r"^# .+$", lambda _: "# " + heading_text, new, count=1, flags=re.M)
+    if project:
+        new = guide_links(new, path, project)
     if old != new:
         if check:
             raise ValueError(f"Refresh {path}")
@@ -289,10 +322,10 @@ def guide(folder, brief, content, check, top=False):
                     instruction=run, code=code, source_run=action, check=check_text,
                     outputs=outputs, project=project, ai=ai, plate=plate, render=brief["render"])
     if not top:
-        refresh(folder/"README_AI.md", body, check, ident+" · reproduction")
+        refresh(folder/"README_AI.md", body, check, ident+" · reproduction", project=project)
         human = template("part", use=use, check=fit, downloads=downloads, plate=plate,
                          home=brief["home"], ident=ident, data=data)
-        refresh(folder/"README.md", human, check, ident)
+        refresh(folder/"README.md", human, check, ident, project=project)
     return body
 
 
@@ -335,10 +368,10 @@ def main(**kwargs):
     for ident in sorted(ids):
         guide(ROOT/"parts"/ident, brief, content, check)
     refresh(ROOT/brief["home"], home, check, project["title"], photo["image"] if photo else None,
-            heading_text=project["title"])
+            heading_text=project["title"], project=project)
     root = (guide(ROOT/"parts"/featured, brief, content, check, top=True) if featured
             else template("start", ai=content["ai"]))
-    refresh(ROOT/"README_AI.md", root, check, project["title"]+" · reproduction")
+    refresh(ROOT/"README_AI.md", root, check, project["title"]+" · reproduction", project=project)
     refresh(ROOT/"AGENTS.md", template("agents", ai=content["ai"]), check, "Project instructions")
     print(f"Checked {len(ids)} designs" if check else f"Published notes for {len(ids)} designs")
 

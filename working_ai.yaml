@@ -1,6 +1,7 @@
 # Edit descriptions and links here. Dimensions belong in the design records.
 # Project paths start at the root. Part and AI links start at parts/<full-id>/.
 project:
+  guide_site: https://oomlout.github.io/oomlout_oobb_part_turret_version_5/
   title: OOBB turrets
   featured: oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides
   purpose: Rotate a centre disc inside a square frame. Pick the frame size to leave room for the four bearing guides
@@ -10,8 +11,8 @@ project:
     alt: a hand-operated turntable
     image: showcase/in-use.jpg
     file: showcase/workshop.blend
-    caption: A short crank and grip turn the centre of the 9 × 9 turret. The four pairs of guides constrain the
-      disc around the rim.
+    caption: Five 3 × 3 circle plates lift the yellow crank over the four bearing guides. A vertical grip turns
+      the centre of the 9 × 9 turret.
   check: Keep fasteners clear of the guide path. Try the bearing sample before printing the entire frame.
   links:
     - label: Example design
@@ -29,7 +30,7 @@ project:
   credits:
     - label: OOBB system
       url: https://github.com/oomlout/oomlout_oobb_version_5
-    - label: OOMP hardware sources
+    - label: Scene models and hardware
       path: showcase/SOURCES.md
   notice: AI-generated CAD illustration. Check physical fit before use.
 

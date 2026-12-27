@@ -2,6 +2,9 @@
 PART = ROOT / "parts" / "oobb_part_turret_9_width_9_height_6_depth_5_turret_diameter_606_bearing_4_number_of_guides"
 
 
+ASSETS = ROOT / "showcase/models"
+
+
 def arrange(**kwargs):
     from mathutils import Matrix
     def installed(file, factor, transform=Matrix.Identity(4), subset=None):
@@ -21,15 +24,20 @@ def arrange(**kwargs):
             clone.matrix_world=transform @ Matrix.Scale(factor,4) @ pose
         bpy.data.scenes.remove(origin)
     installed(PART/"assembly/render/assembly.blend",1000)
-    bench(318,-27)
+    bench(292,-28.2)
     for x in (-60,60):
         for y in (-60,60):
-            disc("Foot","black",(x,y,-14),6,22,bevel=.6)
+            hardware("spacer20",(x,y,-23),shade="black")
             hardware("bolt30",(x,y,3))
-    disc("Turntable foot","nickel",(0,0,8),24,10,bevel=.8)
-    box("Rotating arm","teal",(11,0,16),(72,14,6),1.3)
+            hardware("nut6",(x,y,-28.2))
+    # Five 6 mm circle plates lift the entire moving strip above the guide housings.
+    for level in range(5):
+        mesh(ASSETS/"circle.stl","dark" if level%2 else "teal",(0,0,3+6*level))
+    mesh(ASSETS/"crank.stl","yellow",(15,0,33),(0,0,90))
     for x in (-15,15):
-        hardware("bolt25",(x,0,19))
-    disc("Grip","dark",(38,0,33),6.8,28,bevel=.8)
-    disc("Index","yellow",(38,0,47),3,.4)
-    camera(312,(0,0,9),(.63,-1.32,1.31))
+        hardware("bolt50",(x,0,39))
+        hardware("nut6",(x,0,-8.2))
+    mesh(ASSETS/"grip.stl","teal",(45,0,39))
+    hardware("bolt40",(45,0,69))
+    hardware("nut6",(45,0,27.8))
+    camera(279,(0,0,12),(.72,-1.4,1.19))
